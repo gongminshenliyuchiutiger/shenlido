@@ -1,0 +1,3113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shenlido</title>
+
+    <!-- 引入 Font Awesome 6.5.1 (全面使用) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- 引入圓體與中文思源黑體 -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- 引入點對點傳輸與 QR Code 產生套件 -->
+    <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+    <style>
+        :root {
+            --brand-color: #10b981;
+            --brand-dark: #059669;
+            --brand-soft: #ecfdf5;
+            --accent-blue: #3b82f6;
+            --accent-amber: #f59e0b;
+            --accent-rose: #ef4444;
+            --bg-color: #f3f6fb;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-light: #e2e8f0;
+            --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ==========================================
+           頁首與分頁導覽
+           ========================================== */
+        header {
+            text-align: center;
+            width: 100%;
+            max-width: 1040px;
+            margin-bottom: 16px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            color: var(--brand-dark);
+            margin: 0 0 6px 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .header-sub {
+            font-size: 0.96rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .main-tabs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            width: 100%;
+            max-width: 1040px;
+            margin-bottom: 18px;
+        }
+
+        .tab-btn {
+            border: 2px solid var(--border-light);
+            background: var(--card-bg);
+            color: var(--text-muted);
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tab-btn:hover {
+            border-color: var(--brand-color);
+            color: var(--brand-dark);
+        }
+
+        .tab-btn.active {
+            background: var(--brand-color);
+            border-color: var(--brand-color);
+            color: #ffffff;
+            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
+        }
+
+        .tab-count-pill {
+            background: rgba(0, 0, 0, 0.12);
+            padding: 2px 8px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+        }
+
+        .tab-btn:not(.active) .tab-count-pill {
+            background: #f1f5f9;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================
+           主內容容器
+           ========================================== */
+        .workspace {
+            width: 100%;
+            max-width: 1040px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 36px;
+        }
+
+        .card-panel {
+            background: var(--card-bg);
+            border-radius: 22px;
+            padding: 20px 22px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+        }
+
+        .panel-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .toolbar-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-ui {
+            border: 1px solid var(--border-light);
+            background: #f8fafc;
+            color: var(--text-main);
+            padding: 7px 14px;
+            border-radius: 50px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.18s;
+        }
+
+        .btn-ui:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-ui.active {
+            background: var(--brand-soft);
+            border-color: var(--brand-color);
+            color: var(--brand-dark);
+        }
+
+        .btn-ui.primary {
+            background: var(--brand-color);
+            border-color: var(--brand-color);
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+        }
+
+        .btn-ui.primary:hover {
+            background: var(--brand-dark);
+        }
+
+        .btn-ui.danger {
+            color: var(--accent-rose);
+            border-color: #fecaca;
+            background: #fef2f2;
+        }
+
+        .btn-ui.danger:hover {
+            background: #fee2e2;
+        }
+
+        .btn-ui.amber {
+            color: #b45309;
+            border-color: #fde68a;
+            background: #fffbeb;
+        }
+
+        /* ==========================================
+           Q&A 區樣式
+           ========================================== */
+        .qa-input-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 16px;
+            border: 1px solid var(--border-light);
+        }
+
+        .qa-input-bar input[type="text"] {
+            flex: 1;
+            min-width: 180px;
+            padding: 9px 14px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .qa-input-bar input[type="text"]:focus {
+            border-color: var(--brand-color);
+        }
+
+        .qa-moderation-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 16px;
+        }
+
+        .qa-moderation-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #b45309;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .qa-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .qa-item {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .qa-item:hover {
+            box-shadow: var(--shadow-sm);
+        }
+
+        .qa-item.pinned {
+            border: 2px solid var(--brand-color);
+            background: var(--brand-soft);
+        }
+
+        .qa-upvote-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 54px;
+            padding: 8px 6px;
+            border-radius: 14px;
+            border: 1px solid var(--border-light);
+            background: #f8fafc;
+            cursor: pointer;
+            font-family: inherit;
+            color: var(--text-muted);
+            transition: all 0.18s;
+            flex-shrink: 0;
+        }
+
+        .qa-upvote-box:hover, .qa-upvote-box.voted {
+            border-color: var(--brand-color);
+            background: var(--brand-soft);
+            color: var(--brand-dark);
+        }
+
+        .qa-upvote-box span {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .qa-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .qa-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .qa-author {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .qa-badge-pin {
+            background: var(--brand-color);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 50px;
+            font-size: 0.74rem;
+            font-weight: 700;
+        }
+
+        .qa-text {
+            font-size: 1.08rem;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        .qa-actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .icon-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 1px solid var(--border-light);
+            background: #ffffff;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s;
+        }
+
+        .icon-btn:hover {
+            background: #f1f5f9;
+            color: var(--text-main);
+        }
+
+        .icon-btn.active {
+            background: var(--brand-color);
+            border-color: var(--brand-color);
+            color: white;
+        }
+
+        .icon-btn.del:hover {
+            background: #fef2f2;
+            border-color: #fecaca;
+            color: var(--accent-rose);
+        }
+
+        /* ==========================================
+           投票區樣式 (選擇題 / 文字雲 / 評分 / 開放文字)
+           ========================================== */
+        .poll-selector-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .poll-pill {
+            border: 1px solid var(--border-light);
+            background: #f8fafc;
+            color: var(--text-main);
+            padding: 8px 14px;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            max-width: 260px;
+        }
+
+        .poll-pill-text {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .poll-pill.active {
+            background: var(--brand-soft);
+            border-color: var(--brand-color);
+            color: var(--brand-dark);
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--brand-color);
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .poll-stage-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .poll-question-title {
+            font-size: 1.55rem;
+            font-weight: 700;
+            margin: 0 0 6px 0;
+            line-height: 1.35;
+        }
+
+        .poll-type-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            background: #f1f5f9;
+            padding: 4px 10px;
+            border-radius: 50px;
+        }
+
+        /* 選擇題進度條 */
+        .choice-results {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .choice-row {
+            position: relative;
+            border-radius: 16px;
+            border: 2px solid var(--border-light);
+            padding: 12px 16px;
+            overflow: hidden;
+            background: #ffffff;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .choice-row:hover {
+            border-color: #cbd5e1;
+        }
+
+        .choice-row.is-correct {
+            border-color: var(--brand-color);
+            background: #f0fdf4;
+        }
+
+        .choice-bar-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            background: rgba(16, 185, 129, 0.14);
+            width: 0%;
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 0;
+        }
+
+        .choice-row.is-correct .choice-bar-bg {
+            background: rgba(16, 185, 129, 0.26);
+        }
+
+        .choice-row-inner {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .choice-stat {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+            color: var(--brand-dark);
+        }
+
+        /* 文字雲 */
+        .wordcloud-canvas {
+            min-height: 220px;
+            background: #f8fafc;
+            border-radius: 18px;
+            border: 1px dashed #cbd5e1;
+            padding: 24px 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            align-content: center;
+            gap: 14px 20px;
+        }
+
+        .wc-word {
+            font-weight: 700;
+            line-height: 1.15;
+            transition: transform 0.2s;
+            cursor: default;
+            display: inline-block;
+        }
+
+        .wc-word:hover {
+            transform: scale(1.1);
+        }
+
+        /* 星級評分 */
+        .rating-summary-box {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 24px;
+            background: #f8fafc;
+            border-radius: 18px;
+            padding: 20px;
+        }
+
+        .rating-big-score {
+            text-align: center;
+            min-width: 140px;
+        }
+
+        .rating-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent-amber);
+            line-height: 1;
+        }
+
+        .rating-stars-display {
+            color: var(--accent-amber);
+            font-size: 1.25rem;
+            margin: 8px 0 4px 0;
+        }
+
+        .rating-bars {
+            flex: 1;
+            min-width: 220px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .rating-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .rating-track {
+            flex: 1;
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 50px;
+            overflow: hidden;
+        }
+
+        .rating-fill {
+            height: 100%;
+            background: var(--accent-amber);
+            width: 0%;
+            border-radius: 50px;
+            transition: width 0.4s ease;
+        }
+
+        /* 開放文字牆 */
+        .opentext-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .opentext-card {
+            background: #f8fafc;
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .opentext-body {
+            font-size: 1rem;
+            line-height: 1.45;
+            word-break: break-word;
+        }
+
+        .opentext-author {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .hidden-results-placeholder {
+            text-align: center;
+            padding: 40px 16px;
+            background: #f8fafc;
+            border-radius: 18px;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================
+           學生手機端介面
+           ========================================== */
+        .student-bar {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            border-radius: 20px;
+            padding: 14px 16px;
+            box-shadow: var(--shadow-sm);
+            border: 2px solid #d1fae5;
+            margin-bottom: 16px;
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .student-top-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .student-name-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .student-name-row input {
+            flex: 1;
+            min-width: 0;
+            padding: 9px 12px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .student-name-row input:focus {
+            border-color: var(--brand-color);
+        }
+
+        .student-option-btn {
+            width: 100%;
+            text-align: left;
+            padding: 14px 16px;
+            border-radius: 16px;
+            border: 2px solid var(--border-light);
+            background: #ffffff;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            transition: all 0.16s;
+        }
+
+        .student-option-btn:hover {
+            border-color: var(--brand-color);
+        }
+
+        .student-option-btn.selected {
+            border-color: var(--brand-color);
+            background: var(--brand-soft);
+            color: var(--brand-dark);
+        }
+
+        .student-star-picker {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            padding: 14px 0;
+        }
+
+        .star-pick-btn {
+            border: none;
+            background: transparent;
+            font-size: 2.3rem;
+            color: #cbd5e1;
+            cursor: pointer;
+            transition: transform 0.15s, color 0.15s;
+        }
+
+        .star-pick-btn.lit {
+            color: var(--accent-amber);
+            transform: scale(1.1);
+        }
+
+        .student-text-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .student-text-form textarea, .student-text-form input[type="text"] {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1px solid #cbd5e1;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+            outline: none;
+        }
+
+        .student-text-form textarea:focus, .student-text-form input[type="text"]:focus {
+            border-color: var(--brand-color);
+        }
+
+        /* ==========================================
+           右下角懸浮球 & 不遮擋主畫面可拖曳掃碼小卡
+           ========================================== */
+        .fab-container {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            z-index: 1050;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        .fab-toast {
+            background: #ffffff;
+            color: var(--brand-dark);
+            padding: 6px 12px;
+            border-radius: 50px;
+            box-shadow: var(--shadow-md);
+            border: 2px solid #a7f3d0;
+            font-size: 0.84rem;
+            font-weight: 700;
+            display: none;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .fab-toast.show {
+            display: inline-flex;
+        }
+
+        #scan-fab {
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: 3px solid #ffffff;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: transform 0.2s;
+            font-family: inherit;
+        }
+
+        #scan-fab:hover {
+            transform: scale(1.08);
+        }
+
+        #scan-fab i {
+            font-size: 1.4rem;
+        }
+
+        #scan-fab .fab-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .fab-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            min-width: 22px;
+            height: 22px;
+            padding: 0 5px;
+            border-radius: 50px;
+            background: var(--text-main);
+            color: white;
+            font-size: 0.74rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #ffffff;
+        }
+
+        .scan-floating-panel {
+            position: fixed;
+            bottom: 94px;
+            right: 22px;
+            z-index: 1045;
+            width: 274px;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 22px;
+            padding: 14px;
+            box-shadow: var(--shadow-md);
+            border: 2px solid #d1fae5;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .scan-floating-panel.show {
+            display: flex;
+        }
+
+        .scan-floating-panel.large-qr {
+            width: 320px;
+        }
+
+        .scan-panel-header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            cursor: grab;
+            user-select: none;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .scan-panel-header:active {
+            cursor: grabbing;
+        }
+
+        .scan-panel-title {
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--brand-dark);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        #qrcode-box {
+            background: white;
+            padding: 10px;
+            border-radius: 16px;
+            border: 2px dashed #6ee7b7;
+            display: inline-flex;
+            cursor: pointer;
+        }
+
+        .compact-metrics {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .metric-chip {
+            background: var(--brand-soft);
+            color: var(--brand-dark);
+            padding: 4px 8px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .compact-privacy {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            text-align: center;
+        }
+
+        .compact-actions {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+        }
+
+        .btn-mini {
+            background: #f1f5f9;
+            color: var(--text-main);
+            border: none;
+            padding: 7px 8px;
+            border-radius: 11px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .btn-mini:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-mini.primary {
+            background: var(--brand-color);
+            color: white;
+        }
+
+        .btn-mini.primary:hover {
+            background: var(--brand-dark);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .status-connecting { background: #fffbeb; color: #b45309; }
+        .status-ready { background: #ecfdf5; color: #059669; }
+        .status-error { background: #fef2f2; color: #dc2626; }
+
+        .file-warning {
+            width: 100%;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #92400e;
+            padding: 8px;
+            border-radius: 10px;
+            font-size: 0.76rem;
+        }
+
+        .file-warning-input-row {
+            display: flex;
+            gap: 5px;
+            margin-top: 5px;
+        }
+
+        .file-warning input {
+            flex: 1;
+            min-width: 0;
+            padding: 5px 8px;
+            border-radius: 8px;
+            border: 1px solid #fcd34d;
+            font-family: inherit;
+            font-size: 0.76rem;
+        }
+
+        /* ==========================================
+           通用彈窗 (新增投票 & 參與名單)
+           ========================================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-card {
+            background: white;
+            border-radius: 24px;
+            padding: 22px;
+            width: 100%;
+            max-width: 520px;
+            max-height: 88vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: var(--brand-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-field {
+            margin-bottom: 14px;
+        }
+
+        .form-field label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.88rem;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        .form-field input[type="text"], .form-field select {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .option-edit-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .option-edit-row input[type="text"] {
+            flex: 1;
+        }
+
+        /* ==========================================
+           系統底部資料操作列 & 頁尾
+           ========================================== */
+        .session-footer-bar {
+            width: 100%;
+            max-width: 1040px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        footer {
+            width: 100%;
+            text-align: center;
+            padding: 18px 0;
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+            margin-top: auto;
+        }
+
+        .fb-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #1877f2;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            transition: transform 0.2s;
+        }
+
+        .fb-link:hover {
+            transform: scale(1.06);
+        }
+
+        .copyright {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin: 4px 0 0 0;
+        }
+
+        /* ==========================================
+           左下角吉祥物 (懸停霓虹發光抖動 + 可拖曳)
+           ========================================== */
+        #mascot-container {
+            position: fixed;
+            bottom: 18px;
+            left: 18px;
+            z-index: 1000;
+            width: 105px;
+            height: 105px;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-drag: none;
+            transition: filter 0.2s, transform 0.2s;
+        }
+
+        #mascot-container img {
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        #mascot-container:hover {
+            animation: shake 0.3s infinite, neonGlow 2.5s linear infinite;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            10% { transform: translate(-3px, -2px) rotate(-1.5deg); }
+            20% { transform: translate(-2px, 2px) rotate(1.5deg); }
+            30% { transform: translate(2px, -2px) rotate(0deg); }
+            40% { transform: translate(-2px, -2px) rotate(1.5deg); }
+            50% { transform: translate(2px, 2px) rotate(-1.5deg); }
+            60% { transform: translate(-2px, 2px) rotate(0deg); }
+            70% { transform: translate(2px, -2px) rotate(1.5deg); }
+            80% { transform: translate(-2px, -2px) rotate(-1.5deg); }
+            90% { transform: translate(2px, 2px) rotate(0deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        @keyframes neonGlow {
+            0% { filter: drop-shadow(0 0 8px #ff007f) drop-shadow(0 0 20px #ff007f); }
+            20% { filter: drop-shadow(0 0 8px #00f0ff) drop-shadow(0 0 20px #00f0ff); }
+            40% { filter: drop-shadow(0 0 8px #7000ff) drop-shadow(0 0 20px #7000ff); }
+            60% { filter: drop-shadow(0 0 8px #00ff66) drop-shadow(0 0 20px #00ff66); }
+            80% { filter: drop-shadow(0 0 8px #ffeb3b) drop-shadow(0 0 20px #ffeb3b); }
+            100% { filter: drop-shadow(0 0 8px #ff007f) drop-shadow(0 0 20px #ff007f); }
+        }
+
+        /* ==========================================
+           響應式設計 (手機 / 平板)
+           ========================================== */
+        @media (max-width: 640px) {
+            body {
+                padding: 12px 12px 84px 12px;
+            }
+            header h1 {
+                font-size: 1.65rem;
+            }
+            .card-panel {
+                padding: 15px 14px;
+                border-radius: 18px;
+            }
+            .poll-question-title {
+                font-size: 1.25rem;
+            }
+            .qa-item {
+                padding: 12px;
+                gap: 10px;
+            }
+            .qa-text {
+                font-size: 0.98rem;
+            }
+            .scan-floating-panel {
+                right: 12px;
+                bottom: 80px;
+                width: calc(100vw - 24px);
+                max-width: 280px;
+            }
+            .fab-container {
+                bottom: 14px;
+                right: 14px;
+            }
+            #scan-fab {
+                width: 56px;
+                height: 56px;
+            }
+            #scan-fab i {
+                font-size: 1.25rem;
+            }
+            #mascot-container {
+                width: 68px;
+                height: 68px;
+                bottom: 12px;
+                left: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 左下角吉祥物 -->
+    <div id="mascot-container">
+        <img src="image/LiyuChillGuy.svg" alt="LiyuChillGuy">
+    </div>
+
+    <!-- 主控端：右下角懸浮球 -->
+    <div class="fab-container" id="host-fab-container">
+        <div class="fab-toast" id="fab-toast">
+            <i class="fa-solid fa-bell"></i>
+            <span id="fab-toast-text">收到新互動</span>
+        </div>
+        <button id="scan-fab" onclick="toggleScanPanel()" title="開啟 / 收起掃碼小卡">
+            <i class="fa-solid fa-qrcode"></i>
+            <span class="fab-label">掃碼</span>
+            <span class="fab-badge" id="fab-badge-count">0</span>
+        </button>
+    </div>
+
+    <!-- 主控端：不遮擋主畫面的可拖曳浮動掃碼小卡 -->
+    <aside class="scan-floating-panel" id="scan-floating-panel">
+        <div class="scan-panel-header" id="scan-panel-drag-handle" title="按住拖曳移動位置">
+            <span class="scan-panel-title"><i class="fa-solid fa-qrcode"></i> 掃碼加入</span>
+            <span class="status-badge status-connecting" id="host-status-badge">
+                <i class="fa-solid fa-spinner fa-spin"></i> 準備中
+            </span>
+            <button class="icon-btn" onclick="closeScanPanel()" title="收起" style="width:28px;height:28px;border-radius:50%;">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="qrcode-box" onclick="toggleQrSize()" title="點擊放大 / 縮小"></div>
+
+        <div class="compact-metrics">
+            <span class="metric-chip" title="代碼"><i class="fa-solid fa-key"></i> <span id="host-room-id">--</span></span>
+            <span class="metric-chip" title="連線裝置"><i class="fa-solid fa-mobile-screen-button"></i> <span id="connected-count">0</span> 臺</span>
+            <span class="metric-chip" title="參與人數"><i class="fa-solid fa-users"></i> <span id="participant-count">0</span> 人</span>
+        </div>
+
+        <div class="compact-privacy">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>資料僅留存本臺大屏，不傳至他處</span>
+        </div>
+
+        <div id="modal-toast" style="font-size:0.78rem;font-weight:700;color:var(--brand-dark);min-height:16px;"></div>
+
+        <div class="compact-actions">
+            <button class="btn-mini primary" id="btn-toggle-qr-size" onclick="toggleQrSize()">
+                <i class="fa-solid fa-expand"></i> 放大
+            </button>
+            <button class="btn-mini" onclick="openParticipantsModal()">
+                <i class="fa-solid fa-users"></i> 參與名單
+            </button>
+            <button class="btn-mini" onclick="copyShareUrl()">
+                <i class="fa-regular fa-copy"></i> 複製連結
+            </button>
+            <button class="btn-mini" onclick="recreateHostRoom()">
+                <i class="fa-solid fa-arrows-rotate"></i> 換代碼
+            </button>
+        </div>
+
+        <div class="file-warning" id="file-protocol-warning" style="display:none;">
+            <i class="fa-solid fa-triangle-exclamation"></i> 本機檔案無法直接掃碼，請貼上部署網址：
+            <div class="file-warning-input-row">
+                <input type="url" id="custom-base-url" placeholder="https://...">
+                <button class="btn-mini primary" onclick="applyCustomBaseUrl()">套用</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- 網頁標題 -->
+    <header>
+        <h1><i class="fa-solid fa-bolt"></i> Shenlido</h1>
+        <p class="header-sub" id="header-sub">即時互動問答與投票回饋收集平臺</p>
+    </header>
+
+    <!-- 參與者手機端：連線狀態與暱稱欄 -->
+    <section class="student-bar" id="student-bar">
+        <div class="student-top-row">
+            <span class="status-badge status-connecting" id="student-status-badge">
+                <i class="fa-solid fa-spinner fa-spin"></i> 連線中
+            </span>
+            <div style="display:flex;gap:6px;">
+                <button class="btn-mini" id="btn-student-reconnect" onclick="reconnectToHost()" style="display:none;">
+                    <i class="fa-solid fa-rotate-right"></i> 重連
+                </button>
+                <button class="btn-mini" onclick="switchParticipantIdentity()" title="多人共用同一臺裝置時可切換">
+                    <i class="fa-solid fa-user-plus"></i> 換下一位
+                </button>
+            </div>
+        </div>
+        <div class="student-name-row">
+            <i class="fa-solid fa-id-card" style="color:var(--brand-color);"></i>
+            <input type="text" id="student-name-input" maxlength="20" placeholder="輸入暱稱（選填，預設匿名參與）">
+        </div>
+        <div id="student-hint-msg" style="font-size:0.84rem;color:var(--text-muted);font-weight:600;">
+            <i class="fa-solid fa-shield-halved"></i> 資料僅直接送達主講人大屏
+        </div>
+    </section>
+
+    <!-- 主分頁切換 (Q&A / 即時投票) -->
+    <nav class="main-tabs">
+        <button class="tab-btn active" id="tab-btn-qa" onclick="switchTab('qa')">
+            <i class="fa-solid fa-comments"></i> 即時 Q&amp;A
+            <span class="tab-count-pill" id="tab-qa-count">0</span>
+        </button>
+        <button class="tab-btn" id="tab-btn-polls" onclick="switchTab('polls')">
+            <i class="fa-solid fa-square-poll-vertical"></i> 即時投票
+            <span class="tab-count-pill" id="tab-polls-count">0</span>
+        </button>
+    </nav>
+
+    <!-- 主工作區 -->
+    <main class="workspace">
+
+        <!-- ==========================================
+             分頁一：即時 Q&A
+             ========================================== -->
+        <section class="card-panel" id="panel-qa">
+            <!-- 主控端工具列 -->
+            <div class="panel-toolbar" id="host-qa-toolbar">
+                <div class="toolbar-group">
+                    <button class="btn-ui active" id="btn-sort-popular" onclick="setQaSort('popular')">
+                        <i class="fa-solid fa-fire"></i> 熱門優先
+                    </button>
+                    <button class="btn-ui" id="btn-sort-newest" onclick="setQaSort('newest')">
+                        <i class="fa-solid fa-clock"></i> 最新優先
+                    </button>
+                    <button class="btn-ui" id="btn-filter-answered" onclick="toggleQaArchived()">
+                        <i class="fa-solid fa-box-archive"></i> 待回答 (<span id="qa-pending-num">0</span>)
+                    </button>
+                </div>
+                <div class="toolbar-group">
+                    <button class="btn-ui" id="btn-toggle-moderation" onclick="toggleModeration()" title="開啟後新提問需經審核才會公開">
+                        <i class="fa-solid fa-shield"></i> 審核：<span id="moderation-state-text">關</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 參與者端排序簡列 -->
+            <div class="panel-toolbar" id="student-qa-toolbar" style="display:none;">
+                <div class="toolbar-group">
+                    <button class="btn-ui active" id="stu-sort-popular" onclick="setQaSort('popular')">
+                        <i class="fa-solid fa-fire"></i> 熱門
+                    </button>
+                    <button class="btn-ui" id="stu-sort-newest" onclick="setQaSort('newest')">
+                        <i class="fa-solid fa-clock"></i> 最新
+                    </button>
+                </div>
+                <span style="font-size:0.84rem;color:var(--text-muted);font-weight:600;">
+                    <i class="fa-solid fa-thumbs-up"></i> 可點讚支持想聽的問題
+                </span>
+            </div>
+
+            <!-- 提問輸入框 (主控端可代為輸入，參與者端可直接提問) -->
+            <div class="qa-input-bar">
+                <input type="text" id="qa-input-text" maxlength="200" placeholder="輸入你的問題或想法..." onkeydown="if(event.key==='Enter') submitQuestion()">
+                <button class="btn-ui primary" onclick="submitQuestion()">
+                    <i class="fa-solid fa-paper-plane"></i> 送出提問
+                </button>
+            </div>
+
+            <!-- 待審核佇列 (僅主控端開啟審核且有待審核問題時顯示) -->
+            <div class="qa-moderation-box" id="qa-moderation-box" style="display:none;">
+                <div class="qa-moderation-title">
+                    <i class="fa-solid fa-hourglass-half"></i> 待審核提問 (<span id="qa-mod-count">0</span>)
+                </div>
+                <div class="qa-list" id="qa-mod-list"></div>
+            </div>
+
+            <!-- 問題列表 -->
+            <div class="qa-list" id="qa-list"></div>
+        </section>
+
+        <!-- ==========================================
+             分頁二：即時投票 (Poll / Word Cloud / Rating / Open Text)
+             ========================================== -->
+        <section class="card-panel" id="panel-polls" style="display:none;">
+            <!-- 主控端：題目切換列與操作工具 -->
+            <div id="host-polls-controls">
+                <div class="panel-toolbar">
+                    <div class="toolbar-group">
+                        <button class="btn-ui primary" onclick="openCreatePollModal()">
+                            <i class="fa-solid fa-plus"></i> 新增互動題目
+                        </button>
+                        <button class="btn-ui" id="btn-lock-poll" onclick="togglePollLock()">
+                            <i class="fa-solid fa-lock-open"></i> 開放作答中
+                        </button>
+                        <button class="btn-ui" id="btn-show-results" onclick="togglePollResults()">
+                            <i class="fa-solid fa-eye"></i> 顯示結果
+                        </button>
+                        <button class="btn-ui amber" id="btn-reveal-answer" onclick="toggleRevealAnswer()" style="display:none;">
+                            <i class="fa-solid fa-award"></i> 公布正解
+                        </button>
+                    </div>
+                    <div class="toolbar-group">
+                        <button class="btn-ui danger" onclick="deleteCurrentPoll()" title="刪除目前題目">
+                            <i class="fa-solid fa-trash-can"></i> 刪除此題
+                        </button>
+                    </div>
+                </div>
+
+                <div class="poll-selector-strip" id="poll-selector-strip"></div>
+            </div>
+
+            <!-- 當前進行中的題目舞臺 -->
+            <div id="poll-stage"></div>
+        </section>
+
+    </main>
+
+    <!-- 主控端底部資料操作列 (一鍵匯入 / 匯出 JSON & 重置) -->
+    <div class="session-footer-bar" id="host-session-bar">
+        <button class="btn-ui" onclick="openParticipantsModal()">
+            <i class="fa-solid fa-users"></i> 參與名單
+        </button>
+        <button class="btn-ui" onclick="exportJson()">
+            <i class="fa-solid fa-file-export"></i> 匯出 JSON
+        </button>
+        <button class="btn-ui" onclick="triggerImportJson()">
+            <i class="fa-solid fa-file-import"></i> 匯入 JSON
+        </button>
+        <button class="btn-ui danger" onclick="resetAllSessionData()">
+            <i class="fa-solid fa-rotate-right"></i> 重置紀錄
+        </button>
+        <input type="file" id="json-import-input" accept=".json,application/json" style="display:none;" onchange="handleImportJson(event)">
+    </div>
+
+    <!-- 頁尾設計 -->
+    <footer>
+        <div>
+            <a href="https://www.facebook.com/happyliyuchilltiger/" target="_blank" class="fb-link" title="前往粉絲專頁">
+                <i class="fa-brands fa-facebook"></i> 快樂鯉魚秋老虎
+            </a>
+        </div>
+        <p class="copyright">Copyright &copy; Liyuchiutiger Gongminshen</p>
+    </footer>
+
+    <!-- 新增投票題目彈窗 -->
+    <div class="modal-overlay" id="create-poll-modal" onclick="closeCreatePollModal()">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-square-poll-vertical"></i> 新增互動題目</h3>
+                <button class="icon-btn" onclick="closeCreatePollModal()" style="border-radius:50%;">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="form-field">
+                <label>互動類型</label>
+                <select id="new-poll-type" onchange="handleNewPollTypeChange()">
+                    <option value="choice">單選 / 測驗選擇題</option>
+                    <option value="multiple">複選題</option>
+                    <option value="wordcloud">文字雲</option>
+                    <option value="rating">星級評分 (1-5 星)</option>
+                    <option value="opentext">開放文字牆</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label>題目名稱</label>
+                <input type="text" id="new-poll-title" maxlength="120" placeholder="例如：今天哪個段落讓你最有收穫？">
+            </div>
+
+            <div class="form-field" id="new-poll-options-area">
+                <label>選項設定（可勾選右方星號設為正解）</label>
+                <div id="new-poll-options-list"></div>
+                <button class="btn-ui" onclick="addNewPollOptionInput()" style="margin-top:4px;">
+                    <i class="fa-solid fa-plus"></i> 增加選項
+                </button>
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+                <button class="btn-ui" onclick="closeCreatePollModal()">取消</button>
+                <button class="btn-ui primary" onclick="confirmCreatePoll()">
+                    <i class="fa-solid fa-check"></i> 建立並啟動
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 參與名單檢視彈窗 -->
+    <div class="modal-overlay" id="participants-modal" onclick="closeParticipantsModal()">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-users"></i> 參與者名單</h3>
+                <button class="icon-btn" onclick="closeParticipantsModal()" style="border-radius:50%;">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="participants-list-body" style="display:flex;flex-direction:column;gap:8px;max-height:50vh;overflow-y:auto;"></div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 全域狀態與模式判斷
+        // ==========================================
+        const urlParams = new URLSearchParams(window.location.search);
+        const targetHostId = urlParams.get('host');
+        const isStudentMode = Boolean(targetHostId);
+
+        const peerConfig = {
+            config: {
+                iceServers: [
+                    { urls: 'stun:stun.l.google.com:19302' },
+                    { urls: 'stun:stun1.l.google.com:19302' },
+                    { urls: 'stun:stun2.l.google.com:19302' }
+                ]
+            }
+        };
+
+        // 主控端資料模型 (全存於本臺記憶體)
+        let sessionState = {
+            moderationEnabled: false,
+            questions: [],
+            polls: [
+                {
+                    id: 'poll-demo-1',
+                    type: 'choice',
+                    title: '大家今天對這個主題的熟悉程度如何？',
+                    options: [
+                        { id: 'opt-1', text: '完全新手，第一次接觸', isCorrect: false },
+                        { id: 'opt-2', text: '略懂皮毛，想學更多實作', isCorrect: false },
+                        { id: 'opt-3', text: '經驗豐富，來交流切磋', isCorrect: false }
+                    ],
+                    isLocked: false,
+                    showResults: true,
+                    revealAnswer: false,
+                    votes: {} // participantId -> [optionId]
+                },
+                {
+                    id: 'poll-demo-2',
+                    type: 'wordcloud',
+                    title: '用一個詞形容你現在的狀態或期待！',
+                    options: [],
+                    isLocked: false,
+                    showResults: true,
+                    revealAnswer: false,
+                    entries: [] // { participantId, author, text, createdAt }
+                },
+                {
+                    id: 'poll-demo-3',
+                    type: 'rating',
+                    title: '為今天的開場節奏評個分吧！',
+                    options: [],
+                    isLocked: false,
+                    showResults: true,
+                    revealAnswer: false,
+                    votes: {} // participantId -> 1..5
+                }
+            ],
+            activePollId: 'poll-demo-1'
+        };
+
+        let participantsMap = new Map(); // participantId -> { id, name, lastActive }
+        let activeConnections = new Map();
+        let hostPeer = null;
+        let currentRoomId = '';
+        let customBaseUrl = '';
+        let isLargeQr = false;
+
+        // 介面狀態
+        let currentTab = 'qa';
+        let qaSortMode = 'popular'; // 'popular' | 'newest'
+        let showAnsweredQa = false;
+        let fabToastTimer = null;
+        let modalToastTimer = null;
+
+        // 參與者端狀態
+        let studentPeer = null;
+        let hostConn = null;
+        let participantId = '';
+        let syncedPublicState = null;
+        let connectTimeoutTimer = null;
+
+        const wordCloudColors = ['#10b981', '#3b82f6', '#8b5cf6', '#f59e0b', '#ec4899', '#06b6d4', '#ef4444'];
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (isStudentMode) {
+                initStudentMode();
+            } else {
+                initHostMode();
+            }
+        });
+
+        // ==========================================
+        // 分頁切換
+        // ==========================================
+        function switchTab(tab) {
+            currentTab = tab;
+            document.getElementById('tab-btn-qa').classList.toggle('active', tab === 'qa');
+            document.getElementById('tab-btn-polls').classList.toggle('active', tab === 'polls');
+            document.getElementById('panel-qa').style.display = tab === 'qa' ? 'block' : 'none';
+            document.getElementById('panel-polls').style.display = tab === 'polls' ? 'block' : 'none';
+        }
+
+        // ==========================================
+        // 主控端初始化與連線管理
+        // ==========================================
+        function generateRoomId() {
+            const chars = 'abcdefghjkmnpqrstuvwxyz23456789';
+            let code = '';
+            for (let i = 0; i < 6; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return `sld-${code}`;
+        }
+
+        function initHostMode() {
+            const savedRoom = sessionStorage.getItem('sld_host_room_id');
+            currentRoomId = savedRoom || generateRoomId();
+            sessionStorage.setItem('sld_host_room_id', currentRoomId);
+
+            if (window.location.protocol === 'file:') {
+                document.getElementById('file-protocol-warning').style.display = 'block';
+            }
+
+            setupHostPeer(currentRoomId);
+            renderQrCode();
+            initScanPanelDrag();
+            renderHostAll();
+        }
+
+        function getShareUrl() {
+            let baseUrl = customBaseUrl.trim();
+            if (!baseUrl) {
+                baseUrl = window.location.origin + window.location.pathname;
+                if (window.location.protocol === 'file:') {
+                    baseUrl = window.location.href.split('?')[0];
+                }
+            }
+            const separator = baseUrl.includes('?') ? '&' : '?';
+            return `${baseUrl}${separator}host=${encodeURIComponent(currentRoomId)}`;
+        }
+
+        function renderQrCode() {
+            const shareUrl = getShareUrl();
+            document.getElementById('host-room-id').textContent = currentRoomId;
+            const qrBox = document.getElementById('qrcode-box');
+            qrBox.innerHTML = '';
+            const size = isLargeQr ? 236 : 156;
+            new QRCode(qrBox, {
+                text: shareUrl,
+                width: size,
+                height: size,
+                colorDark: '#1e293b',
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.M
+            });
+        }
+
+        function toggleQrSize() {
+            isLargeQr = !isLargeQr;
+            const panel = document.getElementById('scan-floating-panel');
+            const btn = document.getElementById('btn-toggle-qr-size');
+            if (isLargeQr) {
+                panel.classList.add('large-qr');
+                btn.innerHTML = '<i class="fa-solid fa-compress"></i> 縮小';
+            } else {
+                panel.classList.remove('large-qr');
+                btn.innerHTML = '<i class="fa-solid fa-expand"></i> 放大';
+            }
+            renderQrCode();
+            keepPanelInViewport();
+        }
+
+        function toggleScanPanel() {
+            const panel = document.getElementById('scan-floating-panel');
+            panel.classList.toggle('show');
+            if (panel.classList.contains('show')) {
+                keepPanelInViewport();
+            }
+        }
+
+        function closeScanPanel() {
+            document.getElementById('scan-floating-panel').classList.remove('show');
+        }
+
+        function keepPanelInViewport() {
+            const panel = document.getElementById('scan-floating-panel');
+            if (panel.style.left) {
+                const rect = panel.getBoundingClientRect();
+                const maxX = Math.max(0, window.innerWidth - rect.width);
+                const maxY = Math.max(0, window.innerHeight - rect.height);
+                panel.style.left = `${Math.max(0, Math.min(rect.left, maxX))}px`;
+                panel.style.top = `${Math.max(0, Math.min(rect.top, maxY))}px`;
+            }
+        }
+
+        function initScanPanelDrag() {
+            const panel = document.getElementById('scan-floating-panel');
+            const handle = document.getElementById('scan-panel-drag-handle');
+            let dragging = false;
+            let offsetX = 0;
+            let offsetY = 0;
+
+            handle.addEventListener('mousedown', startDrag);
+            document.addEventListener('mousemove', moveDrag);
+            document.addEventListener('mouseup', endDrag);
+
+            handle.addEventListener('touchstart', startDrag, { passive: false });
+            document.addEventListener('touchmove', moveDrag, { passive: false });
+            document.addEventListener('touchend', endDrag);
+
+            function startDrag(e) {
+                if (e.target.closest('button')) return;
+                dragging = true;
+                const cx = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
+                const cy = e.type === 'touchstart' ? e.touches[0].clientY : e.clientY;
+                const rect = panel.getBoundingClientRect();
+                offsetX = cx - rect.left;
+                offsetY = cy - rect.top;
+                if (e.type === 'touchstart') e.preventDefault();
+            }
+
+            function moveDrag(e) {
+                if (!dragging) return;
+                const cx = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
+                const cy = e.type === 'touchmove' ? e.touches[0].clientY : e.clientY;
+                const rect = panel.getBoundingClientRect();
+                const maxX = Math.max(0, window.innerWidth - rect.width);
+                const maxY = Math.max(0, window.innerHeight - rect.height);
+                panel.style.left = `${Math.max(0, Math.min(cx - offsetX, maxX))}px`;
+                panel.style.top = `${Math.max(0, Math.min(cy - offsetY, maxY))}px`;
+                panel.style.right = 'auto';
+                panel.style.bottom = 'auto';
+                if (e.type === 'touchmove') e.preventDefault();
+            }
+
+            function endDrag() {
+                dragging = false;
+            }
+        }
+
+        function setupHostPeer(roomId) {
+            if (hostPeer) {
+                try { hostPeer.destroy(); } catch (e) {}
+            }
+            activeConnections.clear();
+            updateHostCounts();
+            setHostBadge('connecting', '<i class="fa-solid fa-spinner fa-spin"></i> 準備中');
+
+            hostPeer = new Peer(roomId, peerConfig);
+
+            hostPeer.on('open', (id) => {
+                currentRoomId = id;
+                sessionStorage.setItem('sld_host_room_id', id);
+                renderQrCode();
+                setHostBadge('ready', '<i class="fa-solid fa-circle-check"></i> 已就緒');
+            });
+
+            hostPeer.on('connection', (conn) => {
+                activeConnections.set(conn.peer, conn);
+                updateHostCounts();
+
+                conn.on('open', () => {
+                    conn.send({ type: 'state_sync', state: buildPublicState() });
+                });
+
+                conn.on('data', (data) => {
+                    if (!data || typeof data !== 'object') return;
+                    handleHostIncomingData(conn, data);
+                });
+
+                conn.on('close', () => {
+                    activeConnections.delete(conn.peer);
+                    updateHostCounts();
+                });
+
+                conn.on('error', () => {
+                    activeConnections.delete(conn.peer);
+                    updateHostCounts();
+                });
+            });
+
+            hostPeer.on('disconnected', () => {
+                setHostBadge('connecting', '<i class="fa-solid fa-rotate fa-spin"></i> 重連中');
+                setTimeout(() => {
+                    if (hostPeer && !hostPeer.destroyed) hostPeer.reconnect();
+                }, 1500);
+            });
+
+            hostPeer.on('error', (err) => {
+                if (err.type === 'unavailable-id') {
+                    currentRoomId = generateRoomId();
+                    sessionStorage.setItem('sld_host_room_id', currentRoomId);
+                    setupHostPeer(currentRoomId);
+                } else {
+                    setHostBadge('error', '<i class="fa-solid fa-triangle-exclamation"></i> 異常');
+                }
+            });
+        }
+
+        function setHostBadge(state, htmlText) {
+            const badge = document.getElementById('host-status-badge');
+            badge.className = `status-badge status-${state}`;
+            badge.innerHTML = htmlText;
+        }
+
+        function registerParticipant(pid, name) {
+            const cleanName = String(name || '').trim().slice(0, 20) || '匿名參與者';
+            participantsMap.set(pid, {
+                id: pid,
+                name: cleanName,
+                lastActive: new Date().toISOString()
+            });
+            updateHostCounts();
+            return cleanName;
+        }
+
+        function handleHostIncomingData(conn, data) {
+            const pid = String(data.participantId || conn.peer);
+            const author = registerParticipant(pid, data.name);
+
+            if (data.type === 'hello') {
+                if (conn.open) conn.send({ type: 'state_sync', state: buildPublicState() });
+                return;
+            }
+
+            if (data.type === 'submit_question') {
+                const text = String(data.text || '').trim().slice(0, 200);
+                if (!text) return;
+                const q = {
+                    id: 'q-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                    text,
+                    author,
+                    participantId: pid,
+                    upvoters: [],
+                    isApproved: !sessionState.moderationEnabled,
+                    isAnswered: false,
+                    isPinned: false,
+                    createdAt: new Date().toISOString()
+                };
+                sessionState.questions.push(q);
+                renderHostAll();
+                broadcastState();
+                notifyFab(q.isApproved ? '收到新提問' : '收到待審核提問');
+                if (conn.open) {
+                    conn.send({ type: 'ack_question', approved: q.isApproved });
+                }
+                return;
+            }
+
+            if (data.type === 'toggle_upvote') {
+                const q = sessionState.questions.find(item => item.id === data.questionId && item.isApproved);
+                if (!q) return;
+                const idx = q.upvoters.indexOf(pid);
+                if (idx >= 0) {
+                    q.upvoters.splice(idx, 1);
+                } else {
+                    q.upvoters.push(pid);
+                }
+                renderHostAll();
+                broadcastState();
+                return;
+            }
+
+            if (data.type === 'submit_poll_vote') {
+                const poll = sessionState.polls.find(p => p.id === data.pollId);
+                if (!poll || poll.isLocked) return;
+
+                if (poll.type === 'choice' || poll.type === 'multiple') {
+                    const validIds = new Set(poll.options.map(o => o.id));
+                    const picked = Array.isArray(data.optionIds)
+                        ? data.optionIds.filter(id => validIds.has(id))
+                        : [];
+                    if (picked.length === 0) return;
+                    poll.votes[pid] = poll.type === 'choice' ? [picked[0]] : Array.from(new Set(picked));
+                } else if (poll.type === 'rating') {
+                    const score = Number(data.score);
+                    if (score >= 1 && score <= 5) {
+                        poll.votes[pid] = score;
+                    }
+                } else if (poll.type === 'wordcloud' || poll.type === 'opentext') {
+                    const maxLen = poll.type === 'wordcloud' ? 30 : 200;
+                    const text = String(data.text || '').trim().slice(0, maxLen);
+                    if (!text) return;
+                    poll.entries.push({
+                        id: 'ent-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                        participantId: pid,
+                        author,
+                        text,
+                        createdAt: new Date().toISOString()
+                    });
+                }
+
+                renderHostAll();
+                broadcastState();
+                notifyFab('收到新投票回應');
+                if (conn.open) {
+                    conn.send({ type: 'ack_poll', pollId: poll.id });
+                }
+            }
+        }
+
+        function buildPublicState() {
+            const activePoll = sessionState.polls.find(p => p.id === sessionState.activePollId) || null;
+            let safePoll = null;
+            if (activePoll) {
+                safePoll = {
+                    id: activePoll.id,
+                    type: activePoll.type,
+                    title: activePoll.title,
+                    options: activePoll.options.map(o => ({
+                        id: o.id,
+                        text: o.text,
+                        isCorrect: activePoll.revealAnswer ? Boolean(o.isCorrect) : false
+                    })),
+                    isLocked: activePoll.isLocked,
+                    showResults: activePoll.showResults,
+                    revealAnswer: activePoll.revealAnswer
+                };
+            }
+
+            const approvedQuestions = sessionState.questions
+                .filter(q => q.isApproved && !q.isAnswered)
+                .map(q => ({
+                    id: q.id,
+                    text: q.text,
+                    author: q.author,
+                    upvoters: q.upvoters,
+                    isPinned: q.isPinned,
+                    createdAt: q.createdAt
+                }));
+
+            return {
+                questions: approvedQuestions,
+                activePoll: safePoll
+            };
+        }
+
+        function broadcastState() {
+            const payload = { type: 'state_sync', state: buildPublicState() };
+            activeConnections.forEach(conn => {
+                if (conn && conn.open) {
+                    conn.send(payload);
+                }
+            });
+        }
+
+        function updateHostCounts() {
+            document.getElementById('connected-count').textContent = activeConnections.size;
+            document.getElementById('participant-count').textContent = participantsMap.size;
+            document.getElementById('fab-badge-count').textContent = activeConnections.size;
+        }
+
+        function notifyFab(text) {
+            const toast = document.getElementById('fab-toast');
+            document.getElementById('fab-toast-text').textContent = text;
+            toast.classList.add('show');
+            clearTimeout(fabToastTimer);
+            fabToastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+        }
+
+        function showModalToast(html) {
+            const el = document.getElementById('modal-toast');
+            el.innerHTML = html;
+            clearTimeout(modalToastTimer);
+            modalToastTimer = setTimeout(() => { el.innerHTML = ''; }, 2600);
+        }
+
+        function recreateHostRoom() {
+            currentRoomId = generateRoomId();
+            sessionStorage.setItem('sld_host_room_id', currentRoomId);
+            setupHostPeer(currentRoomId);
+            renderQrCode();
+            showModalToast('<i class="fa-solid fa-circle-check"></i> 已更換代碼');
+        }
+
+        function applyCustomBaseUrl() {
+            customBaseUrl = document.getElementById('custom-base-url').value.trim();
+            renderQrCode();
+            showModalToast('<i class="fa-solid fa-circle-check"></i> 已更新網址');
+        }
+
+        function copyShareUrl() {
+            const url = getShareUrl();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(() => {
+                    showModalToast('<i class="fa-solid fa-check"></i> 已複製連結');
+                }).catch(() => prompt('請複製連結：', url));
+            } else {
+                prompt('請複製連結：', url);
+            }
+        }
+
+        // ==========================================
+        // 主控端與參與者端：Q&A 邏輯
+        // ==========================================
+        function setQaSort(mode) {
+            qaSortMode = mode;
+            if (isStudentMode) {
+                document.getElementById('stu-sort-popular').classList.toggle('active', mode === 'popular');
+                document.getElementById('stu-sort-newest').classList.toggle('active', mode === 'newest');
+                renderStudentAll();
+            } else {
+                document.getElementById('btn-sort-popular').classList.toggle('active', mode === 'popular');
+                document.getElementById('btn-sort-newest').classList.toggle('active', mode === 'newest');
+                renderQaPanel();
+            }
+        }
+
+        function toggleQaArchived() {
+            showAnsweredQa = !showAnsweredQa;
+            const btn = document.getElementById('btn-filter-answered');
+            btn.classList.toggle('active', showAnsweredQa);
+            renderQaPanel();
+        }
+
+        function toggleModeration() {
+            sessionState.moderationEnabled = !sessionState.moderationEnabled;
+            document.getElementById('moderation-state-text').textContent = sessionState.moderationEnabled ? '開' : '關';
+            document.getElementById('btn-toggle-moderation').classList.toggle('active', sessionState.moderationEnabled);
+            renderQaPanel();
+        }
+
+        function submitQuestion() {
+            const input = document.getElementById('qa-input-text');
+            const text = input.value.trim().slice(0, 200);
+            if (!text) return;
+
+            if (isStudentMode) {
+                if (!hostConn || !hostConn.open) {
+                    setStudentHint('<i class="fa-solid fa-triangle-exclamation" style="color:var(--accent-rose);"></i> 尚未連線，請稍候再試');
+                    return;
+                }
+                hostConn.send({
+                    type: 'submit_question',
+                    participantId,
+                    name: getStudentName(),
+                    text
+                });
+                input.value = '';
+            } else {
+                // 主控端現場代為新增問題
+                sessionState.questions.push({
+                    id: 'q-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                    text,
+                    author: '現場提問',
+                    participantId: 'host',
+                    upvoters: [],
+                    isApproved: true,
+                    isAnswered: false,
+                    isPinned: false,
+                    createdAt: new Date().toISOString()
+                });
+                input.value = '';
+                renderHostAll();
+                broadcastState();
+            }
+        }
+
+        function hostUpvoteQuestion(qid) {
+            const q = sessionState.questions.find(i => i.id === qid);
+            if (!q) return;
+            const idx = q.upvoters.indexOf('host');
+            if (idx >= 0) q.upvoters.splice(idx, 1);
+            else q.upvoters.push('host');
+            renderHostAll();
+            broadcastState();
+        }
+
+        function studentUpvoteQuestion(qid) {
+            if (!hostConn || !hostConn.open) return;
+            hostConn.send({
+                type: 'toggle_upvote',
+                participantId,
+                name: getStudentName(),
+                questionId: qid
+            });
+        }
+
+        function approveQuestion(qid) {
+            const q = sessionState.questions.find(i => i.id === qid);
+            if (q) q.isApproved = true;
+            renderHostAll();
+            broadcastState();
+        }
+
+        function pinQuestion(qid) {
+            const target = sessionState.questions.find(i => i.id === qid);
+            if (!target) return;
+            const nextPin = !target.isPinned;
+            sessionState.questions.forEach(i => { i.isPinned = false; });
+            target.isPinned = nextPin;
+            renderHostAll();
+            broadcastState();
+        }
+
+        function toggleAnsweredQuestion(qid) {
+            const q = sessionState.questions.find(i => i.id === qid);
+            if (!q) return;
+            q.isAnswered = !q.isAnswered;
+            if (q.isAnswered) q.isPinned = false;
+            renderHostAll();
+            broadcastState();
+        }
+
+        function deleteQuestion(qid) {
+            sessionState.questions = sessionState.questions.filter(i => i.id !== qid);
+            renderHostAll();
+            broadcastState();
+        }
+
+        function sortQuestionsList(list) {
+            return [...list].sort((a, b) => {
+                if (a.isPinned !== b.isPinned) return a.isPinned ? -1 : 1;
+                if (qaSortMode === 'popular') {
+                    const diff = b.upvoters.length - a.upvoters.length;
+                    if (diff !== 0) return diff;
+                }
+                return new Date(b.createdAt) - new Date(a.createdAt);
+            });
+        }
+
+        function renderQaPanel() {
+            const approved = sessionState.questions.filter(q => q.isApproved);
+            const pendingCount = approved.filter(q => !q.isAnswered).length;
+            const answeredCount = approved.filter(q => q.isAnswered).length;
+
+            document.getElementById('tab-qa-count').textContent = pendingCount;
+            document.getElementById('qa-pending-num').textContent = showAnsweredQa ? answeredCount : pendingCount;
+            const filterBtn = document.getElementById('btn-filter-answered');
+            filterBtn.innerHTML = showAnsweredQa
+                ? `<i class="fa-solid fa-check-double"></i> 已回答 (${answeredCount})`
+                : `<i class="fa-solid fa-box-archive"></i> 待回答 (${pendingCount})`;
+
+            // 待審核區塊
+            const modPending = sessionState.questions.filter(q => !q.isApproved);
+            const modBox = document.getElementById('qa-moderation-box');
+            if (modPending.length > 0) {
+                modBox.style.display = 'block';
+                document.getElementById('qa-mod-count').textContent = modPending.length;
+                document.getElementById('qa-mod-list').innerHTML = modPending.map(q => `
+                    <div class="qa-item">
+                        <div class="qa-content">
+                            <div class="qa-meta">
+                                <span class="qa-author"><i class="fa-regular fa-user"></i> ${escapeHtml(q.author)}</span>
+                                <span>${formatTime(q.createdAt)}</span>
+                            </div>
+                            <div class="qa-text">${escapeHtml(q.text)}</div>
+                        </div>
+                        <div class="qa-actions">
+                            <button class="btn-ui primary" onclick="approveQuestion('${q.id}')">
+                                <i class="fa-solid fa-check"></i> 核准
+                            </button>
+                            <button class="icon-btn del" onclick="deleteQuestion('${q.id}')" title="忽略刪除">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                modBox.style.display = 'none';
+            }
+
+            // 主列表
+            const targetList = sortQuestionsList(approved.filter(q => q.isAnswered === showAnsweredQa));
+            const listEl = document.getElementById('qa-list');
+            if (targetList.length === 0) {
+                listEl.innerHTML = `
+                    <div style="text-align:center;padding:34px 10px;color:var(--text-muted);">
+                        <i class="fa-regular fa-comments" style="font-size:2.2rem;opacity:0.4;display:block;margin-bottom:8px;"></i>
+                        ${showAnsweredQa ? '目前尚無已回答的問題' : '目前還沒有提問，邀請大家掃碼發問吧！'}
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = targetList.map(q => {
+                const voted = q.upvoters.includes('host');
+                return `
+                    <div class="qa-item ${q.isPinned ? 'pinned' : ''}">
+                        <button class="qa-upvote-box ${voted ? 'voted' : ''}" onclick="hostUpvoteQuestion('${q.id}')" title="點讚支持">
+                            <i class="fa-solid fa-thumbs-up"></i>
+                            <span>${q.upvoters.length}</span>
+                        </button>
+                        <div class="qa-content">
+                            <div class="qa-meta">
+                                <span class="qa-author"><i class="fa-regular fa-user"></i> ${escapeHtml(q.author)}</span>
+                                <span><i class="fa-regular fa-clock"></i> ${formatTime(q.createdAt)}</span>
+                                ${q.isPinned ? '<span class="qa-badge-pin"><i class="fa-solid fa-thumbtack"></i> 回答焦點</span>' : ''}
+                            </div>
+                            <div class="qa-text">${escapeHtml(q.text)}</div>
+                        </div>
+                        <div class="qa-actions">
+                            ${!q.isAnswered ? `
+                                <button class="icon-btn ${q.isPinned ? 'active' : ''}" onclick="pinQuestion('${q.id}')" title="設為回答焦點">
+                                    <i class="fa-solid fa-thumbtack"></i>
+                                </button>
+                            ` : ''}
+                            <button class="icon-btn ${q.isAnswered ? 'active' : ''}" onclick="toggleAnsweredQuestion('${q.id}')" title="${q.isAnswered ? '移回待回答' : '標記已回答'}">
+                                <i class="fa-solid fa-check"></i>
+                            </button>
+                            <button class="icon-btn del" onclick="deleteQuestion('${q.id}')" title="刪除">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 主控端：即時投票 (Poll) 管理與視覺化
+        // ==========================================
+        const pollTypeMeta = {
+            choice: { label: '單選投票', icon: 'fa-circle-dot' },
+            multiple: { label: '複選投票', icon: 'fa-square-check' },
+            wordcloud: { label: '文字雲', icon: 'fa-cloud' },
+            rating: { label: '星級評分', icon: 'fa-star' },
+            opentext: { label: '開放文字', icon: 'fa-align-left' }
+        };
+
+        function getActivePoll() {
+            return sessionState.polls.find(p => p.id === sessionState.activePollId) || sessionState.polls[0] || null;
+        }
+
+        function selectHostPoll(pollId) {
+            sessionState.activePollId = pollId;
+            renderPollsPanel();
+            broadcastState();
+        }
+
+        function togglePollLock() {
+            const poll = getActivePoll();
+            if (!poll) return;
+            poll.isLocked = !poll.isLocked;
+            renderPollsPanel();
+            broadcastState();
+        }
+
+        function togglePollResults() {
+            const poll = getActivePoll();
+            if (!poll) return;
+            poll.showResults = !poll.showResults;
+            renderPollsPanel();
+            broadcastState();
+        }
+
+        function toggleRevealAnswer() {
+            const poll = getActivePoll();
+            if (!poll) return;
+            poll.revealAnswer = !poll.revealAnswer;
+            renderPollsPanel();
+            broadcastState();
+        }
+
+        function deleteCurrentPoll() {
+            const poll = getActivePoll();
+            if (!poll) return;
+            sessionState.polls = sessionState.polls.filter(p => p.id !== poll.id);
+            sessionState.activePollId = sessionState.polls[0] ? sessionState.polls[0].id : null;
+            renderHostAll();
+            broadcastState();
+        }
+
+        function hostVoteChoice(optionId) {
+            const poll = getActivePoll();
+            if (!poll || poll.isLocked) return;
+            if (poll.type === 'choice') {
+                poll.votes['host'] = [optionId];
+            } else {
+                const cur = new Set(poll.votes['host'] || []);
+                if (cur.has(optionId)) cur.delete(optionId);
+                else cur.add(optionId);
+                if (cur.size > 0) poll.votes['host'] = Array.from(cur);
+                else delete poll.votes['host'];
+            }
+            renderPollsPanel();
+        }
+
+        function renderPollsPanel() {
+            document.getElementById('tab-polls-count').textContent = sessionState.polls.length;
+
+            // 題目選擇條
+            const strip = document.getElementById('poll-selector-strip');
+            strip.innerHTML = sessionState.polls.map(p => {
+                const isActive = p.id === sessionState.activePollId;
+                const meta = pollTypeMeta[p.type] || pollTypeMeta.choice;
+                return `
+                    <button class="poll-pill ${isActive ? 'active' : ''}" onclick="selectHostPoll('${p.id}')" title="${escapeHtml(p.title)}">
+                        ${isActive ? '<span class="live-dot"></span>' : `<i class="fa-solid ${meta.icon}" style="color:var(--text-muted);"></i>`}
+                        <span class="poll-pill-text">${escapeHtml(p.title)}</span>
+                    </button>
+                `;
+            }).join('');
+
+            const poll = getActivePoll();
+            const stage = document.getElementById('poll-stage');
+
+            const lockBtn = document.getElementById('btn-lock-poll');
+            const showBtn = document.getElementById('btn-show-results');
+            const revealBtn = document.getElementById('btn-reveal-answer');
+
+            if (!poll) {
+                lockBtn.style.display = 'none';
+                showBtn.style.display = 'none';
+                revealBtn.style.display = 'none';
+                stage.innerHTML = `
+                    <div style="text-align:center;padding:38px 16px;color:var(--text-muted);">
+                        <i class="fa-solid fa-square-poll-vertical" style="font-size:2.4rem;opacity:0.4;display:block;margin-bottom:8px;"></i>
+                        尚未建立任何互動題目，請點擊上方「新增互動題目」！
+                    </div>
+                `;
+                return;
+            }
+
+            lockBtn.style.display = 'inline-flex';
+            showBtn.style.display = 'inline-flex';
+            lockBtn.classList.toggle('active', poll.isLocked);
+            lockBtn.innerHTML = poll.isLocked
+                ? '<i class="fa-solid fa-lock"></i> 已鎖定作答'
+                : '<i class="fa-solid fa-lock-open"></i> 開放作答中';
+
+            showBtn.classList.toggle('active', poll.showResults);
+            showBtn.innerHTML = poll.showResults
+                ? '<i class="fa-solid fa-eye"></i> 顯示結果'
+                : '<i class="fa-solid fa-eye-slash"></i> 隱藏結果';
+
+            const hasCorrect = (poll.type === 'choice' || poll.type === 'multiple') && poll.options.some(o => o.isCorrect);
+            revealBtn.style.display = hasCorrect ? 'inline-flex' : 'none';
+            revealBtn.classList.toggle('active', poll.revealAnswer);
+            revealBtn.innerHTML = poll.revealAnswer
+                ? '<i class="fa-solid fa-award"></i> 已公布正解'
+                : '<i class="fa-solid fa-award"></i> 公布正解';
+
+            const meta = pollTypeMeta[poll.type] || pollTypeMeta.choice;
+            const totalParticipants = (poll.type === 'wordcloud' || poll.type === 'opentext')
+                ? poll.entries.length
+                : Object.keys(poll.votes).length;
+
+            let bodyHtml = '';
+            if (!poll.showResults) {
+                bodyHtml = `
+                    <div class="hidden-results-placeholder">
+                        <i class="fa-solid fa-eye-slash" style="font-size:2.2rem;margin-bottom:8px;display:block;"></i>
+                        目前結果已暫時隱藏（已累計 <strong>${totalParticipants}</strong> 筆回應）
+                    </div>
+                `;
+            } else if (poll.type === 'choice' || poll.type === 'multiple') {
+                const counts = {};
+                poll.options.forEach(o => { counts[o.id] = 0; });
+                let totalSelections = 0;
+                Object.values(poll.votes).forEach(arr => {
+                    if (Array.isArray(arr)) {
+                        arr.forEach(oid => {
+                            if (counts[oid] !== undefined) {
+                                counts[oid]++;
+                                totalSelections++;
+                            }
+                        });
+                    }
+                });
+                const denom = poll.type === 'choice' ? totalParticipants : (totalParticipants || 1);
+
+                bodyHtml = `<div class="choice-results">` + poll.options.map(o => {
+                    const cnt = counts[o.id] || 0;
+                    const pct = totalParticipants > 0 ? Math.round((cnt / denom) * 100) : 0;
+                    const showCorrectStyle = poll.revealAnswer && o.isCorrect;
+                    return `
+                        <div class="choice-row ${showCorrectStyle ? 'is-correct' : ''}" onclick="hostVoteChoice('${o.id}')" title="主控端也可點擊測試或代投">
+                            <div class="choice-bar-bg" style="width:${pct}%;"></div>
+                            <div class="choice-row-inner">
+                                <span>
+                                    ${showCorrectStyle ? '<i class="fa-solid fa-circle-check" style="color:var(--brand-dark);margin-right:6px;"></i>' : ''}
+                                    ${escapeHtml(o.text)}
+                                </span>
+                                <span class="choice-stat">
+                                    <span>${cnt} 票</span>
+                                    <span>${pct}%</span>
+                                </span>
+                            </div>
+                        </div>
+                    `;
+                }).join('') + `</div>`;
+            } else if (poll.type === 'wordcloud') {
+                if (poll.entries.length === 0) {
+                    bodyHtml = `
+                        <div class="wordcloud-canvas" style="color:var(--text-muted);">
+                            <span><i class="fa-solid fa-cloud"></i> 等待大家傳送詞彙，文字雲將即時長大！</span>
+                        </div>
+                    `;
+                } else {
+                    const freq = new Map();
+                    poll.entries.forEach(e => {
+                        const key = e.text.trim();
+                        if (key) freq.set(key, (freq.get(key) || 0) + 1);
+                    });
+                    const words = Array.from(freq.entries());
+                    const maxCount = Math.max(...words.map(w => w[1]), 1);
+
+                    bodyHtml = `<div class="wordcloud-canvas">` + words.map(([word, count], idx) => {
+                        const ratio = maxCount === 1 ? 0.5 : (count - 1) / (maxCount - 1);
+                        const fontSize = (1.15 + ratio * 1.9).toFixed(2);
+                        const color = wordCloudColors[idx % wordCloudColors.length];
+                        return `<span class="wc-word" style="font-size:${fontSize}rem;color:${color};" title="${escapeHtml(word)} (${count} 次)">${escapeHtml(word)}</span>`;
+                    }).join('') + `</div>`;
+                }
+            } else if (poll.type === 'rating') {
+                const dist = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+                let sum = 0;
+                const vals = Object.values(poll.votes);
+                vals.forEach(v => {
+                    const n = Number(v);
+                    if (dist[n] !== undefined) {
+                        dist[n]++;
+                        sum += n;
+                    }
+                });
+                const avg = vals.length > 0 ? (sum / vals.length).toFixed(1) : '0.0';
+                const fullStars = Math.round(Number(avg));
+                let starsHtml = '';
+                for (let s = 1; s <= 5; s++) {
+                    starsHtml += s <= fullStars
+                        ? '<i class="fa-solid fa-star"></i>'
+                        : '<i class="fa-regular fa-star"></i>';
+                }
+
+                bodyHtml = `
+                    <div class="rating-summary-box">
+                        <div class="rating-big-score">
+                            <div class="rating-number">${avg}</div>
+                            <div class="rating-stars-display">${starsHtml}</div>
+                            <div style="font-size:0.86rem;color:var(--text-muted);">${vals.length} 人評分</div>
+                        </div>
+                        <div class="rating-bars">
+                            ${[5, 4, 3, 2, 1].map(star => {
+                                const c = dist[star];
+                                const p = vals.length > 0 ? Math.round((c / vals.length) * 100) : 0;
+                                return `
+                                    <div class="rating-bar-row">
+                                        <span style="min-width:42px;">${star} <i class="fa-solid fa-star" style="color:var(--accent-amber);"></i></span>
+                                        <div class="rating-track"><div class="rating-fill" style="width:${p}%;"></div></div>
+                                        <span style="min-width:34px;text-align:right;">${c}</span>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (poll.type === 'opentext') {
+                if (poll.entries.length === 0) {
+                    bodyHtml = `
+                        <div class="hidden-results-placeholder">
+                            <i class="fa-solid fa-align-left" style="font-size:2rem;margin-bottom:8px;display:block;opacity:0.4;"></i>
+                            等待大家送出想法...
+                        </div>
+                    `;
+                } else {
+                    const reversed = [...poll.entries].reverse();
+                    bodyHtml = `<div class="opentext-grid">` + reversed.map(ent => `
+                        <div class="opentext-card">
+                            <div class="opentext-body">${escapeHtml(ent.text)}</div>
+                            <div class="opentext-author">
+                                <span><i class="fa-regular fa-user"></i> ${escapeHtml(ent.author)}</span>
+                                <span>${formatTime(ent.createdAt)}</span>
+                            </div>
+                        </div>
+                    `).join('') + `</div>`;
+                }
+            }
+
+            stage.innerHTML = `
+                <div class="poll-stage-header">
+                    <div>
+                        <h2 class="poll-question-title">${escapeHtml(poll.title)}</h2>
+                        <span class="poll-type-tag">
+                            <i class="fa-solid ${meta.icon}"></i> ${meta.label}
+                            &nbsp;|&nbsp;
+                            <i class="fa-solid fa-users"></i> ${totalParticipants} 筆回應
+                        </span>
+                    </div>
+                </div>
+                ${bodyHtml}
+            `;
+        }
+
+        // ==========================================
+        // 新增互動題目彈窗邏輯
+        // ==========================================
+        let draftOptions = [
+            { text: '', isCorrect: false },
+            { text: '', isCorrect: false },
+            { text: '', isCorrect: false }
+        ];
+
+        function openCreatePollModal() {
+            document.getElementById('new-poll-type').value = 'choice';
+            document.getElementById('new-poll-title').value = '';
+            draftOptions = [
+                { text: '', isCorrect: false },
+                { text: '', isCorrect: false },
+                { text: '', isCorrect: false }
+            ];
+            handleNewPollTypeChange();
+            renderDraftOptions();
+            document.getElementById('create-poll-modal').classList.add('show');
+        }
+
+        function closeCreatePollModal() {
+            document.getElementById('create-poll-modal').classList.remove('show');
+        }
+
+        function handleNewPollTypeChange() {
+            const type = document.getElementById('new-poll-type').value;
+            document.getElementById('new-poll-options-area').style.display =
+                (type === 'choice' || type === 'multiple') ? 'block' : 'none';
+        }
+
+        function renderDraftOptions() {
+            const list = document.getElementById('new-poll-options-list');
+            list.innerHTML = draftOptions.map((opt, idx) => `
+                <div class="option-edit-row">
+                    <input type="text" value="${escapeHtml(opt.text)}" placeholder="選項 ${idx + 1}" oninput="draftOptions[${idx}].text = this.value">
+                    <button class="icon-btn ${opt.isCorrect ? 'active' : ''}" onclick="toggleDraftCorrect(${idx})" title="標記為正解">
+                        <i class="fa-solid fa-star"></i>
+                    </button>
+                    ${draftOptions.length > 2 ? `
+                        <button class="icon-btn del" onclick="removeDraftOption(${idx})" title="刪除選項">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        function addNewPollOptionInput() {
+            if (draftOptions.length >= 10) return;
+            draftOptions.push({ text: '', isCorrect: false });
+            renderDraftOptions();
+        }
+
+        function removeDraftOption(idx) {
+            draftOptions.splice(idx, 1);
+            renderDraftOptions();
+        }
+
+        function toggleDraftCorrect(idx) {
+            const type = document.getElementById('new-poll-type').value;
+            if (type === 'choice') {
+                const nextState = !draftOptions[idx].isCorrect;
+                draftOptions.forEach(o => { o.isCorrect = false; });
+                draftOptions[idx].isCorrect = nextState;
+            } else {
+                draftOptions[idx].isCorrect = !draftOptions[idx].isCorrect;
+            }
+            renderDraftOptions();
+        }
+
+        function confirmCreatePoll() {
+            const type = document.getElementById('new-poll-type').value;
+            const title = document.getElementById('new-poll-title').value.trim();
+            if (!title) {
+                alert('請輸入題目名稱');
+                return;
+            }
+
+            let options = [];
+            if (type === 'choice' || type === 'multiple') {
+                options = draftOptions
+                    .map((o, i) => ({
+                        id: 'opt-' + Date.now() + '-' + i,
+                        text: o.text.trim(),
+                        isCorrect: Boolean(o.isCorrect)
+                    }))
+                    .filter(o => o.text.length > 0);
+                if (options.length < 2) {
+                    alert('選擇題至少需要兩個選項');
+                    return;
+                }
+            }
+
+            const newPoll = {
+                id: 'poll-' + Date.now(),
+                type,
+                title,
+                options,
+                isLocked: false,
+                showResults: true,
+                revealAnswer: false,
+                votes: {},
+                entries: []
+            };
+
+            sessionState.polls.push(newPoll);
+            sessionState.activePollId = newPoll.id;
+            closeCreatePollModal();
+            switchTab('polls');
+            renderHostAll();
+            broadcastState();
+        }
+
+        // ==========================================
+        // 參與名單 Modal
+        // ==========================================
+        function openParticipantsModal() {
+            const body = document.getElementById('participants-list-body');
+            const list = Array.from(participantsMap.values());
+            if (list.length === 0) {
+                body.innerHTML = '<div style="text-align:center;padding:24px;color:var(--text-muted);">目前尚未有掃碼參與紀錄</div>';
+            } else {
+                body.innerHTML = list.map(p => `
+                    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#f8fafc;border-radius:12px;border:1px solid var(--border-light);">
+                        <span style="font-weight:700;"><i class="fa-regular fa-user" style="color:var(--brand-dark);margin-right:6px;"></i>${escapeHtml(p.name)}</span>
+                        <span style="font-size:0.8rem;color:var(--text-muted);">${formatTime(p.lastActive)}</span>
+                    </div>
+                `).join('');
+            }
+            document.getElementById('participants-modal').classList.add('show');
+        }
+
+        function closeParticipantsModal() {
+            document.getElementById('participants-modal').classList.remove('show');
+        }
+
+        // ==========================================
+        // JSON 一鍵匯出 / 匯入 & 重置
+        // ==========================================
+        function exportJson() {
+            const payload = {
+                app: 'Shenlido',
+                version: 1,
+                exportedAt: new Date().toISOString(),
+                sessionState,
+                participants: Array.from(participantsMap.values())
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Shenlido_紀錄_${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            notifyFab('已匯出 JSON 紀錄');
+        }
+
+        function triggerImportJson() {
+            const input = document.getElementById('json-import-input');
+            input.value = '';
+            input.click();
+        }
+
+        function handleImportJson(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (!data || !data.sessionState || !Array.isArray(data.sessionState.polls)) {
+                        throw new Error('格式無效');
+                    }
+                    sessionState = {
+                        moderationEnabled: Boolean(data.sessionState.moderationEnabled),
+                        questions: Array.isArray(data.sessionState.questions) ? data.sessionState.questions : [],
+                        polls: data.sessionState.polls,
+                        activePollId: data.sessionState.activePollId || (data.sessionState.polls[0] ? data.sessionState.polls[0].id : null)
+                    };
+                    participantsMap.clear();
+                    if (Array.isArray(data.participants)) {
+                        data.participants.forEach(p => {
+                            if (p && p.id) participantsMap.set(p.id, p);
+                        });
+                    }
+                    updateHostCounts();
+                    renderHostAll();
+                    broadcastState();
+                    notifyFab('JSON 匯入成功');
+                } catch (err) {
+                    alert('匯入失敗：請確認選擇的是 Shenlido 匯出的有效 JSON 檔案。');
+                }
+            };
+            reader.readAsText(file, 'utf-8');
+        }
+
+        function resetAllSessionData() {
+            if (!confirm('確定要清空目前的問答紀錄與所有投票作答數據嗎？（投票題目會保留）')) return;
+            sessionState.questions = [];
+            sessionState.polls.forEach(p => {
+                p.votes = {};
+                p.entries = [];
+                p.revealAnswer = false;
+            });
+            participantsMap.clear();
+            updateHostCounts();
+            renderHostAll();
+            broadcastState();
+            notifyFab('已重置作答紀錄');
+        }
+
+        function renderHostAll() {
+            renderQaPanel();
+            renderPollsPanel();
+        }
+
+        // ==========================================
+        // 參與者手機端邏輯
+        // ==========================================
+        function initStudentMode() {
+            participantId = sessionStorage.getItem('sld_participant_id');
+            if (!participantId) {
+                participantId = 'stu-' + Math.random().toString(36).slice(2, 10);
+                sessionStorage.setItem('sld_participant_id', participantId);
+            }
+
+            // 隱藏主控端專用 UI
+            document.getElementById('host-fab-container').style.display = 'none';
+            document.getElementById('scan-floating-panel').style.display = 'none';
+            document.getElementById('host-qa-toolbar').style.display = 'none';
+            document.getElementById('host-polls-controls').style.display = 'none';
+            document.getElementById('host-session-bar').style.display = 'none';
+
+            // 顯示參與者端 UI
+            document.getElementById('student-bar').style.display = 'flex';
+            document.getElementById('student-qa-toolbar').style.display = 'flex';
+            document.getElementById('header-sub').textContent = '參與即時問答與互動投票';
+
+            const nameInput = document.getElementById('student-name-input');
+            const savedName = sessionStorage.getItem('sld_participant_name');
+            if (savedName) nameInput.value = savedName;
+            nameInput.addEventListener('input', () => {
+                sessionStorage.setItem('sld_participant_name', nameInput.value);
+            });
+
+            setupStudentPeer();
+        }
+
+        function getStudentName() {
+            return document.getElementById('student-name-input').value.trim() || '匿名參與者';
+        }
+
+        function setStudentHint(html) {
+            document.getElementById('student-hint-msg').innerHTML = html;
+        }
+
+        function setStudentBadge(state, html) {
+            const badge = document.getElementById('student-status-badge');
+            badge.className = `status-badge status-${state}`;
+            badge.innerHTML = html;
+        }
+
+        function setupStudentPeer() {
+            if (studentPeer) {
+                try { studentPeer.destroy(); } catch (e) {}
+            }
+            setStudentBadge('connecting', '<i class="fa-solid fa-spinner fa-spin"></i> 連線中');
+            document.getElementById('btn-student-reconnect').style.display = 'none';
+
+            studentPeer = new Peer(peerConfig);
+            studentPeer.on('open', () => connectToHost());
+            studentPeer.on('error', () => {
+                setStudentBadge('error', '<i class="fa-solid fa-triangle-exclamation"></i> 無法連線');
+                document.getElementById('btn-student-reconnect').style.display = 'inline-flex';
+            });
+        }
+
+        function connectToHost() {
+            clearTimeout(connectTimeoutTimer);
+            setStudentBadge('connecting', '<i class="fa-solid fa-spinner fa-spin"></i> 連線中');
+            hostConn = studentPeer.connect(targetHostId, { reliable: true });
+
+            connectTimeoutTimer = setTimeout(() => {
+                if (!hostConn || !hostConn.open) {
+                    setStudentBadge('error', '<i class="fa-solid fa-clock"></i> 連線逾時');
+                    document.getElementById('btn-student-reconnect').style.display = 'inline-flex';
+                }
+            }, 10000);
+
+            hostConn.on('open', () => {
+                clearTimeout(connectTimeoutTimer);
+                setStudentBadge('ready', '<i class="fa-solid fa-shield-halved"></i> 已安全連線');
+                document.getElementById('btn-student-reconnect').style.display = 'none';
+                hostConn.send({ type: 'hello', participantId, name: getStudentName() });
+            });
+
+            hostConn.on('data', (data) => {
+                if (!data || typeof data !== 'object') return;
+                if (data.type === 'state_sync') {
+                    syncedPublicState = data.state;
+                    renderStudentAll();
+                } else if (data.type === 'ack_question') {
+                    setStudentHint(data.approved
+                        ? '<span style="color:var(--brand-dark);"><i class="fa-solid fa-circle-check"></i> 提問已送出到大屏！</span>'
+                        : '<span style="color:#b45309;"><i class="fa-solid fa-hourglass-half"></i> 提問已送出，等待審核公開</span>');
+                } else if (data.type === 'ack_poll') {
+                    setStudentHint('<span style="color:var(--brand-dark);"><i class="fa-solid fa-circle-check"></i> 你的投票回應已送達大屏！</span>');
+                }
+            });
+
+            hostConn.on('close', () => {
+                setStudentBadge('error', '<i class="fa-solid fa-link-slash"></i> 連線中斷');
+                document.getElementById('btn-student-reconnect').style.display = 'inline-flex';
+            });
+
+            hostConn.on('error', () => {
+                setStudentBadge('error', '<i class="fa-solid fa-triangle-exclamation"></i> 連線失敗');
+                document.getElementById('btn-student-reconnect').style.display = 'inline-flex';
+            });
+        }
+
+        function reconnectToHost() {
+            if (studentPeer && !studentPeer.destroyed && studentPeer.open) {
+                connectToHost();
+            } else {
+                setupStudentPeer();
+            }
+        }
+
+        function switchParticipantIdentity() {
+            participantId = 'stu-' + Math.random().toString(36).slice(2, 10);
+            sessionStorage.setItem('sld_participant_id', participantId);
+            sessionStorage.removeItem('sld_participant_name');
+            document.getElementById('student-name-input').value = '';
+            studentPollSelection.clear();
+            studentRatingSelection = 0;
+            setStudentHint('<i class="fa-solid fa-user-check"></i> 已切換為下一位參與者');
+            renderStudentAll();
+        }
+
+        // 參與者端作答狀態
+        let studentPollSelection = new Set();
+        let studentRatingSelection = 0;
+        let lastTrackedPollId = null;
+
+        function renderStudentAll() {
+            if (!syncedPublicState) return;
+            const questions = syncedPublicState.questions || [];
+            document.getElementById('tab-qa-count').textContent = questions.length;
+            document.getElementById('tab-polls-count').textContent = syncedPublicState.activePoll ? '1' : '0';
+
+            // 渲染參與者 Q&A 列表
+            const sortedQa = sortQuestionsList(questions);
+            const qaListEl = document.getElementById('qa-list');
+            if (sortedQa.length === 0) {
+                qaListEl.innerHTML = `
+                    <div style="text-align:center;padding:28px 10px;color:var(--text-muted);">
+                        <i class="fa-regular fa-comments" style="font-size:2rem;opacity:0.4;display:block;margin-bottom:6px;"></i>
+                        搶頭香！在上方輸入你想問的問題吧
+                    </div>
+                `;
+            } else {
+                qaListEl.innerHTML = sortedQa.map(q => {
+                    const voted = Array.isArray(q.upvoters) && q.upvoters.includes(participantId);
+                    return `
+                        <div class="qa-item ${q.isPinned ? 'pinned' : ''}">
+                            <button class="qa-upvote-box ${voted ? 'voted' : ''}" onclick="studentUpvoteQuestion('${q.id}')">
+                                <i class="fa-solid fa-thumbs-up"></i>
+                                <span>${q.upvoters.length}</span>
+                            </button>
+                            <div class="qa-content">
+                                <div class="qa-meta">
+                                    <span class="qa-author"><i class="fa-regular fa-user"></i> ${escapeHtml(q.author)}</span>
+                                    ${q.isPinned ? '<span class="qa-badge-pin"><i class="fa-solid fa-thumbtack"></i> 正在回答</span>' : ''}
+                                </div>
+                                <div class="qa-text">${escapeHtml(q.text)}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // 渲染參與者投票區
+            const poll = syncedPublicState.activePoll;
+            const stage = document.getElementById('poll-stage');
+            if (!poll) {
+                stage.innerHTML = `
+                    <div style="text-align:center;padding:34px 12px;color:var(--text-muted);">
+                        <i class="fa-solid fa-hourglass-half" style="font-size:2rem;opacity:0.4;display:block;margin-bottom:8px;"></i>
+                        目前尚無進行中的投票題目
+                    </div>
+                `;
+                return;
+            }
+
+            if (lastTrackedPollId !== poll.id) {
+                lastTrackedPollId = poll.id;
+                studentPollSelection.clear();
+                studentRatingSelection = 0;
+            }
+
+            const meta = pollTypeMeta[poll.type] || pollTypeMeta.choice;
+            let controlHtml = '';
+
+            if (poll.isLocked) {
+                controlHtml = `
+                    <div class="hidden-results-placeholder">
+                        <i class="fa-solid fa-lock" style="font-size:1.8rem;margin-bottom:6px;display:block;"></i>
+                        主講人已鎖定此題作答
+                    </div>
+                `;
+            } else if (poll.type === 'choice' || poll.type === 'multiple') {
+                controlHtml = `<div class="choice-results">` + poll.options.map(o => {
+                    const isSelected = studentPollSelection.has(o.id);
+                    const isCorrect = poll.revealAnswer && o.isCorrect;
+                    return `
+                        <button class="student-option-btn ${isSelected ? 'selected' : ''}" onclick="studentPickOption('${poll.id}','${poll.type}','${o.id}')">
+                            <span>
+                                ${isCorrect ? '<i class="fa-solid fa-circle-check" style="color:var(--brand-dark);margin-right:6px;"></i>' : ''}
+                                ${escapeHtml(o.text)}
+                            </span>
+                            <i class="fa-${isSelected ? 'solid fa-circle-check' : 'regular fa-circle'}" style="color:${isSelected ? 'var(--brand-dark)' : '#cbd5e1'};"></i>
+                        </button>
+                    `;
+                }).join('') + `</div>`;
+            } else if (poll.type === 'rating') {
+                controlHtml = `
+                    <div class="student-star-picker">
+                        ${[1, 2, 3, 4, 5].map(s => `
+                            <button class="star-pick-btn ${s <= studentRatingSelection ? 'lit' : ''}" onclick="studentPickRating('${poll.id}', ${s})">
+                                <i class="fa-solid fa-star"></i>
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div style="text-align:center;color:var(--text-muted);font-size:0.9rem;">
+                        ${studentRatingSelection > 0 ? `已選擇 ${studentRatingSelection} 顆星` : '點擊星星送出評分'}
+                    </div>
+                `;
+            } else if (poll.type === 'wordcloud' || poll.type === 'opentext') {
+                const isWc = poll.type === 'wordcloud';
+                controlHtml = `
+                    <div class="student-text-form">
+                        ${isWc
+                            ? '<input type="text" id="student-poll-text" maxlength="30" placeholder="輸入一個詞彙（最多 30 字）">'
+                            : '<textarea id="student-poll-text" rows="3" maxlength="200" placeholder="寫下你的想法或回饋..."></textarea>'
+                        }
+                        <button class="btn-ui primary" style="justify-content:center;padding:11px;" onclick="studentSendPollText('${poll.id}')">
+                            <i class="fa-solid fa-paper-plane"></i> 送出回應
+                        </button>
+                    </div>
+                `;
+            }
+
+            stage.innerHTML = `
+                <div class="poll-stage-header">
+                    <div>
+                        <h2 class="poll-question-title">${escapeHtml(poll.title)}</h2>
+                        <span class="poll-type-tag"><i class="fa-solid ${meta.icon}"></i> ${meta.label}</span>
+                    </div>
+                </div>
+                ${controlHtml}
+            `;
+        }
+
+        function studentPickOption(pollId, type, optionId) {
+            if (!hostConn || !hostConn.open) return;
+            if (type === 'choice') {
+                studentPollSelection.clear();
+                studentPollSelection.add(optionId);
+            } else {
+                if (studentPollSelection.has(optionId)) {
+                    if (studentPollSelection.size > 1) studentPollSelection.delete(optionId);
+                } else {
+                    studentPollSelection.add(optionId);
+                }
+            }
+            hostConn.send({
+                type: 'submit_poll_vote',
+                pollId,
+                participantId,
+                name: getStudentName(),
+                optionIds: Array.from(studentPollSelection)
+            });
+            renderStudentAll();
+        }
+
+        function studentPickRating(pollId, score) {
+            if (!hostConn || !hostConn.open) return;
+            studentRatingSelection = score;
+            hostConn.send({
+                type: 'submit_poll_vote',
+                pollId,
+                participantId,
+                name: getStudentName(),
+                score
+            });
+            renderStudentAll();
+        }
+
+        function studentSendPollText(pollId) {
+            if (!hostConn || !hostConn.open) return;
+            const input = document.getElementById('student-poll-text');
+            if (!input) return;
+            const text = input.value.trim();
+            if (!text) return;
+            hostConn.send({
+                type: 'submit_poll_vote',
+                pollId,
+                participantId,
+                name: getStudentName(),
+                text
+            });
+            input.value = '';
+        }
+
+        // ==========================================
+        // 工具函式
+        // ==========================================
+        function formatTime(isoString) {
+            try {
+                const d = new Date(isoString);
+                if (isNaN(d.getTime())) return '--:--';
+                return d.toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', hour12: false });
+            } catch (e) {
+                return '--:--';
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // ==========================================
+        // 吉祥物拖曳控制代碼 (支援滑鼠與觸控事件)
+        // ==========================================
+        const mascot = document.getElementById('mascot-container');
+        let isDragging = false;
+        let startX, startY;
+
+        mascot.addEventListener('mousedown', dragStart);
+        document.addEventListener('mousemove', drag);
+        document.addEventListener('mouseup', dragEnd);
+
+        mascot.addEventListener('touchstart', dragStart, { passive: false });
+        document.addEventListener('touchmove', drag, { passive: false });
+        document.addEventListener('touchend', dragEnd);
+
+        function dragStart(e) {
+            isDragging = true;
+            mascot.style.cursor = 'grabbing';
+            const cx = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
+            const cy = e.type === 'touchstart' ? e.touches[0].clientY : e.clientY;
+            const rect = mascot.getBoundingClientRect();
+            startX = cx - rect.left;
+            startY = cy - rect.top;
+            if (e.type === 'touchstart') e.preventDefault();
+        }
+
+        function drag(e) {
+            if (!isDragging) return;
+            const cx = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
+            const cy = e.type === 'touchmove' ? e.touches[0].clientY : e.clientY;
+            const rect = mascot.getBoundingClientRect();
+            const maxX = window.innerWidth - rect.width;
+            const maxY = window.innerHeight - rect.height;
+            const x = Math.max(0, Math.min(cx - startX, maxX));
+            const y = Math.max(0, Math.min(cy - startY, maxY));
+            mascot.style.left = `${x}px`;
+            mascot.style.top = `${y}px`;
+            mascot.style.bottom = 'auto';
+            mascot.style.right = 'auto';
+            if (e.type === 'touchmove') e.preventDefault();
+        }
+
+        function dragEnd() {
+            isDragging = false;
+            mascot.style.cursor = 'grab';
+        }
+    </script>
+</body>
+</html>
