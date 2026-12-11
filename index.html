@@ -393,7 +393,7 @@
         }
 
         /* ==========================================
-           投票區樣式 (選擇題 / 文字雲 / 評分 / 開放文字)
+           投票區樣式
            ========================================== */
         .poll-selector-strip {
             display: flex;
@@ -466,7 +466,6 @@
             border-radius: 50px;
         }
 
-        /* 選擇題進度條 */
         .choice-results {
             display: flex;
             flex-direction: column;
@@ -527,7 +526,6 @@
             color: var(--brand-dark);
         }
 
-        /* 文字雲 */
         .wordcloud-canvas {
             min-height: 220px;
             background: #f8fafc;
@@ -554,7 +552,6 @@
             transform: scale(1.1);
         }
 
-        /* 星級評分 */
         .rating-summary-box {
             display: flex;
             flex-wrap: wrap;
@@ -615,7 +612,6 @@
             transition: width 0.4s ease;
         }
 
-        /* 開放文字牆 */
         .opentext-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -1088,6 +1084,10 @@
             outline: none;
         }
 
+        .form-field input[type="text"]:focus, .form-field select:focus {
+            border-color: var(--brand-color);
+        }
+
         .option-edit-row {
             display: flex;
             align-items: center;
@@ -1097,6 +1097,24 @@
 
         .option-edit-row input[type="text"] {
             flex: 1;
+        }
+
+        .form-error-msg {
+            display: none;
+            background: #fef2f2;
+            color: var(--accent-rose);
+            border: 1px solid #fecaca;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .form-error-msg.show {
+            display: flex;
         }
 
         /* ==========================================
@@ -1254,7 +1272,7 @@
             <i class="fa-solid fa-bell"></i>
             <span id="fab-toast-text">收到新互動</span>
         </div>
-        <button id="scan-fab" onclick="toggleScanPanel()" title="開啟 / 收起掃碼小卡">
+        <button type="button" id="scan-fab" onclick="toggleScanPanel()" title="開啟 / 收起掃碼小卡">
             <i class="fa-solid fa-qrcode"></i>
             <span class="fab-label">掃碼</span>
             <span class="fab-badge" id="fab-badge-count">0</span>
@@ -1268,7 +1286,7 @@
             <span class="status-badge status-connecting" id="host-status-badge">
                 <i class="fa-solid fa-spinner fa-spin"></i> 準備中
             </span>
-            <button class="icon-btn" onclick="closeScanPanel()" title="收起" style="width:28px;height:28px;border-radius:50%;">
+            <button type="button" class="icon-btn" onclick="closeScanPanel()" title="收起" style="width:28px;height:28px;border-radius:50%;">
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
@@ -1289,16 +1307,16 @@
         <div id="modal-toast" style="font-size:0.78rem;font-weight:700;color:var(--brand-dark);min-height:16px;"></div>
 
         <div class="compact-actions">
-            <button class="btn-mini primary" id="btn-toggle-qr-size" onclick="toggleQrSize()">
+            <button type="button" class="btn-mini primary" id="btn-toggle-qr-size" onclick="toggleQrSize()">
                 <i class="fa-solid fa-expand"></i> 放大
             </button>
-            <button class="btn-mini" onclick="openParticipantsModal()">
+            <button type="button" class="btn-mini" onclick="openParticipantsModal()">
                 <i class="fa-solid fa-users"></i> 參與名單
             </button>
-            <button class="btn-mini" onclick="copyShareUrl()">
+            <button type="button" class="btn-mini" onclick="copyShareUrl()">
                 <i class="fa-regular fa-copy"></i> 複製連結
             </button>
-            <button class="btn-mini" onclick="recreateHostRoom()">
+            <button type="button" class="btn-mini" onclick="recreateHostRoom()">
                 <i class="fa-solid fa-arrows-rotate"></i> 換代碼
             </button>
         </div>
@@ -1307,7 +1325,7 @@
             <i class="fa-solid fa-triangle-exclamation"></i> 本機檔案無法直接掃碼，請貼上部署網址：
             <div class="file-warning-input-row">
                 <input type="url" id="custom-base-url" placeholder="https://...">
-                <button class="btn-mini primary" onclick="applyCustomBaseUrl()">套用</button>
+                <button type="button" class="btn-mini primary" onclick="applyCustomBaseUrl()">套用</button>
             </div>
         </div>
     </aside>
@@ -1325,10 +1343,10 @@
                 <i class="fa-solid fa-spinner fa-spin"></i> 連線中
             </span>
             <div style="display:flex;gap:6px;">
-                <button class="btn-mini" id="btn-student-reconnect" onclick="reconnectToHost()" style="display:none;">
+                <button type="button" class="btn-mini" id="btn-student-reconnect" onclick="reconnectToHost(true)" style="display:none;">
                     <i class="fa-solid fa-rotate-right"></i> 重連
                 </button>
-                <button class="btn-mini" onclick="switchParticipantIdentity()" title="多人共用同一臺裝置時可切換">
+                <button type="button" class="btn-mini" onclick="switchParticipantIdentity()" title="多人共用同一臺裝置時可切換">
                     <i class="fa-solid fa-user-plus"></i> 換下一位
                 </button>
             </div>
@@ -1344,13 +1362,16 @@
 
     <!-- 主分頁切換 (Q&A / 即時投票) -->
     <nav class="main-tabs">
-        <button class="tab-btn active" id="tab-btn-qa" onclick="switchTab('qa')">
+        <button type="button" class="tab-btn active" id="tab-btn-qa" onclick="switchTab('qa')">
             <i class="fa-solid fa-comments"></i> 即時 Q&amp;A
             <span class="tab-count-pill" id="tab-qa-count">0</span>
         </button>
-        <button class="tab-btn" id="tab-btn-polls" onclick="switchTab('polls')">
+        <button type="button" class="tab-btn" id="tab-btn-polls" onclick="switchTab('polls')">
             <i class="fa-solid fa-square-poll-vertical"></i> 即時投票
             <span class="tab-count-pill" id="tab-polls-count">0</span>
+        </button>
+        <button type="button" class="tab-btn" id="host-quick-add-poll-btn" onclick="openCreatePollModal()" style="border-style:dashed;color:var(--brand-dark);">
+            <i class="fa-solid fa-plus"></i> 新增題目
         </button>
     </nav>
 
@@ -1364,18 +1385,18 @@
             <!-- 主控端工具列 -->
             <div class="panel-toolbar" id="host-qa-toolbar">
                 <div class="toolbar-group">
-                    <button class="btn-ui active" id="btn-sort-popular" onclick="setQaSort('popular')">
+                    <button type="button" class="btn-ui active" id="btn-sort-popular" onclick="setQaSort('popular')">
                         <i class="fa-solid fa-fire"></i> 熱門優先
                     </button>
-                    <button class="btn-ui" id="btn-sort-newest" onclick="setQaSort('newest')">
+                    <button type="button" class="btn-ui" id="btn-sort-newest" onclick="setQaSort('newest')">
                         <i class="fa-solid fa-clock"></i> 最新優先
                     </button>
-                    <button class="btn-ui" id="btn-filter-answered" onclick="toggleQaArchived()">
+                    <button type="button" class="btn-ui" id="btn-filter-answered" onclick="toggleQaArchived()">
                         <i class="fa-solid fa-box-archive"></i> 待回答 (<span id="qa-pending-num">0</span>)
                     </button>
                 </div>
                 <div class="toolbar-group">
-                    <button class="btn-ui" id="btn-toggle-moderation" onclick="toggleModeration()" title="開啟後新提問需經審核才會公開">
+                    <button type="button" class="btn-ui" id="btn-toggle-moderation" onclick="toggleModeration()" title="開啟後新提問需經審核才會公開">
                         <i class="fa-solid fa-shield"></i> 審核：<span id="moderation-state-text">關</span>
                     </button>
                 </div>
@@ -1384,10 +1405,10 @@
             <!-- 參與者端排序簡列 -->
             <div class="panel-toolbar" id="student-qa-toolbar" style="display:none;">
                 <div class="toolbar-group">
-                    <button class="btn-ui active" id="stu-sort-popular" onclick="setQaSort('popular')">
+                    <button type="button" class="btn-ui active" id="stu-sort-popular" onclick="setQaSort('popular')">
                         <i class="fa-solid fa-fire"></i> 熱門
                     </button>
-                    <button class="btn-ui" id="stu-sort-newest" onclick="setQaSort('newest')">
+                    <button type="button" class="btn-ui" id="stu-sort-newest" onclick="setQaSort('newest')">
                         <i class="fa-solid fa-clock"></i> 最新
                     </button>
                 </div>
@@ -1396,15 +1417,15 @@
                 </span>
             </div>
 
-            <!-- 提問輸入框 (主控端可代為輸入，參與者端可直接提問) -->
+            <!-- 提問輸入框 -->
             <div class="qa-input-bar">
                 <input type="text" id="qa-input-text" maxlength="200" placeholder="輸入你的問題或想法..." onkeydown="if(event.key==='Enter') submitQuestion()">
-                <button class="btn-ui primary" onclick="submitQuestion()">
+                <button type="button" class="btn-ui primary" onclick="submitQuestion()">
                     <i class="fa-solid fa-paper-plane"></i> 送出提問
                 </button>
             </div>
 
-            <!-- 待審核佇列 (僅主控端開啟審核且有待審核問題時顯示) -->
+            <!-- 待審核佇列 -->
             <div class="qa-moderation-box" id="qa-moderation-box" style="display:none;">
                 <div class="qa-moderation-title">
                     <i class="fa-solid fa-hourglass-half"></i> 待審核提問 (<span id="qa-mod-count">0</span>)
@@ -1417,28 +1438,28 @@
         </section>
 
         <!-- ==========================================
-             分頁二：即時投票 (Poll / Word Cloud / Rating / Open Text)
+             分頁二：即時投票
              ========================================== -->
         <section class="card-panel" id="panel-polls" style="display:none;">
             <!-- 主控端：題目切換列與操作工具 -->
             <div id="host-polls-controls">
                 <div class="panel-toolbar">
                     <div class="toolbar-group">
-                        <button class="btn-ui primary" onclick="openCreatePollModal()">
+                        <button type="button" class="btn-ui primary" onclick="openCreatePollModal()">
                             <i class="fa-solid fa-plus"></i> 新增互動題目
                         </button>
-                        <button class="btn-ui" id="btn-lock-poll" onclick="togglePollLock()">
+                        <button type="button" class="btn-ui" id="btn-lock-poll" onclick="togglePollLock()">
                             <i class="fa-solid fa-lock-open"></i> 開放作答中
                         </button>
-                        <button class="btn-ui" id="btn-show-results" onclick="togglePollResults()">
+                        <button type="button" class="btn-ui" id="btn-show-results" onclick="togglePollResults()">
                             <i class="fa-solid fa-eye"></i> 顯示結果
                         </button>
-                        <button class="btn-ui amber" id="btn-reveal-answer" onclick="toggleRevealAnswer()" style="display:none;">
+                        <button type="button" class="btn-ui amber" id="btn-reveal-answer" onclick="toggleRevealAnswer()" style="display:none;">
                             <i class="fa-solid fa-award"></i> 公布正解
                         </button>
                     </div>
                     <div class="toolbar-group">
-                        <button class="btn-ui danger" onclick="deleteCurrentPoll()" title="刪除目前題目">
+                        <button type="button" class="btn-ui danger" onclick="deleteCurrentPoll()" title="刪除目前題目">
                             <i class="fa-solid fa-trash-can"></i> 刪除此題
                         </button>
                     </div>
@@ -1455,16 +1476,16 @@
 
     <!-- 主控端底部資料操作列 (一鍵匯入 / 匯出 JSON & 重置) -->
     <div class="session-footer-bar" id="host-session-bar">
-        <button class="btn-ui" onclick="openParticipantsModal()">
+        <button type="button" class="btn-ui" onclick="openParticipantsModal()">
             <i class="fa-solid fa-users"></i> 參與名單
         </button>
-        <button class="btn-ui" onclick="exportJson()">
+        <button type="button" class="btn-ui" onclick="exportJson()">
             <i class="fa-solid fa-file-export"></i> 匯出 JSON
         </button>
-        <button class="btn-ui" onclick="triggerImportJson()">
+        <button type="button" class="btn-ui" onclick="triggerImportJson()">
             <i class="fa-solid fa-file-import"></i> 匯入 JSON
         </button>
-        <button class="btn-ui danger" onclick="resetAllSessionData()">
+        <button type="button" class="btn-ui danger" id="btn-reset-all" onclick="resetAllSessionData()">
             <i class="fa-solid fa-rotate-right"></i> 重置紀錄
         </button>
         <input type="file" id="json-import-input" accept=".json,application/json" style="display:none;" onchange="handleImportJson(event)">
@@ -1481,17 +1502,22 @@
     </footer>
 
     <!-- 新增投票題目彈窗 -->
-    <div class="modal-overlay" id="create-poll-modal" onclick="closeCreatePollModal()">
-        <div class="modal-card" onclick="event.stopPropagation()">
+    <div class="modal-overlay" id="create-poll-modal" onmousedown="if(event.target===this) closeCreatePollModal()">
+        <div class="modal-card">
             <div class="modal-header">
                 <h3><i class="fa-solid fa-square-poll-vertical"></i> 新增互動題目</h3>
-                <button class="icon-btn" onclick="closeCreatePollModal()" style="border-radius:50%;">
+                <button type="button" class="icon-btn" onclick="closeCreatePollModal()" style="border-radius:50%;">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
+            <div class="form-error-msg" id="create-poll-error">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span id="create-poll-error-text"></span>
+            </div>
+
             <div class="form-field">
-                <label>互動類型</label>
+                <label for="new-poll-type">互動類型</label>
                 <select id="new-poll-type" onchange="handleNewPollTypeChange()">
                     <option value="choice">單選 / 測驗選擇題</option>
                     <option value="multiple">複選題</option>
@@ -1502,21 +1528,21 @@
             </div>
 
             <div class="form-field">
-                <label>題目名稱</label>
-                <input type="text" id="new-poll-title" maxlength="120" placeholder="例如：今天哪個段落讓你最有收穫？">
+                <label for="new-poll-title">題目名稱</label>
+                <input type="text" id="new-poll-title" maxlength="120" placeholder="例如：今天哪個段落讓你最有收穫？" onkeydown="if(event.key==='Enter') confirmCreatePoll()">
             </div>
 
             <div class="form-field" id="new-poll-options-area">
-                <label>選項設定（可勾選右方星號設為正解）</label>
+                <label>選項設定（可點星號設為正解）</label>
                 <div id="new-poll-options-list"></div>
-                <button class="btn-ui" onclick="addNewPollOptionInput()" style="margin-top:4px;">
+                <button type="button" class="btn-ui" onclick="addNewPollOptionInput()" style="margin-top:4px;">
                     <i class="fa-solid fa-plus"></i> 增加選項
                 </button>
             </div>
 
             <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
-                <button class="btn-ui" onclick="closeCreatePollModal()">取消</button>
-                <button class="btn-ui primary" onclick="confirmCreatePoll()">
+                <button type="button" class="btn-ui" onclick="closeCreatePollModal()">取消</button>
+                <button type="button" class="btn-ui primary" onclick="confirmCreatePoll()">
                     <i class="fa-solid fa-check"></i> 建立並啟動
                 </button>
             </div>
@@ -1524,11 +1550,11 @@
     </div>
 
     <!-- 參與名單檢視彈窗 -->
-    <div class="modal-overlay" id="participants-modal" onclick="closeParticipantsModal()">
-        <div class="modal-card" onclick="event.stopPropagation()">
+    <div class="modal-overlay" id="participants-modal" onmousedown="if(event.target===this) closeParticipantsModal()">
+        <div class="modal-card">
             <div class="modal-header">
                 <h3><i class="fa-solid fa-users"></i> 參與者名單</h3>
-                <button class="icon-btn" onclick="closeParticipantsModal()" style="border-radius:50%;">
+                <button type="button" class="icon-btn" onclick="closeParticipantsModal()" style="border-radius:50%;">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -1554,69 +1580,82 @@
             }
         };
 
-        // 主控端資料模型 (全存於本臺記憶體)
+        const defaultPolls = [
+            {
+                id: 'poll-demo-1',
+                type: 'choice',
+                title: '大家今天對這個主題的熟悉程度如何？',
+                options: [
+                    { id: 'opt-1', text: '完全新手，第一次接觸', isCorrect: false },
+                    { id: 'opt-2', text: '略懂皮毛，想學更多實作', isCorrect: false },
+                    { id: 'opt-3', text: '經驗豐富，來交流切磋', isCorrect: false }
+                ],
+                isLocked: false,
+                showResults: true,
+                revealAnswer: false,
+                votes: {},
+                entries: []
+            },
+            {
+                id: 'poll-demo-2',
+                type: 'wordcloud',
+                title: '用一個詞形容你現在的狀態或期待！',
+                options: [],
+                isLocked: false,
+                showResults: true,
+                revealAnswer: false,
+                votes: {},
+                entries: []
+            },
+            {
+                id: 'poll-demo-3',
+                type: 'rating',
+                title: '為今天的開場節奏評個分吧！',
+                options: [],
+                isLocked: false,
+                showResults: true,
+                revealAnswer: false,
+                votes: {},
+                entries: []
+            }
+        ];
+
         let sessionState = {
             moderationEnabled: false,
             questions: [],
-            polls: [
-                {
-                    id: 'poll-demo-1',
-                    type: 'choice',
-                    title: '大家今天對這個主題的熟悉程度如何？',
-                    options: [
-                        { id: 'opt-1', text: '完全新手，第一次接觸', isCorrect: false },
-                        { id: 'opt-2', text: '略懂皮毛，想學更多實作', isCorrect: false },
-                        { id: 'opt-3', text: '經驗豐富，來交流切磋', isCorrect: false }
-                    ],
-                    isLocked: false,
-                    showResults: true,
-                    revealAnswer: false,
-                    votes: {} // participantId -> [optionId]
-                },
-                {
-                    id: 'poll-demo-2',
-                    type: 'wordcloud',
-                    title: '用一個詞形容你現在的狀態或期待！',
-                    options: [],
-                    isLocked: false,
-                    showResults: true,
-                    revealAnswer: false,
-                    entries: [] // { participantId, author, text, createdAt }
-                },
-                {
-                    id: 'poll-demo-3',
-                    type: 'rating',
-                    title: '為今天的開場節奏評個分吧！',
-                    options: [],
-                    isLocked: false,
-                    showResults: true,
-                    revealAnswer: false,
-                    votes: {} // participantId -> 1..5
-                }
-            ],
+            polls: JSON.parse(JSON.stringify(defaultPolls)),
             activePollId: 'poll-demo-1'
         };
 
-        let participantsMap = new Map(); // participantId -> { id, name, lastActive }
-        let activeConnections = new Map();
+        let stateVersion = 1;
+        let participantsMap = new Map();
+        let activeConnections = new Map(); // peerId -> conn
         let hostPeer = null;
+        let hostClaimRetries = 0;
         let currentRoomId = '';
         let customBaseUrl = '';
         let isLargeQr = false;
 
         // 介面狀態
         let currentTab = 'qa';
-        let qaSortMode = 'popular'; // 'popular' | 'newest'
+        let qaSortMode = 'popular';
         let showAnsweredQa = false;
         let fabToastTimer = null;
         let modalToastTimer = null;
+        let resetConfirmTimer = null;
+        let resetArmed = false;
 
-        // 參與者端狀態
+        // 參與者端狀態與可靠傳送佇列
         let studentPeer = null;
         let hostConn = null;
         let participantId = '';
         let syncedPublicState = null;
+        let localStateVersion = 0;
         let connectTimeoutTimer = null;
+        let studentHeartbeatTimer = null;
+        let studentRetryConnectTimer = null;
+        let lastPongAt = 0;
+        let pendingAckMap = new Map(); // msgId -> { payload, timer }
 
         const wordCloudColors = ['#10b981', '#3b82f6', '#8b5cf6', '#f59e0b', '#ec4899', '#06b6d4', '#ef4444'];
 
@@ -1640,8 +1679,35 @@
         }
 
         // ==========================================
-        // 主控端初始化與連線管理
+        // 主控端初始化與本機暫存
         // ==========================================
+        function saveHostStateToSession() {
+            try {
+                sessionStorage.setItem('sld_session_state', JSON.stringify(sessionState));
+                sessionStorage.setItem('sld_participants', JSON.stringify(Array.from(participantsMap.values())));
+            } catch (e) {}
+        }
+
+        function loadHostStateFromSession() {
+            try {
+                const raw = sessionStorage.getItem('sld_session_state');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.polls)) {
+                        sessionState = parsed;
+                    }
+                }
+                const rawPart = sessionStorage.getItem('sld_participants');
+                if (rawPart) {
+                    const arr = JSON.parse(rawPart);
+                    if (Array.isArray(arr)) {
+                        participantsMap.clear();
+                        arr.forEach(p => { if (p && p.id) participantsMap.set(p.id, p); });
+                    }
+                }
+            } catch (e) {}
+        }
+
         function generateRoomId() {
             const chars = 'abcdefghjkmnpqrstuvwxyz23456789';
             let code = '';
@@ -1652,6 +1718,8 @@
         }
 
         function initHostMode() {
+            loadHostStateFromSession();
+
             const savedRoom = sessionStorage.getItem('sld_host_room_id');
             currentRoomId = savedRoom || generateRoomId();
             sessionStorage.setItem('sld_host_room_id', currentRoomId);
@@ -1660,10 +1728,19 @@
                 document.getElementById('file-protocol-warning').style.display = 'block';
             }
 
-            setupHostPeer(currentRoomId);
-            renderQrCode();
-            initScanPanelDrag();
+            // 先渲染主要互動介面與功能，確保即使網路套件載入緩慢也不影響新增題目
             renderHostAll();
+            updateHostCounts();
+            initScanPanelDrag();
+            safeRenderQrCode();
+            setupHostPeer(currentRoomId);
+
+            // 主控端切換分頁或休眠喚醒時檢查通道
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden && hostPeer && hostPeer.disconnected && !hostPeer.destroyed) {
+                    try { hostPeer.reconnect(); } catch (e) {}
+                }
+            });
         }
 
         function getShareUrl() {
@@ -1678,20 +1755,25 @@
             return `${baseUrl}${separator}host=${encodeURIComponent(currentRoomId)}`;
         }
 
-        function renderQrCode() {
-            const shareUrl = getShareUrl();
+        function safeRenderQrCode() {
             document.getElementById('host-room-id').textContent = currentRoomId;
             const qrBox = document.getElementById('qrcode-box');
             qrBox.innerHTML = '';
-            const size = isLargeQr ? 236 : 156;
-            new QRCode(qrBox, {
-                text: shareUrl,
-                width: size,
-                height: size,
-                colorDark: '#1e293b',
-                colorLight: '#ffffff',
-                correctLevel: QRCode.CorrectLevel.M
-            });
+            if (typeof QRCode === 'undefined') {
+                qrBox.innerHTML = '<span style="font-size:0.8rem;color:var(--text-muted);padding:16px;">QR 套件載入中</span>';
+                return;
+            }
+            try {
+                const size = isLargeQr ? 236 : 156;
+                new QRCode(qrBox, {
+                    text: getShareUrl(),
+                    width: size,
+                    height: size,
+                    colorDark: '#1e293b',
+                    colorLight: '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+            } catch (e) {}
         }
 
         function toggleQrSize() {
@@ -1705,7 +1787,7 @@
                 panel.classList.remove('large-qr');
                 btn.innerHTML = '<i class="fa-solid fa-expand"></i> 放大';
             }
-            renderQrCode();
+            safeRenderQrCode();
             keepPanelInViewport();
         }
 
@@ -1778,6 +1860,10 @@
         }
 
         function setupHostPeer(roomId) {
+            if (typeof Peer === 'undefined') {
+                setHostBadge('error', '<i class="fa-solid fa-triangle-exclamation"></i> 離線模式');
+                return;
+            }
             if (hostPeer) {
                 try { hostPeer.destroy(); } catch (e) {}
             }
@@ -1785,12 +1871,18 @@
             updateHostCounts();
             setHostBadge('connecting', '<i class="fa-solid fa-spinner fa-spin"></i> 準備中');
 
-            hostPeer = new Peer(roomId, peerConfig);
+            try {
+                hostPeer = new Peer(roomId, peerConfig);
+            } catch (e) {
+                setHostBadge('error', '<i class="fa-solid fa-triangle-exclamation"></i> 連線失敗');
+                return;
+            }
 
             hostPeer.on('open', (id) => {
+                hostClaimRetries = 0;
                 currentRoomId = id;
                 sessionStorage.setItem('sld_host_room_id', id);
-                renderQrCode();
+                safeRenderQrCode();
                 setHostBadge('ready', '<i class="fa-solid fa-circle-check"></i> 已就緒');
             });
 
@@ -1799,7 +1891,9 @@
                 updateHostCounts();
 
                 conn.on('open', () => {
-                    conn.send({ type: 'state_sync', state: buildPublicState() });
+                    try {
+                        conn.send({ type: 'state_sync', version: stateVersion, state: buildPublicState() });
+                    } catch (e) {}
                 });
 
                 conn.on('data', (data) => {
@@ -1821,15 +1915,25 @@
             hostPeer.on('disconnected', () => {
                 setHostBadge('connecting', '<i class="fa-solid fa-rotate fa-spin"></i> 重連中');
                 setTimeout(() => {
-                    if (hostPeer && !hostPeer.destroyed) hostPeer.reconnect();
-                }, 1500);
+                    if (hostPeer && !hostPeer.destroyed) {
+                        try { hostPeer.reconnect(); } catch (e) {}
+                    }
+                }, 1200);
             });
 
             hostPeer.on('error', (err) => {
                 if (err.type === 'unavailable-id') {
-                    currentRoomId = generateRoomId();
-                    sessionStorage.setItem('sld_host_room_id', currentRoomId);
-                    setupHostPeer(currentRoomId);
+                    // 若大屏剛重新整理，前一次代碼可能還在釋放中，稍候重試原代碼 2 次
+                    if (hostClaimRetries < 2) {
+                        hostClaimRetries++;
+                        setHostBadge('connecting', '<i class="fa-solid fa-spinner fa-spin"></i> 恢復通道中');
+                        setTimeout(() => setupHostPeer(roomId), 1600);
+                    } else {
+                        hostClaimRetries = 0;
+                        currentRoomId = generateRoomId();
+                        sessionStorage.setItem('sld_host_room_id', currentRoomId);
+                        setupHostPeer(currentRoomId);
+                    }
                 } else {
                     setHostBadge('error', '<i class="fa-solid fa-triangle-exclamation"></i> 異常');
                 }
@@ -1855,18 +1959,44 @@
 
         function handleHostIncomingData(conn, data) {
             const pid = String(data.participantId || conn.peer);
+
+            if (data.type === 'ping') {
+                if (conn.open) {
+                    try {
+                        conn.send({
+                            type: 'pong',
+                            version: stateVersion,
+                            state: Number(data.clientVersion || 0) !== stateVersion ? buildPublicState() : null
+                        });
+                    } catch (e) {}
+                }
+                return;
+            }
+
             const author = registerParticipant(pid, data.name);
 
             if (data.type === 'hello') {
-                if (conn.open) conn.send({ type: 'state_sync', state: buildPublicState() });
+                if (conn.open) {
+                    try {
+                        conn.send({ type: 'state_sync', version: stateVersion, state: buildPublicState() });
+                    } catch (e) {}
+                }
                 return;
             }
 
             if (data.type === 'submit_question') {
                 const text = String(data.text || '').trim().slice(0, 200);
                 if (!text) return;
+
+                // 避免重傳造成重複寫入
+                if (data.msgId && sessionState.questions.some(q => q.msgId === data.msgId)) {
+                    if (conn.open) conn.send({ type: 'ack_question', msgId: data.msgId, approved: true });
+                    return;
+                }
+
                 const q = {
                     id: 'q-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                    msgId: data.msgId || null,
                     text,
                     author,
                     participantId: pid,
@@ -1881,59 +2011,72 @@
                 broadcastState();
                 notifyFab(q.isApproved ? '收到新提問' : '收到待審核提問');
                 if (conn.open) {
-                    conn.send({ type: 'ack_question', approved: q.isApproved });
+                    conn.send({ type: 'ack_question', msgId: data.msgId, approved: q.isApproved });
                 }
                 return;
             }
 
             if (data.type === 'toggle_upvote') {
                 const q = sessionState.questions.find(item => item.id === data.questionId && item.isApproved);
-                if (!q) return;
-                const idx = q.upvoters.indexOf(pid);
-                if (idx >= 0) {
-                    q.upvoters.splice(idx, 1);
-                } else {
-                    q.upvoters.push(pid);
+                if (q) {
+                    const idx = q.upvoters.indexOf(pid);
+                    if (idx >= 0) q.upvoters.splice(idx, 1);
+                    else q.upvoters.push(pid);
+                    renderHostAll();
+                    broadcastState();
                 }
-                renderHostAll();
-                broadcastState();
+                if (conn.open && data.msgId) {
+                    conn.send({ type: 'ack_generic', msgId: data.msgId });
+                }
                 return;
             }
 
             if (data.type === 'submit_poll_vote') {
                 const poll = sessionState.polls.find(p => p.id === data.pollId);
-                if (!poll || poll.isLocked) return;
+                if (!poll || poll.isLocked) {
+                    if (conn.open && data.msgId) {
+                        conn.send({ type: 'ack_poll', msgId: data.msgId, locked: true });
+                    }
+                    return;
+                }
 
                 if (poll.type === 'choice' || poll.type === 'multiple') {
                     const validIds = new Set(poll.options.map(o => o.id));
                     const picked = Array.isArray(data.optionIds)
                         ? data.optionIds.filter(id => validIds.has(id))
                         : [];
-                    if (picked.length === 0) return;
-                    poll.votes[pid] = poll.type === 'choice' ? [picked[0]] : Array.from(new Set(picked));
+                    if (picked.length > 0) {
+                        poll.votes[pid] = poll.type === 'choice' ? [picked[0]] : Array.from(new Set(picked));
+                    }
                 } else if (poll.type === 'rating') {
                     const score = Number(data.score);
                     if (score >= 1 && score <= 5) {
                         poll.votes[pid] = score;
                     }
                 } else if (poll.type === 'wordcloud' || poll.type === 'opentext') {
+                    if (data.msgId && poll.entries.some(e => e.msgId === data.msgId)) {
+                        if (conn.open) conn.send({ type: 'ack_poll', msgId: data.msgId, pollId: poll.id });
+                        return;
+                    }
                     const maxLen = poll.type === 'wordcloud' ? 30 : 200;
                     const text = String(data.text || '').trim().slice(0, maxLen);
-                    if (!text) return;
-                    poll.entries.push({
-                        id: 'ent-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-                        participantId: pid,
-                        author,
-                        text,
-                        createdAt: new Date().toISOString()
-                    });
+                    if (text) {
+                        poll.entries.push({
+                            id: 'ent-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                            msgId: data.msgId || null,
+                            participantId: pid,
+                            author,
+                            text,
+                            createdAt: new Date().toISOString()
+                        });
+                    }
                 }
 
                 renderHostAll();
                 broadcastState();
                 notifyFab('收到新投票回應');
                 if (conn.open) {
-                    conn.send({ type: 'ack_poll', pollId: poll.id });
+                    conn.send({ type: 'ack_poll', msgId: data.msgId, pollId: poll.id });
                 }
             }
         }
@@ -1975,12 +2118,21 @@
         }
 
         function broadcastState() {
-            const payload = { type: 'state_sync', state: buildPublicState() };
-            activeConnections.forEach(conn => {
+            stateVersion++;
+            saveHostStateToSession();
+            const payload = { type: 'state_sync', version: stateVersion, state: buildPublicState() };
+            activeConnections.forEach((conn, peerId) => {
                 if (conn && conn.open) {
-                    conn.send(payload);
+                    try {
+                        conn.send(payload);
+                    } catch (e) {
+                        activeConnections.delete(peerId);
+                    }
+                } else {
+                    activeConnections.delete(peerId);
                 }
             });
+            updateHostCounts();
         }
 
         function updateHostCounts() {
@@ -2005,16 +2157,17 @@
         }
 
         function recreateHostRoom() {
+            hostClaimRetries = 0;
             currentRoomId = generateRoomId();
             sessionStorage.setItem('sld_host_room_id', currentRoomId);
             setupHostPeer(currentRoomId);
-            renderQrCode();
+            safeRenderQrCode();
             showModalToast('<i class="fa-solid fa-circle-check"></i> 已更換代碼');
         }
 
         function applyCustomBaseUrl() {
             customBaseUrl = document.getElementById('custom-base-url').value.trim();
-            renderQrCode();
+            safeRenderQrCode();
             showModalToast('<i class="fa-solid fa-circle-check"></i> 已更新網址');
         }
 
@@ -2023,9 +2176,7 @@
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(url).then(() => {
                     showModalToast('<i class="fa-solid fa-check"></i> 已複製連結');
-                }).catch(() => prompt('請複製連結：', url));
-            } else {
-                prompt('請複製連結：', url);
+                }).catch(() => {});
             }
         }
 
@@ -2047,8 +2198,7 @@
 
         function toggleQaArchived() {
             showAnsweredQa = !showAnsweredQa;
-            const btn = document.getElementById('btn-filter-answered');
-            btn.classList.toggle('active', showAnsweredQa);
+            document.getElementById('btn-filter-answered').classList.toggle('active', showAnsweredQa);
             renderQaPanel();
         }
 
@@ -2056,6 +2206,7 @@
             sessionState.moderationEnabled = !sessionState.moderationEnabled;
             document.getElementById('moderation-state-text').textContent = sessionState.moderationEnabled ? '開' : '關';
             document.getElementById('btn-toggle-moderation').classList.toggle('active', sessionState.moderationEnabled);
+            saveHostStateToSession();
             renderQaPanel();
         }
 
@@ -2065,19 +2216,15 @@
             if (!text) return;
 
             if (isStudentMode) {
-                if (!hostConn || !hostConn.open) {
-                    setStudentHint('<i class="fa-solid fa-triangle-exclamation" style="color:var(--accent-rose);"></i> 尚未連線，請稍候再試');
-                    return;
-                }
-                hostConn.send({
+                sendReliableMessage({
                     type: 'submit_question',
                     participantId,
                     name: getStudentName(),
                     text
                 });
                 input.value = '';
+                setStudentHint('<i class="fa-solid fa-paper-plane"></i> 傳送提問中...');
             } else {
-                // 主控端現場代為新增問題
                 sessionState.questions.push({
                     id: 'q-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
                     text,
@@ -2106,8 +2253,7 @@
         }
 
         function studentUpvoteQuestion(qid) {
-            if (!hostConn || !hostConn.open) return;
-            hostConn.send({
+            sendReliableMessage({
                 type: 'toggle_upvote',
                 participantId,
                 name: getStudentName(),
@@ -2164,13 +2310,14 @@
             const answeredCount = approved.filter(q => q.isAnswered).length;
 
             document.getElementById('tab-qa-count').textContent = pendingCount;
-            document.getElementById('qa-pending-num').textContent = showAnsweredQa ? answeredCount : pendingCount;
+            document.getElementById('moderation-state-text').textContent = sessionState.moderationEnabled ? '開' : '關';
+            document.getElementById('btn-toggle-moderation').classList.toggle('active', sessionState.moderationEnabled);
+
             const filterBtn = document.getElementById('btn-filter-answered');
             filterBtn.innerHTML = showAnsweredQa
                 ? `<i class="fa-solid fa-check-double"></i> 已回答 (${answeredCount})`
                 : `<i class="fa-solid fa-box-archive"></i> 待回答 (${pendingCount})`;
 
-            // 待審核區塊
             const modPending = sessionState.questions.filter(q => !q.isApproved);
             const modBox = document.getElementById('qa-moderation-box');
             if (modPending.length > 0) {
@@ -2186,10 +2333,10 @@
                             <div class="qa-text">${escapeHtml(q.text)}</div>
                         </div>
                         <div class="qa-actions">
-                            <button class="btn-ui primary" onclick="approveQuestion('${q.id}')">
+                            <button type="button" class="btn-ui primary" onclick="approveQuestion('${q.id}')">
                                 <i class="fa-solid fa-check"></i> 核准
                             </button>
-                            <button class="icon-btn del" onclick="deleteQuestion('${q.id}')" title="忽略刪除">
+                            <button type="button" class="icon-btn del" onclick="deleteQuestion('${q.id}')" title="忽略刪除">
                                 <i class="fa-solid fa-trash-can"></i>
                             </button>
                         </div>
@@ -2199,7 +2346,6 @@
                 modBox.style.display = 'none';
             }
 
-            // 主列表
             const targetList = sortQuestionsList(approved.filter(q => q.isAnswered === showAnsweredQa));
             const listEl = document.getElementById('qa-list');
             if (targetList.length === 0) {
@@ -2216,7 +2362,7 @@
                 const voted = q.upvoters.includes('host');
                 return `
                     <div class="qa-item ${q.isPinned ? 'pinned' : ''}">
-                        <button class="qa-upvote-box ${voted ? 'voted' : ''}" onclick="hostUpvoteQuestion('${q.id}')" title="點讚支持">
+                        <button type="button" class="qa-upvote-box ${voted ? 'voted' : ''}" onclick="hostUpvoteQuestion('${q.id}')" title="點讚支持">
                             <i class="fa-solid fa-thumbs-up"></i>
                             <span>${q.upvoters.length}</span>
                         </button>
@@ -2230,14 +2376,14 @@
                         </div>
                         <div class="qa-actions">
                             ${!q.isAnswered ? `
-                                <button class="icon-btn ${q.isPinned ? 'active' : ''}" onclick="pinQuestion('${q.id}')" title="設為回答焦點">
+                                <button type="button" class="icon-btn ${q.isPinned ? 'active' : ''}" onclick="pinQuestion('${q.id}')" title="設為回答焦點">
                                     <i class="fa-solid fa-thumbtack"></i>
                                 </button>
                             ` : ''}
-                            <button class="icon-btn ${q.isAnswered ? 'active' : ''}" onclick="toggleAnsweredQuestion('${q.id}')" title="${q.isAnswered ? '移回待回答' : '標記已回答'}">
+                            <button type="button" class="icon-btn ${q.isAnswered ? 'active' : ''}" onclick="toggleAnsweredQuestion('${q.id}')" title="${q.isAnswered ? '移回待回答' : '標記已回答'}">
                                 <i class="fa-solid fa-check"></i>
                             </button>
-                            <button class="icon-btn del" onclick="deleteQuestion('${q.id}')" title="刪除">
+                            <button type="button" class="icon-btn del" onclick="deleteQuestion('${q.id}')" title="刪除">
                                 <i class="fa-solid fa-trash-can"></i>
                             </button>
                         </div>
@@ -2313,18 +2459,18 @@
                 else delete poll.votes['host'];
             }
             renderPollsPanel();
+            saveHostStateToSession();
         }
 
         function renderPollsPanel() {
             document.getElementById('tab-polls-count').textContent = sessionState.polls.length;
 
-            // 題目選擇條
             const strip = document.getElementById('poll-selector-strip');
             strip.innerHTML = sessionState.polls.map(p => {
                 const isActive = p.id === sessionState.activePollId;
                 const meta = pollTypeMeta[p.type] || pollTypeMeta.choice;
                 return `
-                    <button class="poll-pill ${isActive ? 'active' : ''}" onclick="selectHostPoll('${p.id}')" title="${escapeHtml(p.title)}">
+                    <button type="button" class="poll-pill ${isActive ? 'active' : ''}" onclick="selectHostPoll('${p.id}')" title="${escapeHtml(p.title)}">
                         ${isActive ? '<span class="live-dot"></span>' : `<i class="fa-solid ${meta.icon}" style="color:var(--text-muted);"></i>`}
                         <span class="poll-pill-text">${escapeHtml(p.title)}</span>
                     </button>
@@ -2386,25 +2532,21 @@
             } else if (poll.type === 'choice' || poll.type === 'multiple') {
                 const counts = {};
                 poll.options.forEach(o => { counts[o.id] = 0; });
-                let totalSelections = 0;
                 Object.values(poll.votes).forEach(arr => {
                     if (Array.isArray(arr)) {
                         arr.forEach(oid => {
-                            if (counts[oid] !== undefined) {
-                                counts[oid]++;
-                                totalSelections++;
-                            }
+                            if (counts[oid] !== undefined) counts[oid]++;
                         });
                     }
                 });
-                const denom = poll.type === 'choice' ? totalParticipants : (totalParticipants || 1);
+                const denom = totalParticipants || 1;
 
                 bodyHtml = `<div class="choice-results">` + poll.options.map(o => {
                     const cnt = counts[o.id] || 0;
                     const pct = totalParticipants > 0 ? Math.round((cnt / denom) * 100) : 0;
                     const showCorrectStyle = poll.revealAnswer && o.isCorrect;
                     return `
-                        <div class="choice-row ${showCorrectStyle ? 'is-correct' : ''}" onclick="hostVoteChoice('${o.id}')" title="主控端也可點擊測試或代投">
+                        <div class="choice-row ${showCorrectStyle ? 'is-correct' : ''}" onclick="hostVoteChoice('${o.id}')" title="點擊測試或現場代投">
                             <div class="choice-bar-bg" style="width:${pct}%;"></div>
                             <div class="choice-row-inner">
                                 <span>
@@ -2522,7 +2664,7 @@
         }
 
         // ==========================================
-        // 新增互動題目彈窗邏輯
+        // 新增互動題目彈窗邏輯 (改用頁面內驗證，不依賴原生 alert)
         // ==========================================
         let draftOptions = [
             { text: '', isCorrect: false },
@@ -2530,7 +2672,20 @@
             { text: '', isCorrect: false }
         ];
 
+        function showCreatePollError(msg) {
+            const box = document.getElementById('create-poll-error');
+            const textEl = document.getElementById('create-poll-error-text');
+            if (!msg) {
+                box.classList.remove('show');
+                textEl.textContent = '';
+            } else {
+                textEl.textContent = msg;
+                box.classList.add('show');
+            }
+        }
+
         function openCreatePollModal() {
+            showCreatePollError('');
             document.getElementById('new-poll-type').value = 'choice';
             document.getElementById('new-poll-title').value = '';
             draftOptions = [
@@ -2541,6 +2696,9 @@
             handleNewPollTypeChange();
             renderDraftOptions();
             document.getElementById('create-poll-modal').classList.add('show');
+            setTimeout(() => {
+                document.getElementById('new-poll-title').focus();
+            }, 60);
         }
 
         function closeCreatePollModal() {
@@ -2548,6 +2706,7 @@
         }
 
         function handleNewPollTypeChange() {
+            showCreatePollError('');
             const type = document.getElementById('new-poll-type').value;
             document.getElementById('new-poll-options-area').style.display =
                 (type === 'choice' || type === 'multiple') ? 'block' : 'none';
@@ -2557,12 +2716,12 @@
             const list = document.getElementById('new-poll-options-list');
             list.innerHTML = draftOptions.map((opt, idx) => `
                 <div class="option-edit-row">
-                    <input type="text" value="${escapeHtml(opt.text)}" placeholder="選項 ${idx + 1}" oninput="draftOptions[${idx}].text = this.value">
-                    <button class="icon-btn ${opt.isCorrect ? 'active' : ''}" onclick="toggleDraftCorrect(${idx})" title="標記為正解">
+                    <input type="text" value="${escapeHtml(opt.text)}" placeholder="選項 ${idx + 1}" oninput="draftOptions[${idx}].text = this.value; showCreatePollError('');" onkeydown="if(event.key==='Enter') confirmCreatePoll()">
+                    <button type="button" class="icon-btn ${opt.isCorrect ? 'active' : ''}" onclick="toggleDraftCorrect(${idx})" title="標記為正解">
                         <i class="fa-solid fa-star"></i>
                     </button>
                     ${draftOptions.length > 2 ? `
-                        <button class="icon-btn del" onclick="removeDraftOption(${idx})" title="刪除選項">
+                        <button type="button" class="icon-btn del" onclick="removeDraftOption(${idx})" title="刪除選項">
                             <i class="fa-solid fa-trash-can"></i>
                         </button>
                     ` : ''}
@@ -2597,7 +2756,8 @@
             const type = document.getElementById('new-poll-type').value;
             const title = document.getElementById('new-poll-title').value.trim();
             if (!title) {
-                alert('請輸入題目名稱');
+                showCreatePollError('請輸入題目名稱');
+                document.getElementById('new-poll-title').focus();
                 return;
             }
 
@@ -2611,13 +2771,13 @@
                     }))
                     .filter(o => o.text.length > 0);
                 if (options.length < 2) {
-                    alert('選擇題至少需要兩個選項');
+                    showCreatePollError('選擇題至少需要填寫 2 個選項');
                     return;
                 }
             }
 
             const newPoll = {
-                id: 'poll-' + Date.now(),
+                id: 'poll-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
                 type,
                 title,
                 options,
@@ -2634,6 +2794,7 @@
             switchTab('polls');
             renderHostAll();
             broadcastState();
+            notifyFab('已新增並啟動新題目');
         }
 
         // ==========================================
@@ -2660,7 +2821,7 @@
         }
 
         // ==========================================
-        // JSON 一鍵匯出 / 匯入 & 重置
+        // JSON 一鍵匯出 / 匯入 & 二次確認重置
         // ==========================================
         function exportJson() {
             const payload = {
@@ -2715,14 +2876,28 @@
                     broadcastState();
                     notifyFab('JSON 匯入成功');
                 } catch (err) {
-                    alert('匯入失敗：請確認選擇的是 Shenlido 匯出的有效 JSON 檔案。');
+                    notifyFab('匯入失敗，請確認 JSON 格式');
                 }
             };
             reader.readAsText(file, 'utf-8');
         }
 
         function resetAllSessionData() {
-            if (!confirm('確定要清空目前的問答紀錄與所有投票作答數據嗎？（投票題目會保留）')) return;
+            const btn = document.getElementById('btn-reset-all');
+            if (!resetArmed) {
+                resetArmed = true;
+                btn.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> 再點一次確認重置';
+                clearTimeout(resetConfirmTimer);
+                resetConfirmTimer = setTimeout(() => {
+                    resetArmed = false;
+                    btn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> 重置紀錄';
+                }, 3000);
+                return;
+            }
+            resetArmed = false;
+            clearTimeout(resetConfirmTimer);
+            btn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> 重置紀錄';
+
             sessionState.questions = [];
             sessionState.polls.forEach(p => {
                 p.votes = {};
@@ -2742,7 +2917,7 @@
         }
 
         // ==========================================
-        // 參與者手機端邏輯
+        // 參與者手機端邏輯 (含心跳保活、重連與失敗自動補傳)
         // ==========================================
         function initStudentMode() {
             participantId = sessionStorage.getItem('sld_participant_id');
@@ -2751,14 +2926,13 @@
                 sessionStorage.setItem('sld_participant_id', participantId);
             }
 
-            // 隱藏主控端專用 UI
             document.getElementById('host-fab-container').style.display = 'none';
             document.getElementById('scan-floating-panel').style.display = 'none';
             document.getElementById('host-qa-toolbar').style.display = 'none';
             document.getElementById('host-polls-controls').style.display = 'none';
             document.getElementById('host-session-bar').style.display = 'none';
+            document.getElementById('host-quick-add-poll-btn').style.display = 'none';
 
-            // 顯示參與者端 UI
             document.getElementById('student-bar').style.display = 'flex';
             document.getElementById('student-qa-toolbar').style.display = 'flex';
             document.getElementById('header-sub').textContent = '參與即時問答與互動投票';
@@ -2768,6 +2942,16 @@
             if (savedName) nameInput.value = savedName;
             nameInput.addEventListener('input', () => {
                 sessionStorage.setItem('sld_participant_name', nameInput.value);
+            });
+
+            // 行動裝置切換 App 或解鎖螢幕回來時，立即驗證連線與同步狀態
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) {
+                    verifyStudentConnectionAndSync();
+                }
+            });
+            window.addEventListener('online', () => {
+                verifyStudentConnectionAndSync();
             });
 
             setupStudentPeer();
@@ -2788,6 +2972,10 @@
         }
 
         function setupStudentPeer() {
+            if (typeof Peer === 'undefined') {
+                setStudentBadge('error', '<i class="fa-solid fa-triangle-exclamation"></i> 連線元件載入失敗');
+                return;
+            }
             if (studentPeer) {
                 try { studentPeer.destroy(); } catch (e) {}
             }
@@ -2796,15 +2984,38 @@
 
             studentPeer = new Peer(peerConfig);
             studentPeer.on('open', () => connectToHost());
-            studentPeer.on('error', () => {
-                setStudentBadge('error', '<i class="fa-solid fa-triangle-exclamation"></i> 無法連線');
-                document.getElementById('btn-student-reconnect').style.display = 'inline-flex';
+            studentPeer.on('disconnected', () => {
+                if (studentPeer && !studentPeer.destroyed) {
+                    try { studentPeer.reconnect(); } catch (e) {}
+                }
             });
+            studentPeer.on('error', (err) => {
+                if (err.type === 'peer-unavailable') {
+                    // 主控端可能剛重新整理，自動重試連線
+                    setStudentBadge('connecting', '<i class="fa-solid fa-spinner fa-spin"></i> 等待大屏連線中');
+                    scheduleStudentReconnect(2000);
+                } else {
+                    setStudentBadge('error', '<i class="fa-solid fa-triangle-exclamation"></i> 連線異常');
+                    document.getElementById('btn-student-reconnect').style.display = 'inline-flex';
+                }
+            });
+        }
+
+        function scheduleStudentReconnect(delayMs) {
+            clearTimeout(studentRetryConnectTimer);
+            studentRetryConnectTimer = setTimeout(() => {
+                reconnectToHost(false);
+            }, delayMs);
         }
 
         function connectToHost() {
             clearTimeout(connectTimeoutTimer);
+            clearInterval(studentHeartbeatTimer);
             setStudentBadge('connecting', '<i class="fa-solid fa-spinner fa-spin"></i> 連線中');
+
+            if (hostConn) {
+                try { hostConn.close(); } catch (e) {}
+            }
             hostConn = studentPeer.connect(targetHostId, { reliable: true });
 
             connectTimeoutTimer = setTimeout(() => {
@@ -2812,46 +3023,155 @@
                     setStudentBadge('error', '<i class="fa-solid fa-clock"></i> 連線逾時');
                     document.getElementById('btn-student-reconnect').style.display = 'inline-flex';
                 }
-            }, 10000);
+            }, 9000);
 
             hostConn.on('open', () => {
                 clearTimeout(connectTimeoutTimer);
-                setStudentBadge('ready', '<i class="fa-solid fa-shield-halved"></i> 已安全連線');
+                lastPongAt = Date.now();
+                setStudentBadge('ready', '<i class="fa-solid fa-shield-halved"></i> 已即時連線');
                 document.getElementById('btn-student-reconnect').style.display = 'none';
+
+                // 立即向主控端拉取最新狀態並補送佇列中待傳送的訊息
                 hostConn.send({ type: 'hello', participantId, name: getStudentName() });
+                flushPendingMessages();
+                startStudentHeartbeat();
             });
 
             hostConn.on('data', (data) => {
                 if (!data || typeof data !== 'object') return;
+                lastPongAt = Date.now();
+
+                if (data.msgId && pendingAckMap.has(data.msgId)) {
+                    const entry = pendingAckMap.get(data.msgId);
+                    clearTimeout(entry.timer);
+                    pendingAckMap.delete(data.msgId);
+                }
+
                 if (data.type === 'state_sync') {
+                    if (typeof data.version === 'number') {
+                        localStateVersion = data.version;
+                    }
                     syncedPublicState = data.state;
                     renderStudentAll();
+                } else if (data.type === 'pong') {
+                    if (data.state && typeof data.version === 'number' && data.version !== localStateVersion) {
+                        localStateVersion = data.version;
+                        syncedPublicState = data.state;
+                        renderStudentAll();
+                    }
                 } else if (data.type === 'ack_question') {
                     setStudentHint(data.approved
                         ? '<span style="color:var(--brand-dark);"><i class="fa-solid fa-circle-check"></i> 提問已送出到大屏！</span>'
                         : '<span style="color:#b45309;"><i class="fa-solid fa-hourglass-half"></i> 提問已送出，等待審核公開</span>');
                 } else if (data.type === 'ack_poll') {
-                    setStudentHint('<span style="color:var(--brand-dark);"><i class="fa-solid fa-circle-check"></i> 你的投票回應已送達大屏！</span>');
+                    setStudentHint(data.locked
+                        ? '<span style="color:#b45309;"><i class="fa-solid fa-lock"></i> 此題已鎖定作答</span>'
+                        : '<span style="color:var(--brand-dark);"><i class="fa-solid fa-circle-check"></i> 你的投票回應已送達大屏！</span>');
                 }
             });
 
             hostConn.on('close', () => {
+                clearInterval(studentHeartbeatTimer);
                 setStudentBadge('error', '<i class="fa-solid fa-link-slash"></i> 連線中斷');
                 document.getElementById('btn-student-reconnect').style.display = 'inline-flex';
+                scheduleStudentReconnect(2500);
             });
 
             hostConn.on('error', () => {
+                clearInterval(studentHeartbeatTimer);
                 setStudentBadge('error', '<i class="fa-solid fa-triangle-exclamation"></i> 連線失敗');
                 document.getElementById('btn-student-reconnect').style.display = 'inline-flex';
             });
         }
 
-        function reconnectToHost() {
+        function startStudentHeartbeat() {
+            clearInterval(studentHeartbeatTimer);
+            studentHeartbeatTimer = setInterval(() => {
+                if (!hostConn || !hostConn.open) {
+                    reconnectToHost(false);
+                    return;
+                }
+                if (Date.now() - lastPongAt > 11000) {
+                    // 超過 11 秒無回應視為通道假死，自動重連
+                    reconnectToHost(false);
+                    return;
+                }
+                try {
+                    hostConn.send({ type: 'ping', clientVersion: localStateVersion });
+                } catch (e) {
+                    reconnectToHost(false);
+                }
+            }, 4000);
+        }
+
+        function verifyStudentConnectionAndSync() {
+            if (!hostConn || !hostConn.open) {
+                reconnectToHost(false);
+                return;
+            }
+            try {
+                hostConn.send({ type: 'ping', clientVersion: localStateVersion });
+            } catch (e) {
+                reconnectToHost(false);
+            }
+        }
+
+        function reconnectToHost(manual) {
+            if (manual) {
+                setStudentBadge('connecting', '<i class="fa-solid fa-spinner fa-spin"></i> 重新連線中');
+            }
             if (studentPeer && !studentPeer.destroyed && studentPeer.open) {
                 connectToHost();
             } else {
                 setupStudentPeer();
             }
+        }
+
+        // 可靠傳送機制：未收到大屏端 ACK 時會自動重連並重送
+        function sendReliableMessage(payload) {
+            const msgId = 'msg-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+            const fullPayload = { ...payload, msgId };
+
+            const entry = {
+                payload: fullPayload,
+                retries: 0,
+                timer: null
+            };
+            pendingAckMap.set(msgId, entry);
+            attemptSendEntry(msgId, entry);
+        }
+
+        function attemptSendEntry(msgId, entry) {
+            if (hostConn && hostConn.open) {
+                try {
+                    hostConn.send(entry.payload);
+                } catch (e) {}
+            } else {
+                reconnectToHost(false);
+            }
+
+            clearTimeout(entry.timer);
+            entry.timer = setTimeout(() => {
+                if (!pendingAckMap.has(msgId)) return;
+                if (entry.retries < 3) {
+                    entry.retries++;
+                    reconnectToHost(false);
+                    attemptSendEntry(msgId, entry);
+                } else {
+                    pendingAckMap.delete(msgId);
+                    setStudentHint('<span style="color:var(--accent-rose);"><i class="fa-solid fa-triangle-exclamation"></i> 傳送逾時，請確認連線後再試一次</span>');
+                }
+            }, 2200);
+        }
+
+        function flushPendingMessages() {
+            pendingAckMap.forEach((entry, msgId) => {
+                if (hostConn && hostConn.open) {
+                    try {
+                        hostConn.send(entry.payload);
+                    } catch (e) {}
+                }
+            });
         }
 
         function switchParticipantIdentity() {
@@ -2869,6 +3189,8 @@
         let studentPollSelection = new Set();
         let studentRatingSelection = 0;
         let lastTrackedPollId = null;
+        let lastTrackedPollType = null;
+        let lastTrackedPollLocked = null;
 
         function renderStudentAll() {
             if (!syncedPublicState) return;
@@ -2891,7 +3213,7 @@
                     const voted = Array.isArray(q.upvoters) && q.upvoters.includes(participantId);
                     return `
                         <div class="qa-item ${q.isPinned ? 'pinned' : ''}">
-                            <button class="qa-upvote-box ${voted ? 'voted' : ''}" onclick="studentUpvoteQuestion('${q.id}')">
+                            <button type="button" class="qa-upvote-box ${voted ? 'voted' : ''}" onclick="studentUpvoteQuestion('${q.id}')">
                                 <i class="fa-solid fa-thumbs-up"></i>
                                 <span>${q.upvoters.length}</span>
                             </button>
@@ -2911,6 +3233,7 @@
             const poll = syncedPublicState.activePoll;
             const stage = document.getElementById('poll-stage');
             if (!poll) {
+                lastTrackedPollId = null;
                 stage.innerHTML = `
                     <div style="text-align:center;padding:34px 12px;color:var(--text-muted);">
                         <i class="fa-solid fa-hourglass-half" style="font-size:2rem;opacity:0.4;display:block;margin-bottom:8px;"></i>
@@ -2920,10 +3243,20 @@
                 return;
             }
 
+            const isSamePoll = (lastTrackedPollId === poll.id && lastTrackedPollType === poll.type && lastTrackedPollLocked === poll.isLocked);
             if (lastTrackedPollId !== poll.id) {
                 lastTrackedPollId = poll.id;
                 studentPollSelection.clear();
                 studentRatingSelection = 0;
+            }
+            lastTrackedPollType = poll.type;
+            lastTrackedPollLocked = poll.isLocked;
+
+            // 若目前是文字雲／開放文字且正在輸入，避免因別人投票導致輸入框文字被清掉
+            if (isSamePoll && !poll.isLocked && (poll.type === 'wordcloud' || poll.type === 'opentext') && document.getElementById('student-poll-text')) {
+                const titleEl = stage.querySelector('.poll-question-title');
+                if (titleEl) titleEl.textContent = poll.title;
+                return;
             }
 
             const meta = pollTypeMeta[poll.type] || pollTypeMeta.choice;
@@ -2941,7 +3274,7 @@
                     const isSelected = studentPollSelection.has(o.id);
                     const isCorrect = poll.revealAnswer && o.isCorrect;
                     return `
-                        <button class="student-option-btn ${isSelected ? 'selected' : ''}" onclick="studentPickOption('${poll.id}','${poll.type}','${o.id}')">
+                        <button type="button" class="student-option-btn ${isSelected ? 'selected' : ''}" onclick="studentPickOption('${poll.id}','${poll.type}','${o.id}')">
                             <span>
                                 ${isCorrect ? '<i class="fa-solid fa-circle-check" style="color:var(--brand-dark);margin-right:6px;"></i>' : ''}
                                 ${escapeHtml(o.text)}
@@ -2954,7 +3287,7 @@
                 controlHtml = `
                     <div class="student-star-picker">
                         ${[1, 2, 3, 4, 5].map(s => `
-                            <button class="star-pick-btn ${s <= studentRatingSelection ? 'lit' : ''}" onclick="studentPickRating('${poll.id}', ${s})">
+                            <button type="button" class="star-pick-btn ${s <= studentRatingSelection ? 'lit' : ''}" onclick="studentPickRating('${poll.id}', ${s})">
                                 <i class="fa-solid fa-star"></i>
                             </button>
                         `).join('')}
@@ -2968,10 +3301,10 @@
                 controlHtml = `
                     <div class="student-text-form">
                         ${isWc
-                            ? '<input type="text" id="student-poll-text" maxlength="30" placeholder="輸入一個詞彙（最多 30 字）">'
+                            ? `<input type="text" id="student-poll-text" maxlength="30" placeholder="輸入一個詞彙（最多 30 字）" onkeydown="if(event.key==='Enter') studentSendPollText('${poll.id}')">`
                             : '<textarea id="student-poll-text" rows="3" maxlength="200" placeholder="寫下你的想法或回饋..."></textarea>'
                         }
-                        <button class="btn-ui primary" style="justify-content:center;padding:11px;" onclick="studentSendPollText('${poll.id}')">
+                        <button type="button" class="btn-ui primary" style="justify-content:center;padding:11px;" onclick="studentSendPollText('${poll.id}')">
                             <i class="fa-solid fa-paper-plane"></i> 送出回應
                         </button>
                     </div>
@@ -2990,7 +3323,6 @@
         }
 
         function studentPickOption(pollId, type, optionId) {
-            if (!hostConn || !hostConn.open) return;
             if (type === 'choice') {
                 studentPollSelection.clear();
                 studentPollSelection.add(optionId);
@@ -3001,7 +3333,8 @@
                     studentPollSelection.add(optionId);
                 }
             }
-            hostConn.send({
+            setStudentHint('<i class="fa-solid fa-paper-plane"></i> 傳送中...');
+            sendReliableMessage({
                 type: 'submit_poll_vote',
                 pollId,
                 participantId,
@@ -3012,9 +3345,9 @@
         }
 
         function studentPickRating(pollId, score) {
-            if (!hostConn || !hostConn.open) return;
             studentRatingSelection = score;
-            hostConn.send({
+            setStudentHint('<i class="fa-solid fa-paper-plane"></i> 傳送中...');
+            sendReliableMessage({
                 type: 'submit_poll_vote',
                 pollId,
                 participantId,
@@ -3025,12 +3358,12 @@
         }
 
         function studentSendPollText(pollId) {
-            if (!hostConn || !hostConn.open) return;
             const input = document.getElementById('student-poll-text');
             if (!input) return;
             const text = input.value.trim();
             if (!text) return;
-            hostConn.send({
+            setStudentHint('<i class="fa-solid fa-paper-plane"></i> 傳送中...');
+            sendReliableMessage({
                 type: 'submit_poll_vote',
                 pollId,
                 participantId,
