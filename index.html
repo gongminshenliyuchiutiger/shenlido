@@ -11,8 +11,7 @@
     <!-- 引入圓體與中文思源黑體 -->
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 
-    <!-- 引入點對點傳輸與 QR Code 產生套件 -->
-    <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
+    <!-- QR Code 產生套件 -->
     <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 
     <style>
@@ -32,9 +31,7 @@
             --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.1);
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
@@ -55,7 +52,7 @@
         header {
             text-align: center;
             width: 100%;
-            max-width: 1040px;
+            max-width: 1080px;
             margin-bottom: 16px;
         }
 
@@ -81,7 +78,7 @@
             justify-content: center;
             flex-wrap: wrap;
             width: 100%;
-            max-width: 1040px;
+            max-width: 1080px;
             margin-bottom: 18px;
         }
 
@@ -89,10 +86,10 @@
             border: 2px solid var(--border-light);
             background: var(--card-bg);
             color: var(--text-muted);
-            padding: 10px 22px;
+            padding: 10px 20px;
             border-radius: 50px;
             font-family: inherit;
-            font-size: 1rem;
+            font-size: 0.96rem;
             font-weight: 700;
             cursor: pointer;
             display: inline-flex;
@@ -115,10 +112,10 @@
         }
 
         .tab-count-pill {
-            background: rgba(0, 0, 0, 0.12);
+            background: rgba(0, 0, 0, 0.14);
             padding: 2px 8px;
             border-radius: 50px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
         }
 
         .tab-btn:not(.active) .tab-count-pill {
@@ -127,15 +124,15 @@
         }
 
         /* ==========================================
-           主內容容器
+           主內容容器 & 共用按鈕
            ========================================== */
         .workspace {
             width: 100%;
-            max-width: 1040px;
+            max-width: 1080px;
             display: flex;
             flex-direction: column;
             gap: 18px;
-            margin-bottom: 36px;
+            margin-bottom: 32px;
         }
 
         .card-panel {
@@ -171,7 +168,7 @@
             padding: 7px 14px;
             border-radius: 50px;
             font-family: inherit;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
@@ -180,9 +177,7 @@
             transition: all 0.18s;
         }
 
-        .btn-ui:hover {
-            background: #e2e8f0;
-        }
+        .btn-ui:hover { background: #e2e8f0; }
 
         .btn-ui.active {
             background: var(--brand-soft);
@@ -197,9 +192,7 @@
             box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
         }
 
-        .btn-ui.primary:hover {
-            background: var(--brand-dark);
-        }
+        .btn-ui.primary:hover { background: var(--brand-dark); }
 
         .btn-ui.danger {
             color: var(--accent-rose);
@@ -207,9 +200,7 @@
             background: #fef2f2;
         }
 
-        .btn-ui.danger:hover {
-            background: #fee2e2;
-        }
+        .btn-ui.danger:hover { background: #fee2e2; }
 
         .btn-ui.amber {
             color: #b45309;
@@ -242,9 +233,7 @@
             outline: none;
         }
 
-        .qa-input-bar input[type="text"]:focus {
-            border-color: var(--brand-color);
-        }
+        .qa-input-bar input[type="text"]:focus { border-color: var(--brand-color); }
 
         .qa-moderation-box {
             background: #fffbeb;
@@ -279,11 +268,6 @@
             border-radius: 16px;
             background: #ffffff;
             border: 1px solid var(--border-light);
-            transition: transform 0.15s, box-shadow 0.15s;
-        }
-
-        .qa-item:hover {
-            box-shadow: var(--shadow-sm);
         }
 
         .qa-item.pinned {
@@ -314,17 +298,8 @@
             color: var(--brand-dark);
         }
 
-        .qa-upvote-box span {
-            font-size: 0.95rem;
-            font-weight: 700;
-            margin-top: 2px;
-        }
-
-        .qa-content {
-            flex: 1;
-            min-width: 0;
-        }
-
+        .qa-upvote-box span { font-size: 0.95rem; font-weight: 700; margin-top: 2px; }
+        .qa-content { flex: 1; min-width: 0; }
         .qa-meta {
             display: flex;
             flex-wrap: wrap;
@@ -334,12 +309,7 @@
             color: var(--text-muted);
             margin-bottom: 5px;
         }
-
-        .qa-author {
-            font-weight: 700;
-            color: var(--text-main);
-        }
-
+        .qa-author { font-weight: 700; color: var(--text-main); }
         .qa-badge-pin {
             background: var(--brand-color);
             color: white;
@@ -348,18 +318,8 @@
             font-size: 0.74rem;
             font-weight: 700;
         }
-
-        .qa-text {
-            font-size: 1.08rem;
-            line-height: 1.5;
-            word-break: break-word;
-        }
-
-        .qa-actions {
-            display: flex;
-            gap: 6px;
-            flex-shrink: 0;
-        }
+        .qa-text { font-size: 1.06rem; line-height: 1.5; word-break: break-word; }
+        .qa-actions { display: flex; gap: 6px; flex-shrink: 0; }
 
         .icon-btn {
             width: 34px;
@@ -375,22 +335,9 @@
             transition: all 0.15s;
         }
 
-        .icon-btn:hover {
-            background: #f1f5f9;
-            color: var(--text-main);
-        }
-
-        .icon-btn.active {
-            background: var(--brand-color);
-            border-color: var(--brand-color);
-            color: white;
-        }
-
-        .icon-btn.del:hover {
-            background: #fef2f2;
-            border-color: #fecaca;
-            color: var(--accent-rose);
-        }
+        .icon-btn:hover { background: #f1f5f9; color: var(--text-main); }
+        .icon-btn.active { background: var(--brand-color); border-color: var(--brand-color); color: white; }
+        .icon-btn.del:hover { background: #fef2f2; border-color: #fecaca; color: var(--accent-rose); }
 
         /* ==========================================
            投票區樣式
@@ -418,26 +365,9 @@
             max-width: 260px;
         }
 
-        .poll-pill-text {
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .poll-pill.active {
-            background: var(--brand-soft);
-            border-color: var(--brand-color);
-            color: var(--brand-dark);
-        }
-
-        .live-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--brand-color);
-            display: inline-block;
-            flex-shrink: 0;
-        }
+        .poll-pill-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .poll-pill.active { background: var(--brand-soft); border-color: var(--brand-color); color: var(--brand-dark); }
+        .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand-color); display: inline-block; flex-shrink: 0; }
 
         .poll-stage-header {
             display: flex;
@@ -448,13 +378,7 @@
             margin-bottom: 18px;
         }
 
-        .poll-question-title {
-            font-size: 1.55rem;
-            font-weight: 700;
-            margin: 0 0 6px 0;
-            line-height: 1.35;
-        }
-
+        .poll-question-title { font-size: 1.48rem; font-weight: 700; margin: 0 0 6px 0; line-height: 1.35; }
         .poll-type-tag {
             display: inline-flex;
             align-items: center;
@@ -466,12 +390,7 @@
             border-radius: 50px;
         }
 
-        .choice-results {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
+        .choice-results { display: flex; flex-direction: column; gap: 12px; }
         .choice-row {
             position: relative;
             border-radius: 16px;
@@ -480,33 +399,17 @@
             overflow: hidden;
             background: #ffffff;
             cursor: pointer;
-            transition: border-color 0.2s;
         }
-
-        .choice-row:hover {
-            border-color: #cbd5e1;
-        }
-
-        .choice-row.is-correct {
-            border-color: var(--brand-color);
-            background: #f0fdf4;
-        }
-
+        .choice-row.is-correct { border-color: var(--brand-color); background: #f0fdf4; }
         .choice-bar-bg {
             position: absolute;
-            top: 0;
-            left: 0;
-            bottom: 0;
+            top: 0; left: 0; bottom: 0;
             background: rgba(16, 185, 129, 0.14);
             width: 0%;
             transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
             z-index: 0;
         }
-
-        .choice-row.is-correct .choice-bar-bg {
-            background: rgba(16, 185, 129, 0.26);
-        }
-
+        .choice-row.is-correct .choice-bar-bg { background: rgba(16, 185, 129, 0.26); }
         .choice-row-inner {
             position: relative;
             z-index: 1;
@@ -517,14 +420,7 @@
             font-weight: 700;
             font-size: 1.05rem;
         }
-
-        .choice-stat {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-shrink: 0;
-            color: var(--brand-dark);
-        }
+        .choice-stat { display: flex; align-items: center; gap: 10px; flex-shrink: 0; color: var(--brand-dark); }
 
         .wordcloud-canvas {
             min-height: 220px;
@@ -539,18 +435,8 @@
             align-content: center;
             gap: 14px 20px;
         }
-
-        .wc-word {
-            font-weight: 700;
-            line-height: 1.15;
-            transition: transform 0.2s;
-            cursor: default;
-            display: inline-block;
-        }
-
-        .wc-word:hover {
-            transform: scale(1.1);
-        }
+        .wc-word { font-weight: 700; line-height: 1.15; transition: transform 0.2s; display: inline-block; }
+        .wc-word:hover { transform: scale(1.1); }
 
         .rating-summary-box {
             display: flex;
@@ -561,63 +447,15 @@
             border-radius: 18px;
             padding: 20px;
         }
+        .rating-big-score { text-align: center; min-width: 140px; }
+        .rating-number { font-size: 3rem; font-weight: 700; color: var(--accent-amber); line-height: 1; }
+        .rating-stars-display { color: var(--accent-amber); font-size: 1.25rem; margin: 8px 0 4px 0; }
+        .rating-bars { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 8px; }
+        .rating-bar-row { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; }
+        .rating-track { flex: 1; height: 12px; background: #e2e8f0; border-radius: 50px; overflow: hidden; }
+        .rating-fill { height: 100%; background: var(--accent-amber); width: 0%; border-radius: 50px; transition: width 0.4s ease; }
 
-        .rating-big-score {
-            text-align: center;
-            min-width: 140px;
-        }
-
-        .rating-number {
-            font-size: 3rem;
-            font-weight: 700;
-            color: var(--accent-amber);
-            line-height: 1;
-        }
-
-        .rating-stars-display {
-            color: var(--accent-amber);
-            font-size: 1.25rem;
-            margin: 8px 0 4px 0;
-        }
-
-        .rating-bars {
-            flex: 1;
-            min-width: 220px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .rating-bar-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
-
-        .rating-track {
-            flex: 1;
-            height: 12px;
-            background: #e2e8f0;
-            border-radius: 50px;
-            overflow: hidden;
-        }
-
-        .rating-fill {
-            height: 100%;
-            background: var(--accent-amber);
-            width: 0%;
-            border-radius: 50px;
-            transition: width 0.4s ease;
-        }
-
-        .opentext-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 12px;
-        }
-
+        .opentext-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
         .opentext-card {
             background: #f8fafc;
             border: 1px solid var(--border-light);
@@ -628,27 +466,191 @@
             justify-content: space-between;
             gap: 8px;
         }
-
-        .opentext-body {
-            font-size: 1rem;
-            line-height: 1.45;
-            word-break: break-word;
-        }
-
-        .opentext-author {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
+        .opentext-body { font-size: 1rem; line-height: 1.45; word-break: break-word; }
+        .opentext-author { font-size: 0.78rem; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between; }
 
         .hidden-results-placeholder {
             text-align: center;
-            padding: 40px 16px;
+            padding: 36px 16px;
             background: #f8fafc;
             border-radius: 18px;
             color: var(--text-muted);
+        }
+
+        /* ==========================================
+           互動白板樣式 (純色/指定圖片畫畫 + 上傳圖片)
+           ========================================== */
+        .wb-config-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-light);
+            border-radius: 18px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .wb-config-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .wb-config-row input[type="text"] {
+            flex: 1;
+            min-width: 200px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            font-family: inherit;
+            font-size: 0.92rem;
+            outline: none;
+        }
+
+        .wb-config-row input[type="text"]:focus { border-color: var(--brand-color); }
+
+        .swatch-group {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .color-swatch {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 2px solid #cbd5e1;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+            padding: 0;
+        }
+
+        .color-swatch:hover { transform: scale(1.12); }
+        .color-swatch.active {
+            border-color: var(--brand-dark);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.35);
+            transform: scale(1.1);
+        }
+
+        .wb-canvas-shell {
+            position: relative;
+            width: 100%;
+            max-width: 760px;
+            margin: 0 auto;
+            aspect-ratio: 800 / 500;
+            border-radius: 18px;
+            border: 2px solid #cbd5e1;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            background: #ffffff;
+        }
+
+        .wb-layer {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .wb-ink-layer {
+            z-index: 3;
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        .wb-tools-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 12px auto 0 auto;
+            max-width: 760px;
+            background: #f8fafc;
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 10px 12px;
+        }
+
+        .brush-size-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid var(--border-light);
+            background: white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .brush-size-btn.active {
+            border-color: var(--brand-color);
+            background: var(--brand-soft);
+        }
+
+        .brush-dot {
+            border-radius: 50%;
+            background: var(--text-main);
+            display: block;
+        }
+
+        .wb-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        .wb-card {
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.18s;
+        }
+
+        .wb-card:hover { transform: translateY(-3px); }
+        .wb-card.pinned { border: 2px solid var(--accent-amber); box-shadow: 0 6px 18px rgba(245, 158, 11, 0.18); }
+
+        .wb-thumb-box {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 800 / 500;
+            background: #f1f5f9;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .wb-thumb-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .wb-card-footer {
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .wb-card-author {
+            font-size: 0.88rem;
+            font-weight: 700;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         /* ==========================================
@@ -656,7 +658,7 @@
            ========================================== */
         .student-bar {
             width: 100%;
-            max-width: 600px;
+            max-width: 640px;
             background: white;
             border-radius: 20px;
             padding: 14px 16px;
@@ -693,9 +695,7 @@
             outline: none;
         }
 
-        .student-name-row input:focus {
-            border-color: var(--brand-color);
-        }
+        .student-name-row input:focus { border-color: var(--brand-color); }
 
         .student-option-btn {
             width: 100%;
@@ -712,11 +712,6 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            transition: all 0.16s;
-        }
-
-        .student-option-btn:hover {
-            border-color: var(--brand-color);
         }
 
         .student-option-btn.selected {
@@ -725,33 +720,11 @@
             color: var(--brand-dark);
         }
 
-        .student-star-picker {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            padding: 14px 0;
-        }
+        .student-star-picker { display: flex; justify-content: center; gap: 12px; padding: 14px 0; }
+        .star-pick-btn { border: none; background: transparent; font-size: 2.3rem; color: #cbd5e1; cursor: pointer; }
+        .star-pick-btn.lit { color: var(--accent-amber); transform: scale(1.1); }
 
-        .star-pick-btn {
-            border: none;
-            background: transparent;
-            font-size: 2.3rem;
-            color: #cbd5e1;
-            cursor: pointer;
-            transition: transform 0.15s, color 0.15s;
-        }
-
-        .star-pick-btn.lit {
-            color: var(--accent-amber);
-            transform: scale(1.1);
-        }
-
-        .student-text-form {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
+        .student-text-form { display: flex; flex-direction: column; gap: 10px; }
         .student-text-form textarea, .student-text-form input[type="text"] {
             width: 100%;
             padding: 12px 14px;
@@ -763,12 +736,8 @@
             outline: none;
         }
 
-        .student-text-form textarea:focus, .student-text-form input[type="text"]:focus {
-            border-color: var(--brand-color);
-        }
-
         /* ==========================================
-           右下角懸浮球 & 不遮擋主畫面可拖曳掃碼小卡
+           右下角懸浮球 & 不遮擋可拖曳掃碼小卡
            ========================================== */
         .fab-container {
             position: fixed;
@@ -796,9 +765,7 @@
             white-space: nowrap;
         }
 
-        .fab-toast.show {
-            display: inline-flex;
-        }
+        .fab-toast.show { display: inline-flex; }
 
         #scan-fab {
             width: 62px;
@@ -818,19 +785,9 @@
             font-family: inherit;
         }
 
-        #scan-fab:hover {
-            transform: scale(1.08);
-        }
-
-        #scan-fab i {
-            font-size: 1.4rem;
-        }
-
-        #scan-fab .fab-label {
-            font-size: 0.65rem;
-            font-weight: 700;
-            margin-top: 2px;
-        }
+        #scan-fab:hover { transform: scale(1.08); }
+        #scan-fab i { font-size: 1.4rem; }
+        #scan-fab .fab-label { font-size: 0.65rem; font-weight: 700; margin-top: 2px; }
 
         .fab-badge {
             position: absolute;
@@ -867,13 +824,8 @@
             gap: 10px;
         }
 
-        .scan-floating-panel.show {
-            display: flex;
-        }
-
-        .scan-floating-panel.large-qr {
-            width: 320px;
-        }
+        .scan-floating-panel.show { display: flex; }
+        .scan-floating-panel.large-qr { width: 320px; }
 
         .scan-panel-header {
             width: 100%;
@@ -887,9 +839,7 @@
             border-bottom: 1px solid #f1f5f9;
         }
 
-        .scan-panel-header:active {
-            cursor: grabbing;
-        }
+        .scan-panel-header:active { cursor: grabbing; }
 
         .scan-panel-title {
             font-size: 0.96rem;
@@ -961,18 +911,9 @@
             gap: 5px;
         }
 
-        .btn-mini:hover {
-            background: #e2e8f0;
-        }
-
-        .btn-mini.primary {
-            background: var(--brand-color);
-            color: white;
-        }
-
-        .btn-mini.primary:hover {
-            background: var(--brand-dark);
-        }
+        .btn-mini:hover { background: #e2e8f0; }
+        .btn-mini.primary { background: var(--brand-color); color: white; }
+        .btn-mini.primary:hover { background: var(--brand-dark); }
 
         .status-badge {
             display: inline-flex;
@@ -998,12 +939,7 @@
             font-size: 0.76rem;
         }
 
-        .file-warning-input-row {
-            display: flex;
-            gap: 5px;
-            margin-top: 5px;
-        }
-
+        .file-warning-input-row { display: flex; gap: 5px; margin-top: 5px; }
         .file-warning input {
             flex: 1;
             min-width: 0;
@@ -1015,12 +951,12 @@
         }
 
         /* ==========================================
-           通用彈窗 (新增投票 & 參與名單)
+           通用彈窗
            ========================================== */
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.55);
+            background: rgba(15, 23, 42, 0.58);
             backdrop-filter: blur(4px);
             z-index: 2000;
             display: none;
@@ -1029,20 +965,20 @@
             padding: 16px;
         }
 
-        .modal-overlay.show {
-            display: flex;
-        }
+        .modal-overlay.show { display: flex; }
 
         .modal-card {
             background: white;
             border-radius: 24px;
             padding: 22px;
             width: 100%;
-            max-width: 520px;
-            max-height: 88vh;
+            max-width: 540px;
+            max-height: 90vh;
             overflow-y: auto;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
         }
+
+        .modal-card.wide { max-width: 820px; }
 
         .modal-header {
             display: flex;
@@ -1062,18 +998,8 @@
             gap: 8px;
         }
 
-        .form-field {
-            margin-bottom: 14px;
-        }
-
-        .form-field label {
-            display: block;
-            font-weight: 700;
-            font-size: 0.88rem;
-            margin-bottom: 6px;
-            color: var(--text-main);
-        }
-
+        .form-field { margin-bottom: 14px; }
+        .form-field label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; }
         .form-field input[type="text"], .form-field select {
             width: 100%;
             padding: 9px 12px;
@@ -1084,20 +1010,8 @@
             outline: none;
         }
 
-        .form-field input[type="text"]:focus, .form-field select:focus {
-            border-color: var(--brand-color);
-        }
-
-        .option-edit-row {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 8px;
-        }
-
-        .option-edit-row input[type="text"] {
-            flex: 1;
-        }
+        .option-edit-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+        .option-edit-row input[type="text"] { flex: 1; }
 
         .form-error-msg {
             display: none;
@@ -1112,17 +1026,11 @@
             align-items: center;
             gap: 6px;
         }
+        .form-error-msg.show { display: flex; }
 
-        .form-error-msg.show {
-            display: flex;
-        }
-
-        /* ==========================================
-           系統底部資料操作列 & 頁尾
-           ========================================== */
         .session-footer-bar {
             width: 100%;
-            max-width: 1040px;
+            max-width: 1080px;
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
@@ -1150,19 +1058,9 @@
             transition: transform 0.2s;
         }
 
-        .fb-link:hover {
-            transform: scale(1.06);
-        }
+        .fb-link:hover { transform: scale(1.06); }
+        .copyright { font-size: 0.88rem; color: var(--text-muted); margin: 4px 0 0 0; }
 
-        .copyright {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            margin: 4px 0 0 0;
-        }
-
-        /* ==========================================
-           左下角吉祥物 (懸停霓虹發光抖動 + 可拖曳)
-           ========================================== */
         #mascot-container {
             position: fixed;
             bottom: 18px;
@@ -1176,14 +1074,21 @@
             transition: filter 0.2s, transform 0.2s;
         }
 
-        #mascot-container img {
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-        }
+        #mascot-container img { width: 100%; height: 100%; pointer-events: none; }
+        #mascot-container:hover { animation: shake 0.3s infinite, neonGlow 2.5s linear infinite; }
 
-        #mascot-container:hover {
-            animation: shake 0.3s infinite, neonGlow 2.5s linear infinite;
+        .mascot-fallback {
+            width: 84px;
+            height: 84px;
+            background: linear-gradient(135deg, #34d399, #3b82f6);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #fff;
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.16);
         }
 
         @keyframes shake {
@@ -1209,53 +1114,25 @@
             100% { filter: drop-shadow(0 0 8px #ff007f) drop-shadow(0 0 20px #ff007f); }
         }
 
-        /* ==========================================
-           響應式設計 (手機 / 平板)
-           ========================================== */
         @media (max-width: 640px) {
-            body {
-                padding: 12px 12px 84px 12px;
-            }
-            header h1 {
-                font-size: 1.65rem;
-            }
-            .card-panel {
-                padding: 15px 14px;
-                border-radius: 18px;
-            }
-            .poll-question-title {
-                font-size: 1.25rem;
-            }
-            .qa-item {
-                padding: 12px;
-                gap: 10px;
-            }
-            .qa-text {
-                font-size: 0.98rem;
-            }
+            body { padding: 12px 12px 84px 12px; }
+            header h1 { font-size: 1.65rem; }
+            .tab-btn { padding: 8px 14px; font-size: 0.88rem; }
+            .card-panel { padding: 15px 14px; border-radius: 18px; }
+            .poll-question-title { font-size: 1.25rem; }
+            .qa-item { padding: 12px; gap: 10px; }
+            .qa-text { font-size: 0.98rem; }
+            .wb-gallery-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
             .scan-floating-panel {
                 right: 12px;
                 bottom: 80px;
                 width: calc(100vw - 24px);
                 max-width: 280px;
             }
-            .fab-container {
-                bottom: 14px;
-                right: 14px;
-            }
-            #scan-fab {
-                width: 56px;
-                height: 56px;
-            }
-            #scan-fab i {
-                font-size: 1.25rem;
-            }
-            #mascot-container {
-                width: 68px;
-                height: 68px;
-                bottom: 12px;
-                left: 12px;
-            }
+            .fab-container { bottom: 14px; right: 14px; }
+            #scan-fab { width: 56px; height: 56px; }
+            #scan-fab i { font-size: 1.25rem; }
+            #mascot-container { width: 68px; height: 68px; bottom: 12px; left: 12px; }
         }
     </style>
 </head>
@@ -1263,7 +1140,7 @@
 
     <!-- 左下角吉祥物 -->
     <div id="mascot-container">
-        <img src="image/LiyuChillGuy.svg" alt="LiyuChillGuy">
+        <img src="image/LiyuChillGuy.svg" alt="LiyuChillGuy" onerror="handleMascotError(this)">
     </div>
 
     <!-- 主控端：右下角懸浮球 -->
@@ -1333,7 +1210,7 @@
     <!-- 網頁標題 -->
     <header>
         <h1><i class="fa-solid fa-bolt"></i> Shenlido</h1>
-        <p class="header-sub" id="header-sub">即時互動問答與投票回饋收集平臺</p>
+        <p class="header-sub" id="header-sub">即時互動問答、投票與白板創作平臺</p>
     </header>
 
     <!-- 參與者手機端：連線狀態與暱稱欄 -->
@@ -1360,7 +1237,7 @@
         </div>
     </section>
 
-    <!-- 主分頁切換 (Q&A / 即時投票) -->
+    <!-- 主分頁切換 (Q&A / 即時投票 / 互動白板) -->
     <nav class="main-tabs">
         <button type="button" class="tab-btn active" id="tab-btn-qa" onclick="switchTab('qa')">
             <i class="fa-solid fa-comments"></i> 即時 Q&amp;A
@@ -1370,8 +1247,12 @@
             <i class="fa-solid fa-square-poll-vertical"></i> 即時投票
             <span class="tab-count-pill" id="tab-polls-count">0</span>
         </button>
+        <button type="button" class="tab-btn" id="tab-btn-wb" onclick="switchTab('wb')">
+            <i class="fa-solid fa-paintbrush"></i> 互動白板
+            <span class="tab-count-pill" id="tab-wb-count">0</span>
+        </button>
         <button type="button" class="tab-btn" id="host-quick-add-poll-btn" onclick="openCreatePollModal()" style="border-style:dashed;color:var(--brand-dark);">
-            <i class="fa-solid fa-plus"></i> 新增題目
+            <i class="fa-solid fa-plus"></i> 新增投票
         </button>
     </nav>
 
@@ -1382,7 +1263,6 @@
              分頁一：即時 Q&A
              ========================================== -->
         <section class="card-panel" id="panel-qa">
-            <!-- 主控端工具列 -->
             <div class="panel-toolbar" id="host-qa-toolbar">
                 <div class="toolbar-group">
                     <button type="button" class="btn-ui active" id="btn-sort-popular" onclick="setQaSort('popular')">
@@ -1392,7 +1272,7 @@
                         <i class="fa-solid fa-clock"></i> 最新優先
                     </button>
                     <button type="button" class="btn-ui" id="btn-filter-answered" onclick="toggleQaArchived()">
-                        <i class="fa-solid fa-box-archive"></i> 待回答 (<span id="qa-pending-num">0</span>)
+                        <i class="fa-solid fa-box-archive"></i> 待回答 (0)
                     </button>
                 </div>
                 <div class="toolbar-group">
@@ -1402,7 +1282,6 @@
                 </div>
             </div>
 
-            <!-- 參與者端排序簡列 -->
             <div class="panel-toolbar" id="student-qa-toolbar" style="display:none;">
                 <div class="toolbar-group">
                     <button type="button" class="btn-ui active" id="stu-sort-popular" onclick="setQaSort('popular')">
@@ -1417,7 +1296,6 @@
                 </span>
             </div>
 
-            <!-- 提問輸入框 -->
             <div class="qa-input-bar">
                 <input type="text" id="qa-input-text" maxlength="200" placeholder="輸入你的問題或想法..." onkeydown="if(event.key==='Enter') submitQuestion()">
                 <button type="button" class="btn-ui primary" onclick="submitQuestion()">
@@ -1425,7 +1303,6 @@
                 </button>
             </div>
 
-            <!-- 待審核佇列 -->
             <div class="qa-moderation-box" id="qa-moderation-box" style="display:none;">
                 <div class="qa-moderation-title">
                     <i class="fa-solid fa-hourglass-half"></i> 待審核提問 (<span id="qa-mod-count">0</span>)
@@ -1433,7 +1310,6 @@
                 <div class="qa-list" id="qa-mod-list"></div>
             </div>
 
-            <!-- 問題列表 -->
             <div class="qa-list" id="qa-list"></div>
         </section>
 
@@ -1441,7 +1317,6 @@
              分頁二：即時投票
              ========================================== -->
         <section class="card-panel" id="panel-polls" style="display:none;">
-            <!-- 主控端：題目切換列與操作工具 -->
             <div id="host-polls-controls">
                 <div class="panel-toolbar">
                     <div class="toolbar-group">
@@ -1464,17 +1339,111 @@
                         </button>
                     </div>
                 </div>
-
                 <div class="poll-selector-strip" id="poll-selector-strip"></div>
             </div>
 
-            <!-- 當前進行中的題目舞臺 -->
             <div id="poll-stage"></div>
+        </section>
+
+        <!-- ==========================================
+             分頁三：互動白板 (畫畫 + 上傳圖片 + 作品牆)
+             ========================================== -->
+        <section class="card-panel" id="panel-wb" style="display:none;">
+            <!-- 主控端：白板設定與教師示範 -->
+            <div id="host-wb-controls">
+                <div class="panel-toolbar">
+                    <div class="toolbar-group">
+                        <button type="button" class="btn-ui primary" id="btn-toggle-host-draw" onclick="toggleHostDrawWorkspace()">
+                            <i class="fa-solid fa-chalkboard-user"></i> 老師示範畫板
+                        </button>
+                        <button type="button" class="btn-ui" id="btn-lock-wb" onclick="toggleWbLock()">
+                            <i class="fa-solid fa-lock-open"></i> 開放交稿中
+                        </button>
+                        <button type="button" class="btn-ui active" id="btn-wb-allow-upload" onclick="toggleWbAllowUpload()">
+                            <i class="fa-solid fa-image"></i> 允許上傳圖片
+                        </button>
+                        <button type="button" class="btn-ui" id="btn-wb-show-names" onclick="toggleWbShowNames()">
+                            <i class="fa-solid fa-user-secret"></i> 匿名作品
+                        </button>
+                    </div>
+                    <div class="toolbar-group">
+                        <button type="button" class="btn-ui danger" id="btn-clear-wb-gallery" onclick="clearAllWbSubmissions()">
+                            <i class="fa-solid fa-trash-can"></i> 清空作品牆
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 底板與題目設定列 -->
+                <div class="wb-config-box">
+                    <div class="wb-config-row">
+                        <input type="text" id="host-wb-prompt" maxlength="100" placeholder="白板題目／指引（例如：請在底圖上圈出重點，或上傳筆記照片）" onkeydown="if(event.key==='Enter') applyHostWbPrompt()">
+                        <button type="button" class="btn-ui primary" onclick="applyHostWbPrompt()">
+                            <i class="fa-solid fa-check"></i> 套用題目
+                        </button>
+                    </div>
+
+                    <div class="wb-config-row" style="justify-content:space-between;">
+                        <div class="swatch-group">
+                            <span style="font-size:0.86rem;font-weight:700;color:var(--text-muted);margin-right:4px;">
+                                <i class="fa-solid fa-palette"></i> 純色底板：
+                            </span>
+                            <button type="button" class="color-swatch active" style="background:#ffffff;" onclick="setHostWbBgColor('#ffffff')" title="純白畫布"></button>
+                            <button type="button" class="color-swatch" style="background:#fefce8;" onclick="setHostWbBgColor('#fefce8')" title="護眼米黃"></button>
+                            <button type="button" class="color-swatch" style="background:#eff6ff;" onclick="setHostWbBgColor('#eff6ff')" title="淺藍筆記"></button>
+                            <button type="button" class="color-swatch" style="background:#14532d;" onclick="setHostWbBgColor('#14532d')" title="黑板深綠"></button>
+                            <button type="button" class="color-swatch" style="background:#1e293b;" onclick="setHostWbBgColor('#1e293b')" title="深色夜幕"></button>
+                        </div>
+
+                        <div class="toolbar-group">
+                            <button type="button" class="btn-ui" onclick="document.getElementById('host-wb-bg-file').click()">
+                                <i class="fa-solid fa-upload"></i> 指定底圖
+                            </button>
+                            <button type="button" class="btn-ui" id="btn-clear-wb-bg-img" onclick="clearHostWbBgImage()" style="display:none;">
+                                <i class="fa-solid fa-ban"></i> 改回純色
+                            </button>
+                            <input type="file" id="host-wb-bg-file" accept="image/*" style="display:none;" onchange="handleHostWbBgUpload(event)">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 老師現場示範畫板 (可收合) -->
+                <div id="host-draw-area" style="display:none;margin-bottom:20px;padding-bottom:16px;border-bottom:2px dashed #e2e8f0;">
+                    <div id="host-wb-editor-slot"></div>
+                    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px;">
+                        <button type="button" class="btn-ui primary" onclick="pushHostDrawingAsTemplate()">
+                            <i class="fa-solid fa-share-from-square"></i> 設為學生底圖推播
+                        </button>
+                        <button type="button" class="btn-ui" onclick="addHostDrawingToGallery()">
+                            <i class="fa-solid fa-plus"></i> 存入作品牆
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 學生提交的作品牆 -->
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                    <h3 style="margin:0;font-size:1.1rem;display:flex;align-items:center;gap:8px;">
+                        <i class="fa-solid fa-images" style="color:var(--brand-dark);"></i> 參與者白板作品牆 (<span id="wb-gallery-count">0</span>)
+                    </h3>
+                    <span style="font-size:0.82rem;color:var(--text-muted);">點擊作品可放大檢視與紅筆批註</span>
+                </div>
+                <div class="wb-gallery-grid" id="wb-gallery-grid"></div>
+            </div>
+
+            <!-- 參與者端：手機畫板與上傳圖片區 -->
+            <div id="student-wb-controls" style="display:none;">
+                <div class="poll-stage-header" style="margin-bottom:12px;">
+                    <div>
+                        <h2 class="topic-title" id="student-wb-prompt-title" style="font-size:1.25rem;margin:0 0 4px 0;">自由創作或上傳圖片</h2>
+                        <span class="poll-type-tag"><i class="fa-solid fa-paintbrush"></i> 互動白板</span>
+                    </div>
+                </div>
+                <div id="student-wb-editor-slot"></div>
+            </div>
         </section>
 
     </main>
 
-    <!-- 主控端底部資料操作列 (一鍵匯入 / 匯出 JSON & 重置) -->
+    <!-- 主控端底部資料操作列 -->
     <div class="session-footer-bar" id="host-session-bar">
         <button type="button" class="btn-ui" onclick="openParticipantsModal()">
             <i class="fa-solid fa-users"></i> 參與名單
@@ -1562,6 +1531,33 @@
         </div>
     </div>
 
+    <!-- 白板作品放大檢視 & 紅筆批註彈窗 -->
+    <div class="modal-overlay" id="wb-lightbox-modal" onmousedown="if(event.target===this) closeWbLightbox()">
+        <div class="modal-card wide">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-magnifying-glass-plus"></i> <span id="wb-lightbox-author">作品檢視</span></h3>
+                <button type="button" class="icon-btn" onclick="closeWbLightbox()" style="border-radius:50%;">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="wb-canvas-shell" style="max-width:760px;">
+                <img id="wb-lightbox-img" class="wb-layer" style="object-fit:contain;z-index:1;" alt="白板作品">
+                <canvas id="wb-lightbox-annotate" class="wb-layer wb-ink-layer" width="800" height="500"></canvas>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px;">
+                <span style="font-size:0.84rem;color:var(--text-muted);display:inline-flex;align-items:center;gap:5px;">
+                    <i class="fa-solid fa-pen" style="color:#ef4444;"></i> 可直接用紅筆在作品上圈點講解
+                </span>
+                <button type="button" class="btn-ui" onclick="clearLightboxAnnotation()">
+                    <i class="fa-solid fa-eraser"></i> 清除紅筆
+                </button>
+                <button type="button" class="btn-ui primary" onclick="downloadLightboxImage()">
+                    <i class="fa-solid fa-download"></i> 下載圖片
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script>
         // ==========================================
         // 全域狀態與模式判斷
@@ -1570,53 +1566,26 @@
         const targetHostId = urlParams.get('host');
         const isStudentMode = Boolean(targetHostId);
 
-        const peerConfig = {
-            config: {
-                iceServers: [
-                    { urls: 'stun:stun.l.google.com:19302' },
-                    { urls: 'stun:stun1.l.google.com:19302' },
-                    { urls: 'stun:stun2.l.google.com:19302' }
-                ]
-            }
-        };
-
         const defaultPolls = [
             {
-                id: 'poll-demo-1',
-                type: 'choice',
+                id: 'poll-demo-1', type: 'choice',
                 title: '大家今天對這個主題的熟悉程度如何？',
                 options: [
                     { id: 'opt-1', text: '完全新手，第一次接觸', isCorrect: false },
                     { id: 'opt-2', text: '略懂皮毛，想學更多實作', isCorrect: false },
                     { id: 'opt-3', text: '經驗豐富，來交流切磋', isCorrect: false }
                 ],
-                isLocked: false,
-                showResults: true,
-                revealAnswer: false,
-                votes: {},
-                entries: []
+                isLocked: false, showResults: true, revealAnswer: false, votes: {}, entries: []
             },
             {
-                id: 'poll-demo-2',
-                type: 'wordcloud',
+                id: 'poll-demo-2', type: 'wordcloud',
                 title: '用一個詞形容你現在的狀態或期待！',
-                options: [],
-                isLocked: false,
-                showResults: true,
-                revealAnswer: false,
-                votes: {},
-                entries: []
+                options: [], isLocked: false, showResults: true, revealAnswer: false, votes: {}, entries: []
             },
             {
-                id: 'poll-demo-3',
-                type: 'rating',
+                id: 'poll-demo-3', type: 'rating',
                 title: '為今天的開場節奏評個分吧！',
-                options: [],
-                isLocked: false,
-                showResults: true,
-                revealAnswer: false,
-                votes: {},
-                entries: []
+                options: [], isLocked: false, showResults: true, revealAnswer: false, votes: {}, entries: []
             }
         ];
 
@@ -1624,19 +1593,25 @@
             moderationEnabled: false,
             questions: [],
             polls: JSON.parse(JSON.stringify(defaultPolls)),
-            activePollId: 'poll-demo-1'
+            activePollId: 'poll-demo-1',
+            whiteboard: {
+                prompt: '在畫板上寫畫想法，或直接上傳照片分享！',
+                bgColor: '#ffffff',
+                bgImageDataUrl: '',
+                bgVersion: 'bg-init',
+                isLocked: false,
+                allowUpload: true,
+                showNames: false,
+                submissions: [] // { id, msgId, participantId, author, imageDataUrl, isPinned, createdAt }
+            }
         };
 
         let stateVersion = 1;
         let participantsMap = new Map();
-        let activeConnections = new Map(); // peerId -> conn
-        let hostPeer = null;
-        let hostClaimRetries = 0;
         let currentRoomId = '';
         let customBaseUrl = '';
         let isLargeQr = false;
 
-        // 介面狀態
         let currentTab = 'qa';
         let qaSortMode = 'popular';
         let showAnsweredQa = false;
@@ -1644,18 +1619,33 @@
         let modalToastTimer = null;
         let resetConfirmTimer = null;
         let resetArmed = false;
+        let clearWbGalleryArmed = false;
+        let clearWbGalleryTimer = null;
 
-        // 參與者端狀態與可靠傳送佇列
-        let studentPeer = null;
-        let hostConn = null;
+        // 分散式多通道狀態
+        let transportLibCache = { nostr: null, mqtt: null };
+        let hostChannels = [];
+        let hostConnectedPeers = new Map();
+        let hostRelayPollTimer = null;
+
+        let studentChannels = [];
+        let studentActiveLink = null;
         let participantId = '';
         let syncedPublicState = null;
         let localStateVersion = 0;
-        let connectTimeoutTimer = null;
+        let studentFallbackTimer = null;
+        let studentTimeoutTimer = null;
         let studentHeartbeatTimer = null;
-        let studentRetryConnectTimer = null;
         let lastPongAt = 0;
-        let pendingAckMap = new Map(); // msgId -> { payload, timer }
+        let pendingAckMap = new Map();
+        let studentCachedBgVersion = '';
+        let studentCachedBgDataUrl = '';
+        let hostDrawVisible = false;
+
+        // 畫板引擎狀態 (供學生端與老師示範畫板共用)
+        let activeEditor = null;
+        let lightboxCtx = null;
+        let lightboxSubId = null;
 
         const wordCloudColors = ['#10b981', '#3b82f6', '#8b5cf6', '#f59e0b', '#ec4899', '#06b6d4', '#ef4444'];
 
@@ -1667,6 +1657,24 @@
             }
         });
 
+        async function loadTransportLibs() {
+            if (!transportLibCache.nostr) {
+                try {
+                    transportLibCache.nostr = await import('https://cdn.jsdelivr.net/npm/trystero@0.27.0/+esm');
+                } catch (e) {
+                    try { transportLibCache.nostr = await import('https://esm.run/trystero@0.27.0'); } catch (e2) {}
+                }
+            }
+            if (!transportLibCache.mqtt) {
+                try {
+                    transportLibCache.mqtt = await import('https://cdn.jsdelivr.net/npm/@trystero-p2p/mqtt@0.27.0/+esm');
+                } catch (e) {
+                    try { transportLibCache.mqtt = await import('https://esm.run/@trystero-p2p/mqtt@0.27.0'); } catch (e2) {}
+                }
+            }
+            return transportLibCache;
+        }
+
         // ==========================================
         // 分頁切換
         // ==========================================
@@ -1674,8 +1682,10 @@
             currentTab = tab;
             document.getElementById('tab-btn-qa').classList.toggle('active', tab === 'qa');
             document.getElementById('tab-btn-polls').classList.toggle('active', tab === 'polls');
+            document.getElementById('tab-btn-wb').classList.toggle('active', tab === 'wb');
             document.getElementById('panel-qa').style.display = tab === 'qa' ? 'block' : 'none';
             document.getElementById('panel-polls').style.display = tab === 'polls' ? 'block' : 'none';
+            document.getElementById('panel-wb').style.display = tab === 'wb' ? 'block' : 'none';
         }
 
         // ==========================================
@@ -1683,21 +1693,22 @@
         // ==========================================
         function saveHostStateToSession() {
             try {
-                sessionStorage.setItem('sld_session_state', JSON.stringify(sessionState));
-                sessionStorage.setItem('sld_participants', JSON.stringify(Array.from(participantsMap.values())));
+                sessionStorage.setItem('sld_session_state_v2', JSON.stringify(sessionState));
+                sessionStorage.setItem('sld_participants_v2', JSON.stringify(Array.from(participantsMap.values())));
             } catch (e) {}
         }
 
         function loadHostStateFromSession() {
             try {
-                const raw = sessionStorage.getItem('sld_session_state');
+                const raw = sessionStorage.getItem('sld_session_state_v2');
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     if (parsed && Array.isArray(parsed.polls)) {
+                        if (!parsed.whiteboard) parsed.whiteboard = sessionState.whiteboard;
                         sessionState = parsed;
                     }
                 }
-                const rawPart = sessionStorage.getItem('sld_participants');
+                const rawPart = sessionStorage.getItem('sld_participants_v2');
                 if (rawPart) {
                     const arr = JSON.parse(rawPart);
                     if (Array.isArray(arr)) {
@@ -1711,9 +1722,7 @@
         function generateRoomId() {
             const chars = 'abcdefghjkmnpqrstuvwxyz23456789';
             let code = '';
-            for (let i = 0; i < 6; i++) {
-                code += chars.charAt(Math.floor(Math.random() * chars.length));
-            }
+            for (let i = 0; i < 6; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
             return `sld-${code}`;
         }
 
@@ -1728,18 +1737,16 @@
                 document.getElementById('file-protocol-warning').style.display = 'block';
             }
 
-            // 先渲染主要互動介面與功能，確保即使網路套件載入緩慢也不影響新增題目
+            initHostWhiteboardEditor();
+            initLightboxAnnotation();
             renderHostAll();
             updateHostCounts();
             initScanPanelDrag();
             safeRenderQrCode();
-            setupHostPeer(currentRoomId);
+            setupHostChannels(currentRoomId);
 
-            // 主控端切換分頁或休眠喚醒時檢查通道
             document.addEventListener('visibilitychange', () => {
-                if (!document.hidden && hostPeer && hostPeer.disconnected && !hostPeer.destroyed) {
-                    try { hostPeer.reconnect(); } catch (e) {}
-                }
+                if (!document.hidden) checkHostRelayReady();
             });
         }
 
@@ -1751,8 +1758,8 @@
                     baseUrl = window.location.href.split('?')[0];
                 }
             }
-            const separator = baseUrl.includes('?') ? '&' : '?';
-            return `${baseUrl}${separator}host=${encodeURIComponent(currentRoomId)}`;
+            const sep = baseUrl.includes('?') ? '&' : '?';
+            return `${baseUrl}${sep}host=${encodeURIComponent(currentRoomId)}`;
         }
 
         function safeRenderQrCode() {
@@ -1794,9 +1801,7 @@
         function toggleScanPanel() {
             const panel = document.getElementById('scan-floating-panel');
             panel.classList.toggle('show');
-            if (panel.classList.contains('show')) {
-                keepPanelInViewport();
-            }
+            if (panel.classList.contains('show')) keepPanelInViewport();
         }
 
         function closeScanPanel() {
@@ -1817,14 +1822,11 @@
         function initScanPanelDrag() {
             const panel = document.getElementById('scan-floating-panel');
             const handle = document.getElementById('scan-panel-drag-handle');
-            let dragging = false;
-            let offsetX = 0;
-            let offsetY = 0;
+            let dragging = false, offsetX = 0, offsetY = 0;
 
             handle.addEventListener('mousedown', startDrag);
             document.addEventListener('mousemove', moveDrag);
             document.addEventListener('mouseup', endDrag);
-
             handle.addEventListener('touchstart', startDrag, { passive: false });
             document.addEventListener('touchmove', moveDrag, { passive: false });
             document.addEventListener('touchend', endDrag);
@@ -1854,90 +1856,7 @@
                 if (e.type === 'touchmove') e.preventDefault();
             }
 
-            function endDrag() {
-                dragging = false;
-            }
-        }
-
-        function setupHostPeer(roomId) {
-            if (typeof Peer === 'undefined') {
-                setHostBadge('error', '<i class="fa-solid fa-triangle-exclamation"></i> 離線模式');
-                return;
-            }
-            if (hostPeer) {
-                try { hostPeer.destroy(); } catch (e) {}
-            }
-            activeConnections.clear();
-            updateHostCounts();
-            setHostBadge('connecting', '<i class="fa-solid fa-spinner fa-spin"></i> 準備中');
-
-            try {
-                hostPeer = new Peer(roomId, peerConfig);
-            } catch (e) {
-                setHostBadge('error', '<i class="fa-solid fa-triangle-exclamation"></i> 連線失敗');
-                return;
-            }
-
-            hostPeer.on('open', (id) => {
-                hostClaimRetries = 0;
-                currentRoomId = id;
-                sessionStorage.setItem('sld_host_room_id', id);
-                safeRenderQrCode();
-                setHostBadge('ready', '<i class="fa-solid fa-circle-check"></i> 已就緒');
-            });
-
-            hostPeer.on('connection', (conn) => {
-                activeConnections.set(conn.peer, conn);
-                updateHostCounts();
-
-                conn.on('open', () => {
-                    try {
-                        conn.send({ type: 'state_sync', version: stateVersion, state: buildPublicState() });
-                    } catch (e) {}
-                });
-
-                conn.on('data', (data) => {
-                    if (!data || typeof data !== 'object') return;
-                    handleHostIncomingData(conn, data);
-                });
-
-                conn.on('close', () => {
-                    activeConnections.delete(conn.peer);
-                    updateHostCounts();
-                });
-
-                conn.on('error', () => {
-                    activeConnections.delete(conn.peer);
-                    updateHostCounts();
-                });
-            });
-
-            hostPeer.on('disconnected', () => {
-                setHostBadge('connecting', '<i class="fa-solid fa-rotate fa-spin"></i> 重連中');
-                setTimeout(() => {
-                    if (hostPeer && !hostPeer.destroyed) {
-                        try { hostPeer.reconnect(); } catch (e) {}
-                    }
-                }, 1200);
-            });
-
-            hostPeer.on('error', (err) => {
-                if (err.type === 'unavailable-id') {
-                    // 若大屏剛重新整理，前一次代碼可能還在釋放中，稍候重試原代碼 2 次
-                    if (hostClaimRetries < 2) {
-                        hostClaimRetries++;
-                        setHostBadge('connecting', '<i class="fa-solid fa-spinner fa-spin"></i> 恢復通道中');
-                        setTimeout(() => setupHostPeer(roomId), 1600);
-                    } else {
-                        hostClaimRetries = 0;
-                        currentRoomId = generateRoomId();
-                        sessionStorage.setItem('sld_host_room_id', currentRoomId);
-                        setupHostPeer(currentRoomId);
-                    }
-                } else {
-                    setHostBadge('error', '<i class="fa-solid fa-triangle-exclamation"></i> 異常');
-                }
-            });
+            function endDrag() { dragging = false; }
         }
 
         function setHostBadge(state, htmlText) {
@@ -1946,77 +1865,159 @@
             badge.innerHTML = htmlText;
         }
 
+        async function teardownHostChannels() {
+            clearInterval(hostRelayPollTimer);
+            hostConnectedPeers.clear();
+            const old = hostChannels;
+            hostChannels = [];
+            for (const ch of old) {
+                try { await ch.room.leave(); } catch (e) {}
+            }
+        }
+
+        async function setupHostChannels(roomId) {
+            await teardownHostChannels();
+            updateHostCounts();
+            setHostBadge('connecting', '<i class="fa-solid fa-spinner fa-spin"></i> 準備中');
+
+            const libs = await loadTransportLibs();
+            const strategies = [
+                { name: 'nostr', mod: libs.nostr, appId: 'shenlido.gongminshen.nostr.v1' },
+                { name: 'mqtt', mod: libs.mqtt, appId: 'shenlido.gongminshen.mqtt.v1' }
+            ];
+
+            for (const strat of strategies) {
+                if (!strat.mod || !strat.mod.joinRoom) continue;
+                try {
+                    const room = strat.mod.joinRoom({ appId: strat.appId, identity: 'none' }, roomId);
+                    const syncAct = room.makeAction('sync');
+                    const helloAct = room.makeAction('hello');
+                    const qaAct = room.makeAction('qa');
+                    const pollAct = room.makeAction('poll');
+                    const wbsubAct = room.makeAction('wbsub');
+                    const wbbgreqAct = room.makeAction('wbbgreq');
+                    const wbbgAct = room.makeAction('wbbg');
+                    const ackAct = room.makeAction('ack');
+                    const pingAct = room.makeAction('ping');
+                    const pongAct = room.makeAction('pong');
+
+                    const ch = {
+                        name: strat.name, room, syncAct, helloAct, qaAct, pollAct,
+                        wbsubAct, wbbgreqAct, wbbgAct, ackAct, pingAct, pongAct,
+                        getRelaySockets: strat.mod.getRelaySockets
+                    };
+                    hostChannels.push(ch);
+
+                    room.onPeerJoin(({ peerId }) => {
+                        hostConnectedPeers.set(`${ch.name}:${peerId}`, { ch, peerId });
+                        updateHostCounts();
+                        setHostBadge('ready', '<i class="fa-solid fa-circle-check"></i> 已就緒');
+                        syncAct.send({ version: stateVersion, state: buildPublicState() }, { target: peerId }).catch(() => {});
+                    });
+
+                    room.onPeerLeave(({ peerId }) => {
+                        hostConnectedPeers.delete(`${ch.name}:${peerId}`);
+                        updateHostCounts();
+                    });
+
+                    helloAct.onMessage((data, { peerId }) => {
+                        hostConnectedPeers.set(`${ch.name}:${peerId}`, { ch, peerId });
+                        if (data && data.participantId) registerParticipant(data.participantId, data.name);
+                        updateHostCounts();
+                        syncAct.send({ version: stateVersion, state: buildPublicState() }, { target: peerId }).catch(() => {});
+                    });
+
+                    pingAct.onMessage((data, { peerId }) => {
+                        const cv = Number((data && data.clientVersion) || 0);
+                        pongAct.send({
+                            version: stateVersion,
+                            state: cv !== stateVersion ? buildPublicState() : null
+                        }, { target: peerId }).catch(() => {});
+                    });
+
+                    qaAct.onMessage((data, { peerId }) => handleHostQaMessage(ch, peerId, data));
+                    pollAct.onMessage((data, { peerId }) => handleHostPollMessage(ch, peerId, data));
+                    wbsubAct.onMessage((data, { peerId }) => handleHostWbSubmission(ch, peerId, data));
+
+                    wbbgreqAct.onMessage((_data, { peerId }) => {
+                        const wb = sessionState.whiteboard;
+                        if (wb && wb.bgImageDataUrl) {
+                            wbbgAct.send({
+                                bgVersion: wb.bgVersion,
+                                bgImageDataUrl: wb.bgImageDataUrl
+                            }, { target: peerId }).catch(() => {});
+                        }
+                    });
+                } catch (e) {}
+            }
+
+            if (hostChannels.length === 0) {
+                setHostBadge('error', '<i class="fa-solid fa-triangle-exclamation"></i> 離線模式');
+                return;
+            }
+
+            checkHostRelayReady();
+            let checks = 0;
+            hostRelayPollTimer = setInterval(() => {
+                checks++;
+                const openCount = checkHostRelayReady();
+                if (openCount > 0 || checks > 24) {
+                    if (openCount === 0 && checks > 24) {
+                        setHostBadge('error', '<i class="fa-solid fa-triangle-exclamation"></i> 訊號受阻');
+                    }
+                    if (checks > 24) clearInterval(hostRelayPollTimer);
+                }
+            }, 500);
+        }
+
+        function checkHostRelayReady() {
+            let openSockets = 0;
+            hostChannels.forEach(ch => {
+                if (typeof ch.getRelaySockets === 'function') {
+                    try {
+                        const sockets = Object.values(ch.getRelaySockets() || {});
+                        sockets.forEach(ws => { if (ws && ws.readyState === 1) openSockets++; });
+                    } catch (e) {}
+                }
+            });
+            if (openSockets > 0) setHostBadge('ready', '<i class="fa-solid fa-circle-check"></i> 已就緒');
+            return openSockets;
+        }
+
         function registerParticipant(pid, name) {
             const cleanName = String(name || '').trim().slice(0, 20) || '匿名參與者';
-            participantsMap.set(pid, {
-                id: pid,
-                name: cleanName,
-                lastActive: new Date().toISOString()
-            });
+            participantsMap.set(pid, { id: pid, name: cleanName, lastActive: new Date().toISOString() });
             updateHostCounts();
             return cleanName;
         }
 
-        function handleHostIncomingData(conn, data) {
-            const pid = String(data.participantId || conn.peer);
-
-            if (data.type === 'ping') {
-                if (conn.open) {
-                    try {
-                        conn.send({
-                            type: 'pong',
-                            version: stateVersion,
-                            state: Number(data.clientVersion || 0) !== stateVersion ? buildPublicState() : null
-                        });
-                    } catch (e) {}
-                }
-                return;
-            }
-
+        function handleHostQaMessage(ch, peerId, data) {
+            if (!data || typeof data !== 'object') return;
+            const pid = String(data.participantId || peerId);
             const author = registerParticipant(pid, data.name);
-
-            if (data.type === 'hello') {
-                if (conn.open) {
-                    try {
-                        conn.send({ type: 'state_sync', version: stateVersion, state: buildPublicState() });
-                    } catch (e) {}
-                }
-                return;
-            }
 
             if (data.type === 'submit_question') {
                 const text = String(data.text || '').trim().slice(0, 200);
                 if (!text) return;
-
-                // 避免重傳造成重複寫入
                 if (data.msgId && sessionState.questions.some(q => q.msgId === data.msgId)) {
-                    if (conn.open) conn.send({ type: 'ack_question', msgId: data.msgId, approved: true });
+                    ch.ackAct.send({ msgId: data.msgId, kind: 'qa', approved: true }, { target: peerId }).catch(() => {});
                     return;
                 }
-
                 const q = {
                     id: 'q-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
                     msgId: data.msgId || null,
-                    text,
-                    author,
-                    participantId: pid,
+                    text, author, participantId: pid,
                     upvoters: [],
                     isApproved: !sessionState.moderationEnabled,
-                    isAnswered: false,
-                    isPinned: false,
+                    isAnswered: false, isPinned: false,
                     createdAt: new Date().toISOString()
                 };
                 sessionState.questions.push(q);
                 renderHostAll();
                 broadcastState();
                 notifyFab(q.isApproved ? '收到新提問' : '收到待審核提問');
-                if (conn.open) {
-                    conn.send({ type: 'ack_question', msgId: data.msgId, approved: q.isApproved });
-                }
-                return;
-            }
-
-            if (data.type === 'toggle_upvote') {
+                ch.ackAct.send({ msgId: data.msgId, kind: 'qa', approved: q.isApproved }, { target: peerId }).catch(() => {});
+            } else if (data.type === 'toggle_upvote') {
                 const q = sessionState.questions.find(item => item.id === data.questionId && item.isApproved);
                 if (q) {
                     const idx = q.upvoters.indexOf(pid);
@@ -2025,60 +2026,82 @@
                     renderHostAll();
                     broadcastState();
                 }
-                if (conn.open && data.msgId) {
-                    conn.send({ type: 'ack_generic', msgId: data.msgId });
-                }
+                if (data.msgId) ch.ackAct.send({ msgId: data.msgId, kind: 'upvote' }, { target: peerId }).catch(() => {});
+            }
+        }
+
+        function handleHostPollMessage(ch, peerId, data) {
+            if (!data || typeof data !== 'object') return;
+            const pid = String(data.participantId || peerId);
+            const author = registerParticipant(pid, data.name);
+            const poll = sessionState.polls.find(p => p.id === data.pollId);
+            if (!poll || poll.isLocked) {
+                if (data.msgId) ch.ackAct.send({ msgId: data.msgId, kind: 'poll', locked: true }, { target: peerId }).catch(() => {});
                 return;
             }
 
-            if (data.type === 'submit_poll_vote') {
-                const poll = sessionState.polls.find(p => p.id === data.pollId);
-                if (!poll || poll.isLocked) {
-                    if (conn.open && data.msgId) {
-                        conn.send({ type: 'ack_poll', msgId: data.msgId, locked: true });
-                    }
+            if (poll.type === 'choice' || poll.type === 'multiple') {
+                const validIds = new Set(poll.options.map(o => o.id));
+                const picked = Array.isArray(data.optionIds) ? data.optionIds.filter(id => validIds.has(id)) : [];
+                if (picked.length > 0) poll.votes[pid] = poll.type === 'choice' ? [picked[0]] : Array.from(new Set(picked));
+            } else if (poll.type === 'rating') {
+                const score = Number(data.score);
+                if (score >= 1 && score <= 5) poll.votes[pid] = score;
+            } else if (poll.type === 'wordcloud' || poll.type === 'opentext') {
+                if (data.msgId && poll.entries.some(e => e.msgId === data.msgId)) {
+                    ch.ackAct.send({ msgId: data.msgId, kind: 'poll' }, { target: peerId }).catch(() => {});
                     return;
                 }
-
-                if (poll.type === 'choice' || poll.type === 'multiple') {
-                    const validIds = new Set(poll.options.map(o => o.id));
-                    const picked = Array.isArray(data.optionIds)
-                        ? data.optionIds.filter(id => validIds.has(id))
-                        : [];
-                    if (picked.length > 0) {
-                        poll.votes[pid] = poll.type === 'choice' ? [picked[0]] : Array.from(new Set(picked));
-                    }
-                } else if (poll.type === 'rating') {
-                    const score = Number(data.score);
-                    if (score >= 1 && score <= 5) {
-                        poll.votes[pid] = score;
-                    }
-                } else if (poll.type === 'wordcloud' || poll.type === 'opentext') {
-                    if (data.msgId && poll.entries.some(e => e.msgId === data.msgId)) {
-                        if (conn.open) conn.send({ type: 'ack_poll', msgId: data.msgId, pollId: poll.id });
-                        return;
-                    }
-                    const maxLen = poll.type === 'wordcloud' ? 30 : 200;
-                    const text = String(data.text || '').trim().slice(0, maxLen);
-                    if (text) {
-                        poll.entries.push({
-                            id: 'ent-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-                            msgId: data.msgId || null,
-                            participantId: pid,
-                            author,
-                            text,
-                            createdAt: new Date().toISOString()
-                        });
-                    }
-                }
-
-                renderHostAll();
-                broadcastState();
-                notifyFab('收到新投票回應');
-                if (conn.open) {
-                    conn.send({ type: 'ack_poll', msgId: data.msgId, pollId: poll.id });
+                const maxLen = poll.type === 'wordcloud' ? 30 : 200;
+                const text = String(data.text || '').trim().slice(0, maxLen);
+                if (text) {
+                    poll.entries.push({
+                        id: 'ent-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                        msgId: data.msgId || null,
+                        participantId: pid, author, text,
+                        createdAt: new Date().toISOString()
+                    });
                 }
             }
+
+            renderHostAll();
+            broadcastState();
+            notifyFab('收到新投票回應');
+            ch.ackAct.send({ msgId: data.msgId, kind: 'poll' }, { target: peerId }).catch(() => {});
+        }
+
+        function handleHostWbSubmission(ch, peerId, data) {
+            if (!data || typeof data !== 'object') return;
+            const pid = String(data.participantId || peerId);
+            const author = registerParticipant(pid, data.name);
+            const wb = sessionState.whiteboard;
+
+            if (wb.isLocked) {
+                if (data.msgId) ch.ackAct.send({ msgId: data.msgId, kind: 'wb', locked: true }, { target: peerId }).catch(() => {});
+                return;
+            }
+            if (data.msgId && wb.submissions.some(s => s.msgId === data.msgId)) {
+                ch.ackAct.send({ msgId: data.msgId, kind: 'wb' }, { target: peerId }).catch(() => {});
+                return;
+            }
+
+            const imgData = String(data.imageDataUrl || '');
+            if (!imgData.startsWith('data:image/')) return;
+
+            wb.submissions.push({
+                id: 'wb-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                msgId: data.msgId || null,
+                participantId: pid,
+                author,
+                imageDataUrl: imgData,
+                isPinned: false,
+                createdAt: new Date().toISOString()
+            });
+
+            renderHostAll();
+            broadcastState();
+            notifyFab('收到 1 件白板作品');
+            ch.ackAct.send({ msgId: data.msgId, kind: 'wb' }, { target: peerId }).catch(() => {});
         }
 
         function buildPublicState() {
@@ -2103,42 +2126,49 @@
             const approvedQuestions = sessionState.questions
                 .filter(q => q.isApproved && !q.isAnswered)
                 .map(q => ({
-                    id: q.id,
-                    text: q.text,
-                    author: q.author,
-                    upvoters: q.upvoters,
-                    isPinned: q.isPinned,
-                    createdAt: q.createdAt
+                    id: q.id, text: q.text, author: q.author,
+                    upvoters: q.upvoters, isPinned: q.isPinned, createdAt: q.createdAt
                 }));
 
+            const wb = sessionState.whiteboard;
             return {
                 questions: approvedQuestions,
-                activePoll: safePoll
+                activePoll: safePoll,
+                wbMeta: {
+                    prompt: wb.prompt,
+                    bgColor: wb.bgColor,
+                    bgVersion: wb.bgVersion,
+                    hasBgImage: Boolean(wb.bgImageDataUrl),
+                    isLocked: wb.isLocked,
+                    allowUpload: wb.allowUpload,
+                    submissionCount: wb.submissions.length
+                }
             };
         }
 
         function broadcastState() {
             stateVersion++;
             saveHostStateToSession();
-            const payload = { type: 'state_sync', version: stateVersion, state: buildPublicState() };
-            activeConnections.forEach((conn, peerId) => {
-                if (conn && conn.open) {
-                    try {
-                        conn.send(payload);
-                    } catch (e) {
-                        activeConnections.delete(peerId);
-                    }
-                } else {
-                    activeConnections.delete(peerId);
-                }
+            const payload = { version: stateVersion, state: buildPublicState() };
+            hostChannels.forEach(ch => {
+                ch.syncAct.send(payload).catch(() => {});
             });
             updateHostCounts();
         }
 
+        function broadcastWbBackgroundImage() {
+            const wb = sessionState.whiteboard;
+            if (!wb.bgImageDataUrl) return;
+            const payload = { bgVersion: wb.bgVersion, bgImageDataUrl: wb.bgImageDataUrl };
+            hostChannels.forEach(ch => {
+                ch.wbbgAct.send(payload).catch(() => {});
+            });
+        }
+
         function updateHostCounts() {
-            document.getElementById('connected-count').textContent = activeConnections.size;
+            document.getElementById('connected-count').textContent = hostConnectedPeers.size;
             document.getElementById('participant-count').textContent = participantsMap.size;
-            document.getElementById('fab-badge-count').textContent = activeConnections.size;
+            document.getElementById('fab-badge-count').textContent = hostConnectedPeers.size;
         }
 
         function notifyFab(text) {
@@ -2157,11 +2187,10 @@
         }
 
         function recreateHostRoom() {
-            hostClaimRetries = 0;
             currentRoomId = generateRoomId();
             sessionStorage.setItem('sld_host_room_id', currentRoomId);
-            setupHostPeer(currentRoomId);
             safeRenderQrCode();
+            setupHostChannels(currentRoomId);
             showModalToast('<i class="fa-solid fa-circle-check"></i> 已更換代碼');
         }
 
@@ -2174,14 +2203,12 @@
         function copyShareUrl() {
             const url = getShareUrl();
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(url).then(() => {
-                    showModalToast('<i class="fa-solid fa-check"></i> 已複製連結');
-                }).catch(() => {});
+                navigator.clipboard.writeText(url).then(() => showModalToast('<i class="fa-solid fa-check"></i> 已複製連結')).catch(() => {});
             }
         }
 
         // ==========================================
-        // 主控端與參與者端：Q&A 邏輯
+        // Q&A 邏輯
         // ==========================================
         function setQaSort(mode) {
             qaSortMode = mode;
@@ -2216,24 +2243,14 @@
             if (!text) return;
 
             if (isStudentMode) {
-                sendReliableMessage({
-                    type: 'submit_question',
-                    participantId,
-                    name: getStudentName(),
-                    text
-                });
+                sendReliableAction('qa', { type: 'submit_question', participantId, name: getStudentName(), text });
                 input.value = '';
                 setStudentHint('<i class="fa-solid fa-paper-plane"></i> 傳送提問中...');
             } else {
                 sessionState.questions.push({
                     id: 'q-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-                    text,
-                    author: '現場提問',
-                    participantId: 'host',
-                    upvoters: [],
-                    isApproved: true,
-                    isAnswered: false,
-                    isPinned: false,
+                    text, author: '現場提問', participantId: 'host',
+                    upvoters: [], isApproved: true, isAnswered: false, isPinned: false,
                     createdAt: new Date().toISOString()
                 });
                 input.value = '';
@@ -2253,12 +2270,7 @@
         }
 
         function studentUpvoteQuestion(qid) {
-            sendReliableMessage({
-                type: 'toggle_upvote',
-                participantId,
-                name: getStudentName(),
-                questionId: qid
-            });
+            sendReliableAction('qa', { type: 'toggle_upvote', participantId, name: getStudentName(), questionId: qid });
         }
 
         function approveQuestion(qid) {
@@ -2333,12 +2345,8 @@
                             <div class="qa-text">${escapeHtml(q.text)}</div>
                         </div>
                         <div class="qa-actions">
-                            <button type="button" class="btn-ui primary" onclick="approveQuestion('${q.id}')">
-                                <i class="fa-solid fa-check"></i> 核准
-                            </button>
-                            <button type="button" class="icon-btn del" onclick="deleteQuestion('${q.id}')" title="忽略刪除">
-                                <i class="fa-solid fa-trash-can"></i>
-                            </button>
+                            <button type="button" class="btn-ui primary" onclick="approveQuestion('${q.id}')"><i class="fa-solid fa-check"></i> 核准</button>
+                            <button type="button" class="icon-btn del" onclick="deleteQuestion('${q.id}')" title="忽略"><i class="fa-solid fa-trash-can"></i></button>
                         </div>
                     </div>
                 `).join('');
@@ -2375,17 +2383,9 @@
                             <div class="qa-text">${escapeHtml(q.text)}</div>
                         </div>
                         <div class="qa-actions">
-                            ${!q.isAnswered ? `
-                                <button type="button" class="icon-btn ${q.isPinned ? 'active' : ''}" onclick="pinQuestion('${q.id}')" title="設為回答焦點">
-                                    <i class="fa-solid fa-thumbtack"></i>
-                                </button>
-                            ` : ''}
-                            <button type="button" class="icon-btn ${q.isAnswered ? 'active' : ''}" onclick="toggleAnsweredQuestion('${q.id}')" title="${q.isAnswered ? '移回待回答' : '標記已回答'}">
-                                <i class="fa-solid fa-check"></i>
-                            </button>
-                            <button type="button" class="icon-btn del" onclick="deleteQuestion('${q.id}')" title="刪除">
-                                <i class="fa-solid fa-trash-can"></i>
-                            </button>
+                            ${!q.isAnswered ? `<button type="button" class="icon-btn ${q.isPinned ? 'active' : ''}" onclick="pinQuestion('${q.id}')" title="設為回答焦點"><i class="fa-solid fa-thumbtack"></i></button>` : ''}
+                            <button type="button" class="icon-btn ${q.isAnswered ? 'active' : ''}" onclick="toggleAnsweredQuestion('${q.id}')" title="${q.isAnswered ? '移回待回答' : '標記已回答'}"><i class="fa-solid fa-check"></i></button>
+                            <button type="button" class="icon-btn del" onclick="deleteQuestion('${q.id}')" title="刪除"><i class="fa-solid fa-trash-can"></i></button>
                         </div>
                     </div>
                 `;
@@ -2393,7 +2393,7 @@
         }
 
         // ==========================================
-        // 主控端：即時投票 (Poll) 管理與視覺化
+        // 即時投票邏輯
         // ==========================================
         const pollTypeMeta = {
             choice: { label: '單選投票', icon: 'fa-circle-dot' },
@@ -2479,7 +2479,6 @@
 
             const poll = getActivePoll();
             const stage = document.getElementById('poll-stage');
-
             const lockBtn = document.getElementById('btn-lock-poll');
             const showBtn = document.getElementById('btn-show-results');
             const revealBtn = document.getElementById('btn-reveal-answer');
@@ -2500,26 +2499,18 @@
             lockBtn.style.display = 'inline-flex';
             showBtn.style.display = 'inline-flex';
             lockBtn.classList.toggle('active', poll.isLocked);
-            lockBtn.innerHTML = poll.isLocked
-                ? '<i class="fa-solid fa-lock"></i> 已鎖定作答'
-                : '<i class="fa-solid fa-lock-open"></i> 開放作答中';
-
+            lockBtn.innerHTML = poll.isLocked ? '<i class="fa-solid fa-lock"></i> 已鎖定作答' : '<i class="fa-solid fa-lock-open"></i> 開放作答中';
             showBtn.classList.toggle('active', poll.showResults);
-            showBtn.innerHTML = poll.showResults
-                ? '<i class="fa-solid fa-eye"></i> 顯示結果'
-                : '<i class="fa-solid fa-eye-slash"></i> 隱藏結果';
+            showBtn.innerHTML = poll.showResults ? '<i class="fa-solid fa-eye"></i> 顯示結果' : '<i class="fa-solid fa-eye-slash"></i> 隱藏結果';
 
             const hasCorrect = (poll.type === 'choice' || poll.type === 'multiple') && poll.options.some(o => o.isCorrect);
             revealBtn.style.display = hasCorrect ? 'inline-flex' : 'none';
             revealBtn.classList.toggle('active', poll.revealAnswer);
-            revealBtn.innerHTML = poll.revealAnswer
-                ? '<i class="fa-solid fa-award"></i> 已公布正解'
-                : '<i class="fa-solid fa-award"></i> 公布正解';
+            revealBtn.innerHTML = poll.revealAnswer ? '<i class="fa-solid fa-award"></i> 已公布正解' : '<i class="fa-solid fa-award"></i> 公布正解';
 
             const meta = pollTypeMeta[poll.type] || pollTypeMeta.choice;
             const totalParticipants = (poll.type === 'wordcloud' || poll.type === 'opentext')
-                ? poll.entries.length
-                : Object.keys(poll.votes).length;
+                ? poll.entries.length : Object.keys(poll.votes).length;
 
             let bodyHtml = '';
             if (!poll.showResults) {
@@ -2533,14 +2524,9 @@
                 const counts = {};
                 poll.options.forEach(o => { counts[o.id] = 0; });
                 Object.values(poll.votes).forEach(arr => {
-                    if (Array.isArray(arr)) {
-                        arr.forEach(oid => {
-                            if (counts[oid] !== undefined) counts[oid]++;
-                        });
-                    }
+                    if (Array.isArray(arr)) arr.forEach(oid => { if (counts[oid] !== undefined) counts[oid]++; });
                 });
                 const denom = totalParticipants || 1;
-
                 bodyHtml = `<div class="choice-results">` + poll.options.map(o => {
                     const cnt = counts[o.id] || 0;
                     const pct = totalParticipants > 0 ? Math.round((cnt / denom) * 100) : 0;
@@ -2549,34 +2535,20 @@
                         <div class="choice-row ${showCorrectStyle ? 'is-correct' : ''}" onclick="hostVoteChoice('${o.id}')" title="點擊測試或現場代投">
                             <div class="choice-bar-bg" style="width:${pct}%;"></div>
                             <div class="choice-row-inner">
-                                <span>
-                                    ${showCorrectStyle ? '<i class="fa-solid fa-circle-check" style="color:var(--brand-dark);margin-right:6px;"></i>' : ''}
-                                    ${escapeHtml(o.text)}
-                                </span>
-                                <span class="choice-stat">
-                                    <span>${cnt} 票</span>
-                                    <span>${pct}%</span>
-                                </span>
+                                <span>${showCorrectStyle ? '<i class="fa-solid fa-circle-check" style="color:var(--brand-dark);margin-right:6px;"></i>' : ''}${escapeHtml(o.text)}</span>
+                                <span class="choice-stat"><span>${cnt} 票</span><span>${pct}%</span></span>
                             </div>
                         </div>
                     `;
                 }).join('') + `</div>`;
             } else if (poll.type === 'wordcloud') {
                 if (poll.entries.length === 0) {
-                    bodyHtml = `
-                        <div class="wordcloud-canvas" style="color:var(--text-muted);">
-                            <span><i class="fa-solid fa-cloud"></i> 等待大家傳送詞彙，文字雲將即時長大！</span>
-                        </div>
-                    `;
+                    bodyHtml = `<div class="wordcloud-canvas" style="color:var(--text-muted);"><span><i class="fa-solid fa-cloud"></i> 等待大家傳送詞彙，文字雲將即時長大！</span></div>`;
                 } else {
                     const freq = new Map();
-                    poll.entries.forEach(e => {
-                        const key = e.text.trim();
-                        if (key) freq.set(key, (freq.get(key) || 0) + 1);
-                    });
+                    poll.entries.forEach(e => { const key = e.text.trim(); if (key) freq.set(key, (freq.get(key) || 0) + 1); });
                     const words = Array.from(freq.entries());
                     const maxCount = Math.max(...words.map(w => w[1]), 1);
-
                     bodyHtml = `<div class="wordcloud-canvas">` + words.map(([word, count], idx) => {
                         const ratio = maxCount === 1 ? 0.5 : (count - 1) / (maxCount - 1);
                         const fontSize = (1.15 + ratio * 1.9).toFixed(2);
@@ -2588,22 +2560,11 @@
                 const dist = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
                 let sum = 0;
                 const vals = Object.values(poll.votes);
-                vals.forEach(v => {
-                    const n = Number(v);
-                    if (dist[n] !== undefined) {
-                        dist[n]++;
-                        sum += n;
-                    }
-                });
+                vals.forEach(v => { const n = Number(v); if (dist[n] !== undefined) { dist[n]++; sum += n; } });
                 const avg = vals.length > 0 ? (sum / vals.length).toFixed(1) : '0.0';
                 const fullStars = Math.round(Number(avg));
                 let starsHtml = '';
-                for (let s = 1; s <= 5; s++) {
-                    starsHtml += s <= fullStars
-                        ? '<i class="fa-solid fa-star"></i>'
-                        : '<i class="fa-regular fa-star"></i>';
-                }
-
+                for (let s = 1; s <= 5; s++) starsHtml += s <= fullStars ? '<i class="fa-solid fa-star"></i>' : '<i class="fa-regular fa-star"></i>';
                 bodyHtml = `
                     <div class="rating-summary-box">
                         <div class="rating-big-score">
@@ -2628,21 +2589,12 @@
                 `;
             } else if (poll.type === 'opentext') {
                 if (poll.entries.length === 0) {
-                    bodyHtml = `
-                        <div class="hidden-results-placeholder">
-                            <i class="fa-solid fa-align-left" style="font-size:2rem;margin-bottom:8px;display:block;opacity:0.4;"></i>
-                            等待大家送出想法...
-                        </div>
-                    `;
+                    bodyHtml = `<div class="hidden-results-placeholder"><i class="fa-solid fa-align-left" style="font-size:2rem;margin-bottom:8px;display:block;opacity:0.4;"></i>等待大家送出想法...</div>`;
                 } else {
-                    const reversed = [...poll.entries].reverse();
-                    bodyHtml = `<div class="opentext-grid">` + reversed.map(ent => `
+                    bodyHtml = `<div class="opentext-grid">` + [...poll.entries].reverse().map(ent => `
                         <div class="opentext-card">
                             <div class="opentext-body">${escapeHtml(ent.text)}</div>
-                            <div class="opentext-author">
-                                <span><i class="fa-regular fa-user"></i> ${escapeHtml(ent.author)}</span>
-                                <span>${formatTime(ent.createdAt)}</span>
-                            </div>
+                            <div class="opentext-author"><span><i class="fa-regular fa-user"></i> ${escapeHtml(ent.author)}</span><span>${formatTime(ent.createdAt)}</span></div>
                         </div>
                     `).join('') + `</div>`;
                 }
@@ -2652,11 +2604,7 @@
                 <div class="poll-stage-header">
                     <div>
                         <h2 class="poll-question-title">${escapeHtml(poll.title)}</h2>
-                        <span class="poll-type-tag">
-                            <i class="fa-solid ${meta.icon}"></i> ${meta.label}
-                            &nbsp;|&nbsp;
-                            <i class="fa-solid fa-users"></i> ${totalParticipants} 筆回應
-                        </span>
+                        <span class="poll-type-tag"><i class="fa-solid ${meta.icon}"></i> ${meta.label} &nbsp;|&nbsp; <i class="fa-solid fa-users"></i> ${totalParticipants} 筆回應</span>
                     </div>
                 </div>
                 ${bodyHtml}
@@ -2664,67 +2612,42 @@
         }
 
         // ==========================================
-        // 新增互動題目彈窗邏輯 (改用頁面內驗證，不依賴原生 alert)
+        // 新增投票題目彈窗邏輯
         // ==========================================
-        let draftOptions = [
-            { text: '', isCorrect: false },
-            { text: '', isCorrect: false },
-            { text: '', isCorrect: false }
-        ];
+        let draftOptions = [{ text: '', isCorrect: false }, { text: '', isCorrect: false }, { text: '', isCorrect: false }];
 
         function showCreatePollError(msg) {
             const box = document.getElementById('create-poll-error');
             const textEl = document.getElementById('create-poll-error-text');
-            if (!msg) {
-                box.classList.remove('show');
-                textEl.textContent = '';
-            } else {
-                textEl.textContent = msg;
-                box.classList.add('show');
-            }
+            if (!msg) { box.classList.remove('show'); textEl.textContent = ''; }
+            else { textEl.textContent = msg; box.classList.add('show'); }
         }
 
         function openCreatePollModal() {
             showCreatePollError('');
             document.getElementById('new-poll-type').value = 'choice';
             document.getElementById('new-poll-title').value = '';
-            draftOptions = [
-                { text: '', isCorrect: false },
-                { text: '', isCorrect: false },
-                { text: '', isCorrect: false }
-            ];
+            draftOptions = [{ text: '', isCorrect: false }, { text: '', isCorrect: false }, { text: '', isCorrect: false }];
             handleNewPollTypeChange();
             renderDraftOptions();
             document.getElementById('create-poll-modal').classList.add('show');
-            setTimeout(() => {
-                document.getElementById('new-poll-title').focus();
-            }, 60);
+            setTimeout(() => document.getElementById('new-poll-title').focus(), 60);
         }
 
-        function closeCreatePollModal() {
-            document.getElementById('create-poll-modal').classList.remove('show');
-        }
+        function closeCreatePollModal() { document.getElementById('create-poll-modal').classList.remove('show'); }
 
         function handleNewPollTypeChange() {
             showCreatePollError('');
             const type = document.getElementById('new-poll-type').value;
-            document.getElementById('new-poll-options-area').style.display =
-                (type === 'choice' || type === 'multiple') ? 'block' : 'none';
+            document.getElementById('new-poll-options-area').style.display = (type === 'choice' || type === 'multiple') ? 'block' : 'none';
         }
 
         function renderDraftOptions() {
-            const list = document.getElementById('new-poll-options-list');
-            list.innerHTML = draftOptions.map((opt, idx) => `
+            document.getElementById('new-poll-options-list').innerHTML = draftOptions.map((opt, idx) => `
                 <div class="option-edit-row">
                     <input type="text" value="${escapeHtml(opt.text)}" placeholder="選項 ${idx + 1}" oninput="draftOptions[${idx}].text = this.value; showCreatePollError('');" onkeydown="if(event.key==='Enter') confirmCreatePoll()">
-                    <button type="button" class="icon-btn ${opt.isCorrect ? 'active' : ''}" onclick="toggleDraftCorrect(${idx})" title="標記為正解">
-                        <i class="fa-solid fa-star"></i>
-                    </button>
-                    ${draftOptions.length > 2 ? `
-                        <button type="button" class="icon-btn del" onclick="removeDraftOption(${idx})" title="刪除選項">
-                            <i class="fa-solid fa-trash-can"></i>
-                        </button>
-                    ` : ''}
+                    <button type="button" class="icon-btn ${opt.isCorrect ? 'active' : ''}" onclick="toggleDraftCorrect(${idx})" title="標記為正解"><i class="fa-solid fa-star"></i></button>
+                    ${draftOptions.length > 2 ? `<button type="button" class="icon-btn del" onclick="removeDraftOption(${idx})" title="刪除選項"><i class="fa-solid fa-trash-can"></i></button>` : ''}
                 </div>
             `).join('');
         }
@@ -2735,17 +2658,14 @@
             renderDraftOptions();
         }
 
-        function removeDraftOption(idx) {
-            draftOptions.splice(idx, 1);
-            renderDraftOptions();
-        }
+        function removeDraftOption(idx) { draftOptions.splice(idx, 1); renderDraftOptions(); }
 
         function toggleDraftCorrect(idx) {
             const type = document.getElementById('new-poll-type').value;
             if (type === 'choice') {
-                const nextState = !draftOptions[idx].isCorrect;
+                const next = !draftOptions[idx].isCorrect;
                 draftOptions.forEach(o => { o.isCorrect = false; });
-                draftOptions[idx].isCorrect = nextState;
+                draftOptions[idx].isCorrect = next;
             } else {
                 draftOptions[idx].isCorrect = !draftOptions[idx].isCorrect;
             }
@@ -2760,34 +2680,18 @@
                 document.getElementById('new-poll-title').focus();
                 return;
             }
-
             let options = [];
             if (type === 'choice' || type === 'multiple') {
-                options = draftOptions
-                    .map((o, i) => ({
-                        id: 'opt-' + Date.now() + '-' + i,
-                        text: o.text.trim(),
-                        isCorrect: Boolean(o.isCorrect)
-                    }))
-                    .filter(o => o.text.length > 0);
+                options = draftOptions.map((o, i) => ({ id: 'opt-' + Date.now() + '-' + i, text: o.text.trim(), isCorrect: Boolean(o.isCorrect) })).filter(o => o.text.length > 0);
                 if (options.length < 2) {
                     showCreatePollError('選擇題至少需要填寫 2 個選項');
                     return;
                 }
             }
-
             const newPoll = {
                 id: 'poll-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
-                type,
-                title,
-                options,
-                isLocked: false,
-                showResults: true,
-                revealAnswer: false,
-                votes: {},
-                entries: []
+                type, title, options, isLocked: false, showResults: true, revealAnswer: false, votes: {}, entries: []
             };
-
             sessionState.polls.push(newPoll);
             sessionState.activePollId = newPoll.id;
             closeCreatePollModal();
@@ -2798,7 +2702,584 @@
         }
 
         // ==========================================
-        // 參與名單 Modal
+        // 互動白板：圖片壓縮與通用三層繪圖編輯器
+        // ==========================================
+        function compressImageFile(file, maxW, maxH, quality) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('讀取失敗'));
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('圖片格式不支援'));
+                    img.onload = () => {
+                        let w = img.width, h = img.height;
+                        const scale = Math.min(1, maxW / w, maxH / h);
+                        w = Math.max(1, Math.round(w * scale));
+                        h = Math.max(1, Math.round(h * scale));
+                        const c = document.createElement('canvas');
+                        c.width = w;
+                        c.height = h;
+                        const cx = c.getContext('2d');
+                        cx.fillStyle = '#ffffff';
+                        cx.fillRect(0, 0, w, h);
+                        cx.drawImage(img, 0, 0, w, h);
+                        resolve(c.toDataURL('image/jpeg', quality));
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function drawImageContain(ctx, img, cw, ch) {
+            const scale = Math.min(cw / img.width, ch / img.height);
+            const dw = img.width * scale;
+            const dh = img.height * scale;
+            const dx = (cw - dw) / 2;
+            const dy = (ch - dh) / 2;
+            ctx.drawImage(img, dx, dy, dw, dh);
+        }
+
+        function createWbEditorInstance(slotId, opts) {
+            const slot = document.getElementById(slotId);
+            if (!slot) return null;
+
+            const prefix = opts.prefix;
+            const penColors = ['#1e293b', '#ef4444', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ffffff'];
+            const brushSizes = [3, 7, 14];
+
+            slot.innerHTML = `
+                <div class="wb-canvas-shell" id="${prefix}-shell">
+                    <canvas id="${prefix}-bg" class="wb-layer" width="800" height="500" style="z-index:1;"></canvas>
+                    <canvas id="${prefix}-photo" class="wb-layer" width="800" height="500" style="z-index:2;"></canvas>
+                    <canvas id="${prefix}-ink" class="wb-layer wb-ink-layer" width="800" height="500"></canvas>
+                </div>
+                <div class="wb-tools-bar" id="${prefix}-tools">
+                    <div class="swatch-group" id="${prefix}-colors">
+                        ${penColors.map((c, i) => `<button type="button" class="color-swatch ${i === 0 ? 'active' : ''}" style="background:${c};" data-color="${c}"></button>`).join('')}
+                    </div>
+                    <div style="display:flex;align-items:center;gap:5px;" id="${prefix}-sizes">
+                        ${brushSizes.map((s, i) => `<button type="button" class="brush-size-btn ${i === 1 ? 'active' : ''}" data-size="${s}" title="筆觸大小"><span class="brush-dot" style="width:${Math.max(4, s + 2)}px;height:${Math.max(4, s + 2)}px;"></span></button>`).join('')}
+                    </div>
+                    <button type="button" class="btn-ui active" id="${prefix}-btn-pen"><i class="fa-solid fa-pen"></i> 畫筆</button>
+                    <button type="button" class="btn-ui" id="${prefix}-btn-eraser"><i class="fa-solid fa-eraser"></i> 橡皮擦</button>
+                    <button type="button" class="btn-ui" id="${prefix}-btn-undo"><i class="fa-solid fa-rotate-left"></i> 復原</button>
+                    <button type="button" class="btn-ui" id="${prefix}-btn-clear-ink"><i class="fa-solid fa-broom"></i> 清空畫筆</button>
+                    ${opts.allowPhotoUpload ? `
+                        <button type="button" class="btn-ui" id="${prefix}-btn-upload-photo"><i class="fa-solid fa-image"></i> 上傳圖片</button>
+                        <button type="button" class="btn-ui" id="${prefix}-btn-clear-photo" style="display:none;"><i class="fa-solid fa-xmark"></i> 移除照片</button>
+                        <input type="file" id="${prefix}-photo-file" accept="image/*" style="display:none;">
+                    ` : ''}
+                    ${opts.showSubmit ? `
+                        <button type="button" class="btn-ui primary" id="${prefix}-btn-submit"><i class="fa-solid fa-paper-plane"></i> 送出到大屏</button>
+                    ` : ''}
+                </div>
+            `;
+
+            const bgCanvas = document.getElementById(`${prefix}-bg`);
+            const photoCanvas = document.getElementById(`${prefix}-photo`);
+            const inkCanvas = document.getElementById(`${prefix}-ink`);
+            const bgCtx = bgCanvas.getContext('2d');
+            const photoCtx = photoCanvas.getContext('2d');
+            const inkCtx = inkCanvas.getContext('2d');
+
+            const instance = {
+                prefix,
+                bgColor: '#ffffff',
+                bgImageUrl: '',
+                hasPhoto: false,
+                tool: 'pen',
+                color: '#1e293b',
+                size: 7,
+                undoStack: [],
+                setBackground(color, imgUrl) {
+                    this.bgColor = color || '#ffffff';
+                    this.bgImageUrl = imgUrl || '';
+                    bgCtx.fillStyle = this.bgColor;
+                    bgCtx.fillRect(0, 0, 800, 500);
+                    if (this.bgImageUrl) {
+                        const img = new Image();
+                        img.onload = () => {
+                            bgCtx.fillStyle = this.bgColor;
+                            bgCtx.fillRect(0, 0, 800, 500);
+                            drawImageContain(bgCtx, img, 800, 500);
+                        };
+                        img.src = this.bgImageUrl;
+                    }
+                },
+                clearInk() {
+                    this.pushUndo();
+                    inkCtx.clearRect(0, 0, 800, 500);
+                },
+                clearPhoto() {
+                    photoCtx.clearRect(0, 0, 800, 500);
+                    this.hasPhoto = false;
+                    const clearPhotoBtn = document.getElementById(`${prefix}-btn-clear-photo`);
+                    if (clearPhotoBtn) clearPhotoBtn.style.display = 'none';
+                },
+                pushUndo() {
+                    try {
+                        this.undoStack.push(inkCtx.getImageData(0, 0, 800, 500));
+                        if (this.undoStack.length > 20) this.undoStack.shift();
+                    } catch (e) {}
+                },
+                undo() {
+                    if (this.undoStack.length === 0) return;
+                    const imgData = this.undoStack.pop();
+                    inkCtx.putImageData(imgData, 0, 0);
+                },
+                exportComposite(quality = 0.78) {
+                    const out = document.createElement('canvas');
+                    out.width = 800;
+                    out.height = 500;
+                    const octx = out.getContext('2d');
+                    octx.drawImage(bgCanvas, 0, 0);
+                    octx.drawImage(photoCanvas, 0, 0);
+                    octx.drawImage(inkCanvas, 0, 0);
+                    return out.toDataURL('image/jpeg', quality);
+                },
+                setUploadVisible(visible) {
+                    const btn = document.getElementById(`${prefix}-btn-upload-photo`);
+                    if (btn) btn.style.display = visible ? 'inline-flex' : 'none';
+                }
+            };
+
+            // 綁定工具列事件
+            document.getElementById(`${prefix}-colors`).addEventListener('click', (e) => {
+                const btn = e.target.closest('.color-swatch');
+                if (!btn) return;
+                instance.color = btn.dataset.color;
+                instance.tool = 'pen';
+                document.querySelectorAll(`#${prefix}-colors .color-swatch`).forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(`${prefix}-btn-pen`).classList.add('active');
+                document.getElementById(`${prefix}-btn-eraser`).classList.remove('active');
+            });
+
+            document.getElementById(`${prefix}-sizes`).addEventListener('click', (e) => {
+                const btn = e.target.closest('.brush-size-btn');
+                if (!btn) return;
+                instance.size = Number(btn.dataset.size) || 7;
+                document.querySelectorAll(`#${prefix}-sizes .brush-size-btn`).forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+
+            document.getElementById(`${prefix}-btn-pen`).addEventListener('click', () => {
+                instance.tool = 'pen';
+                document.getElementById(`${prefix}-btn-pen`).classList.add('active');
+                document.getElementById(`${prefix}-btn-eraser`).classList.remove('active');
+            });
+
+            document.getElementById(`${prefix}-btn-eraser`).addEventListener('click', () => {
+                instance.tool = 'eraser';
+                document.getElementById(`${prefix}-btn-eraser`).classList.add('active');
+                document.getElementById(`${prefix}-btn-pen`).classList.remove('active');
+            });
+
+            document.getElementById(`${prefix}-btn-undo`).addEventListener('click', () => instance.undo());
+            document.getElementById(`${prefix}-btn-clear-ink`).addEventListener('click', () => instance.clearInk());
+
+            if (opts.allowPhotoUpload) {
+                const fileInput = document.getElementById(`${prefix}-photo-file`);
+                document.getElementById(`${prefix}-btn-upload-photo`).addEventListener('click', () => {
+                    fileInput.value = '';
+                    fileInput.click();
+                });
+                document.getElementById(`${prefix}-btn-clear-photo`).addEventListener('click', () => instance.clearPhoto());
+                fileInput.addEventListener('change', async (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (!file) return;
+                    try {
+                        const dataUrl = await compressImageFile(file, 800, 500, 0.78);
+                        const img = new Image();
+                        img.onload = () => {
+                            photoCtx.clearRect(0, 0, 800, 500);
+                            drawImageContain(photoCtx, img, 800, 500);
+                            instance.hasPhoto = true;
+                            document.getElementById(`${prefix}-btn-clear-photo`).style.display = 'inline-flex';
+                        };
+                        img.src = dataUrl;
+                    } catch (err) {}
+                });
+            }
+
+            if (opts.showSubmit && typeof opts.onSubmit === 'function') {
+                document.getElementById(`${prefix}-btn-submit`).addEventListener('click', () => {
+                    opts.onSubmit(instance);
+                });
+            }
+
+            // 綁定手寫／滑鼠繪圖事件
+            let drawing = false;
+            let lastPt = null;
+
+            function getCanvasPos(clientX, clientY) {
+                const rect = inkCanvas.getBoundingClientRect();
+                return {
+                    x: (clientX - rect.left) * (800 / rect.width),
+                    y: (clientY - rect.top) * (500 / rect.height)
+                };
+            }
+
+            function startStroke(cx, cy) {
+                drawing = true;
+                instance.pushUndo();
+                lastPt = getCanvasPos(cx, cy);
+                inkCtx.save();
+                inkCtx.lineCap = 'round';
+                inkCtx.lineJoin = 'round';
+                if (instance.tool === 'eraser') {
+                    inkCtx.globalCompositeOperation = 'destination-out';
+                    inkCtx.strokeStyle = 'rgba(0,0,0,1)';
+                    inkCtx.lineWidth = instance.size * 2.4;
+                } else {
+                    inkCtx.globalCompositeOperation = 'source-over';
+                    inkCtx.strokeStyle = instance.color;
+                    inkCtx.lineWidth = instance.size;
+                }
+                inkCtx.beginPath();
+                inkCtx.moveTo(lastPt.x, lastPt.y);
+                inkCtx.lineTo(lastPt.x + 0.01, lastPt.y + 0.01);
+                inkCtx.stroke();
+                inkCtx.restore();
+            }
+
+            function moveStroke(cx, cy) {
+                if (!drawing || !lastPt) return;
+                const pt = getCanvasPos(cx, cy);
+                inkCtx.save();
+                inkCtx.lineCap = 'round';
+                inkCtx.lineJoin = 'round';
+                if (instance.tool === 'eraser') {
+                    inkCtx.globalCompositeOperation = 'destination-out';
+                    inkCtx.strokeStyle = 'rgba(0,0,0,1)';
+                    inkCtx.lineWidth = instance.size * 2.4;
+                } else {
+                    inkCtx.globalCompositeOperation = 'source-over';
+                    inkCtx.strokeStyle = instance.color;
+                    inkCtx.lineWidth = instance.size;
+                }
+                inkCtx.beginPath();
+                inkCtx.moveTo(lastPt.x, lastPt.y);
+                inkCtx.lineTo(pt.x, pt.y);
+                inkCtx.stroke();
+                inkCtx.restore();
+                lastPt = pt;
+            }
+
+            function endStroke() {
+                drawing = false;
+                lastPt = null;
+            }
+
+            inkCanvas.addEventListener('mousedown', (e) => startStroke(e.clientX, e.clientY));
+            window.addEventListener('mousemove', (e) => moveStroke(e.clientX, e.clientY));
+            window.addEventListener('mouseup', endStroke);
+
+            inkCanvas.addEventListener('touchstart', (e) => {
+                const t = e.touches[0];
+                startStroke(t.clientX, t.clientY);
+                e.preventDefault();
+            }, { passive: false });
+            inkCanvas.addEventListener('touchmove', (e) => {
+                const t = e.touches[0];
+                moveStroke(t.clientX, t.clientY);
+                e.preventDefault();
+            }, { passive: false });
+            inkCanvas.addEventListener('touchend', endStroke);
+
+            instance.setBackground('#ffffff', '');
+            return instance;
+        }
+
+        // ==========================================
+        // 主控端白板控制與作品牆
+        // ==========================================
+        let hostWbEditor = null;
+
+        function initHostWhiteboardEditor() {
+            hostWbEditor = createWbEditorInstance('host-wb-editor-slot', {
+                prefix: 'hostwb',
+                allowPhotoUpload: true,
+                showSubmit: false
+            });
+        }
+
+        function toggleHostDrawWorkspace() {
+            hostDrawVisible = !hostDrawVisible;
+            document.getElementById('host-draw-area').style.display = hostDrawVisible ? 'block' : 'none';
+            document.getElementById('btn-toggle-host-draw').classList.toggle('active', hostDrawVisible);
+            if (hostDrawVisible && hostWbEditor) {
+                const wb = sessionState.whiteboard;
+                hostWbEditor.setBackground(wb.bgColor, wb.bgImageDataUrl);
+            }
+        }
+
+        function applyHostWbPrompt() {
+            sessionState.whiteboard.prompt = document.getElementById('host-wb-prompt').value.trim() || '在畫板上寫畫想法，或直接上傳照片分享！';
+            broadcastState();
+            notifyFab('已更新白板題目');
+        }
+
+        function setHostWbBgColor(color) {
+            const wb = sessionState.whiteboard;
+            wb.bgColor = color;
+            wb.bgVersion = 'bg-' + Date.now();
+            if (hostWbEditor) hostWbEditor.setBackground(wb.bgColor, wb.bgImageDataUrl);
+            renderWhiteboardPanel();
+            broadcastState();
+        }
+
+        async function handleHostWbBgUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            try {
+                const dataUrl = await compressImageFile(file, 800, 500, 0.74);
+                const wb = sessionState.whiteboard;
+                wb.bgImageDataUrl = dataUrl;
+                wb.bgVersion = 'bg-' + Date.now();
+                if (hostWbEditor) hostWbEditor.setBackground(wb.bgColor, wb.bgImageDataUrl);
+                renderWhiteboardPanel();
+                broadcastState();
+                broadcastWbBackgroundImage();
+                notifyFab('已套用並推播白板底圖');
+            } catch (e) {}
+            event.target.value = '';
+        }
+
+        function clearHostWbBgImage() {
+            const wb = sessionState.whiteboard;
+            wb.bgImageDataUrl = '';
+            wb.bgVersion = 'bg-' + Date.now();
+            if (hostWbEditor) hostWbEditor.setBackground(wb.bgColor, '');
+            renderWhiteboardPanel();
+            broadcastState();
+        }
+
+        function pushHostDrawingAsTemplate() {
+            if (!hostWbEditor) return;
+            const wb = sessionState.whiteboard;
+            wb.bgImageDataUrl = hostWbEditor.exportComposite(0.76);
+            wb.bgVersion = 'bg-' + Date.now();
+            hostWbEditor.clearInk();
+            hostWbEditor.clearPhoto();
+            hostWbEditor.setBackground(wb.bgColor, wb.bgImageDataUrl);
+            renderWhiteboardPanel();
+            broadcastState();
+            broadcastWbBackgroundImage();
+            notifyFab('已將老師畫作推播為學生底圖');
+        }
+
+        function addHostDrawingToGallery() {
+            if (!hostWbEditor) return;
+            sessionState.whiteboard.submissions.push({
+                id: 'wb-' + Date.now(),
+                participantId: 'host',
+                author: '老師示範',
+                imageDataUrl: hostWbEditor.exportComposite(0.8),
+                isPinned: true,
+                createdAt: new Date().toISOString()
+            });
+            renderWhiteboardPanel();
+            saveHostStateToSession();
+            notifyFab('已將示範畫作存入作品牆');
+        }
+
+        function toggleWbLock() {
+            sessionState.whiteboard.isLocked = !sessionState.whiteboard.isLocked;
+            renderWhiteboardPanel();
+            broadcastState();
+        }
+
+        function toggleWbAllowUpload() {
+            sessionState.whiteboard.allowUpload = !sessionState.whiteboard.allowUpload;
+            renderWhiteboardPanel();
+            broadcastState();
+        }
+
+        function toggleWbShowNames() {
+            sessionState.whiteboard.showNames = !sessionState.whiteboard.showNames;
+            renderWhiteboardPanel();
+            saveHostStateToSession();
+        }
+
+        function togglePinWbItem(id) {
+            const item = sessionState.whiteboard.submissions.find(s => s.id === id);
+            if (item) item.isPinned = !item.isPinned;
+            renderWhiteboardPanel();
+            saveHostStateToSession();
+        }
+
+        function deleteWbItem(id) {
+            sessionState.whiteboard.submissions = sessionState.whiteboard.submissions.filter(s => s.id !== id);
+            renderWhiteboardPanel();
+            broadcastState();
+        }
+
+        function clearAllWbSubmissions() {
+            const btn = document.getElementById('btn-clear-wb-gallery');
+            if (!clearWbGalleryArmed) {
+                clearWbGalleryArmed = true;
+                btn.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> 再點一次確認';
+                clearTimeout(clearWbGalleryTimer);
+                clearWbGalleryTimer = setTimeout(() => {
+                    clearWbGalleryArmed = false;
+                    btn.innerHTML = '<i class="fa-solid fa-trash-can"></i> 清空作品牆';
+                }, 3000);
+                return;
+            }
+            clearWbGalleryArmed = false;
+            clearTimeout(clearWbGalleryTimer);
+            btn.innerHTML = '<i class="fa-solid fa-trash-can"></i> 清空作品牆';
+            sessionState.whiteboard.submissions = [];
+            renderWhiteboardPanel();
+            broadcastState();
+        }
+
+        function renderWhiteboardPanel() {
+            const wb = sessionState.whiteboard;
+            document.getElementById('tab-wb-count').textContent = wb.submissions.length;
+            document.getElementById('wb-gallery-count').textContent = wb.submissions.length;
+
+            const promptInput = document.getElementById('host-wb-prompt');
+            if (document.activeElement !== promptInput) {
+                promptInput.value = wb.prompt || '';
+            }
+
+            const lockBtn = document.getElementById('btn-lock-wb');
+            lockBtn.classList.toggle('active', wb.isLocked);
+            lockBtn.innerHTML = wb.isLocked ? '<i class="fa-solid fa-lock"></i> 已鎖定交稿' : '<i class="fa-solid fa-lock-open"></i> 開放交稿中';
+
+            const upBtn = document.getElementById('btn-wb-allow-upload');
+            upBtn.classList.toggle('active', wb.allowUpload);
+
+            const nameBtn = document.getElementById('btn-wb-show-names');
+            nameBtn.classList.toggle('active', wb.showNames);
+            nameBtn.innerHTML = wb.showNames ? '<i class="fa-solid fa-id-badge"></i> 已顯示姓名' : '<i class="fa-solid fa-user-secret"></i> 匿名作品';
+
+            document.getElementById('btn-clear-wb-bg-img').style.display = wb.bgImageDataUrl ? 'inline-flex' : 'none';
+
+            // 同步純色按鈕狀態
+            document.querySelectorAll('#host-wb-controls .wb-config-box .color-swatch').forEach(btn => {
+                const bg = btn.style.backgroundColor;
+                btn.classList.toggle('active', rgbMatchesHex(bg, wb.bgColor));
+            });
+
+            const sorted = [...wb.submissions].sort((a, b) => {
+                if (a.isPinned !== b.isPinned) return a.isPinned ? -1 : 1;
+                return new Date(b.createdAt) - new Date(a.createdAt);
+            });
+
+            const grid = document.getElementById('wb-gallery-grid');
+            if (sorted.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column:1/-1;text-align:center;padding:34px 12px;color:var(--text-muted);background:#f8fafc;border-radius:18px;border:1px dashed #cbd5e1;">
+                        <i class="fa-solid fa-paintbrush" style="font-size:2rem;opacity:0.4;display:block;margin-bottom:8px;"></i>
+                        尚無白板作品，學生掃碼畫畫或上傳圖片後會即時出現在這裡！
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = sorted.map(item => `
+                <div class="wb-card ${item.isPinned ? 'pinned' : ''}">
+                    <div class="wb-thumb-box" onclick="openWbLightbox('${item.id}')" title="點擊放大與批註">
+                        <img src="${item.imageDataUrl}" alt="白板作品">
+                    </div>
+                    <div class="wb-card-footer">
+                        <span class="wb-card-author">
+                            <i class="fa-regular fa-user" style="color:var(--brand-dark);margin-right:4px;"></i>
+                            ${wb.showNames ? escapeHtml(item.author) : '匿名作品'}
+                        </span>
+                        <div style="display:flex;gap:4px;">
+                            <button type="button" class="icon-btn ${item.isPinned ? 'active' : ''}" style="width:28px;height:28px;" onclick="togglePinWbItem('${item.id}')" title="精選置頂"><i class="fa-solid fa-star"></i></button>
+                            <button type="button" class="icon-btn del" style="width:28px;height:28px;" onclick="deleteWbItem('${item.id}')" title="刪除"><i class="fa-solid fa-trash-can"></i></button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function rgbMatchesHex(rgbStr, hex) {
+            const m = rgbStr.match(/\d+/g);
+            if (!m || m.length < 3) return false;
+            const toHex = n => Number(n).toString(16).padStart(2, '0');
+            return `#${toHex(m[0])}${toHex(m[1])}${toHex(m[2])}`.toLowerCase() === String(hex).toLowerCase();
+        }
+
+        // Lightbox 放大檢視 & 紅筆批註
+        function initLightboxAnnotation() {
+            const c = document.getElementById('wb-lightbox-annotate');
+            lightboxCtx = c.getContext('2d');
+            let drawing = false, last = null;
+
+            function pt(cx, cy) {
+                const r = c.getBoundingClientRect();
+                return { x: (cx - r.left) * (800 / r.width), y: (cy - r.top) * (500 / r.height) };
+            }
+
+            function start(cx, cy) {
+                drawing = true;
+                last = pt(cx, cy);
+            }
+
+            function move(cx, cy) {
+                if (!drawing || !last) return;
+                const p = pt(cx, cy);
+                lightboxCtx.save();
+                lightboxCtx.strokeStyle = '#ef4444';
+                lightboxCtx.lineWidth = 5;
+                lightboxCtx.lineCap = 'round';
+                lightboxCtx.beginPath();
+                lightboxCtx.moveTo(last.x, last.y);
+                lightboxCtx.lineTo(p.x, p.y);
+                lightboxCtx.stroke();
+                lightboxCtx.restore();
+                last = p;
+            }
+
+            function stop() { drawing = false; last = null; }
+
+            c.addEventListener('mousedown', e => start(e.clientX, e.clientY));
+            window.addEventListener('mousemove', e => move(e.clientX, e.clientY));
+            window.addEventListener('mouseup', stop);
+            c.addEventListener('touchstart', e => { const t = e.touches[0]; start(t.clientX, t.clientY); e.preventDefault(); }, { passive: false });
+            c.addEventListener('touchmove', e => { const t = e.touches[0]; move(t.clientX, t.clientY); e.preventDefault(); }, { passive: false });
+            c.addEventListener('touchend', stop);
+        }
+
+        function openWbLightbox(id) {
+            const item = sessionState.whiteboard.submissions.find(s => s.id === id);
+            if (!item) return;
+            lightboxSubId = id;
+            const authorLabel = sessionState.whiteboard.showNames ? item.author : '匿名作品';
+            document.getElementById('wb-lightbox-author').textContent = `${authorLabel}（${formatTime(item.createdAt)}）`;
+            document.getElementById('wb-lightbox-img').src = item.imageDataUrl;
+            clearLightboxAnnotation();
+            document.getElementById('wb-lightbox-modal').classList.add('show');
+        }
+
+        function closeWbLightbox() {
+            document.getElementById('wb-lightbox-modal').classList.remove('show');
+        }
+
+        function clearLightboxAnnotation() {
+            if (lightboxCtx) lightboxCtx.clearRect(0, 0, 800, 500);
+        }
+
+        function downloadLightboxImage() {
+            const item = sessionState.whiteboard.submissions.find(s => s.id === lightboxSubId);
+            if (!item) return;
+            const a = document.createElement('a');
+            a.href = item.imageDataUrl;
+            a.download = `Shenlido_白板作品_${item.author}.jpg`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        // ==========================================
+        // 參與名單 Modal & JSON 匯出匯入 & 重置
         // ==========================================
         function openParticipantsModal() {
             const body = document.getElementById('participants-list-body');
@@ -2816,17 +3297,12 @@
             document.getElementById('participants-modal').classList.add('show');
         }
 
-        function closeParticipantsModal() {
-            document.getElementById('participants-modal').classList.remove('show');
-        }
+        function closeParticipantsModal() { document.getElementById('participants-modal').classList.remove('show'); }
 
-        // ==========================================
-        // JSON 一鍵匯出 / 匯入 & 二次確認重置
-        // ==========================================
         function exportJson() {
             const payload = {
                 app: 'Shenlido',
-                version: 1,
+                version: 2,
                 exportedAt: new Date().toISOString(),
                 sessionState,
                 participants: Array.from(participantsMap.values())
@@ -2863,17 +3339,17 @@
                         moderationEnabled: Boolean(data.sessionState.moderationEnabled),
                         questions: Array.isArray(data.sessionState.questions) ? data.sessionState.questions : [],
                         polls: data.sessionState.polls,
-                        activePollId: data.sessionState.activePollId || (data.sessionState.polls[0] ? data.sessionState.polls[0].id : null)
+                        activePollId: data.sessionState.activePollId || (data.sessionState.polls[0] ? data.sessionState.polls[0].id : null),
+                        whiteboard: data.sessionState.whiteboard || sessionState.whiteboard
                     };
                     participantsMap.clear();
                     if (Array.isArray(data.participants)) {
-                        data.participants.forEach(p => {
-                            if (p && p.id) participantsMap.set(p.id, p);
-                        });
+                        data.participants.forEach(p => { if (p && p.id) participantsMap.set(p.id, p); });
                     }
                     updateHostCounts();
                     renderHostAll();
                     broadcastState();
+                    if (sessionState.whiteboard.bgImageDataUrl) broadcastWbBackgroundImage();
                     notifyFab('JSON 匯入成功');
                 } catch (err) {
                     notifyFab('匯入失敗，請確認 JSON 格式');
@@ -2899,26 +3375,31 @@
             btn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> 重置紀錄';
 
             sessionState.questions = [];
-            sessionState.polls.forEach(p => {
-                p.votes = {};
-                p.entries = [];
-                p.revealAnswer = false;
-            });
+            sessionState.polls.forEach(p => { p.votes = {}; p.entries = []; p.revealAnswer = false; });
+            sessionState.whiteboard.submissions = [];
             participantsMap.clear();
             updateHostCounts();
             renderHostAll();
             broadcastState();
-            notifyFab('已重置作答紀錄');
+            notifyFab('已重置所有紀錄');
         }
 
         function renderHostAll() {
             renderQaPanel();
             renderPollsPanel();
+            renderWhiteboardPanel();
         }
 
         // ==========================================
-        // 參與者手機端邏輯 (含心跳保活、重連與失敗自動補傳)
+        // 參與者手機端邏輯 (分散式雙備援 + 白板畫圖/上傳)
         // ==========================================
+        let studentWbEditor = null;
+        let studentPollSelection = new Set();
+        let studentRatingSelection = 0;
+        let lastTrackedPollId = null;
+        let lastTrackedPollType = null;
+        let lastTrackedPollLocked = null;
+
         function initStudentMode() {
             participantId = sessionStorage.getItem('sld_participant_id');
             if (!participantId) {
@@ -2930,12 +3411,14 @@
             document.getElementById('scan-floating-panel').style.display = 'none';
             document.getElementById('host-qa-toolbar').style.display = 'none';
             document.getElementById('host-polls-controls').style.display = 'none';
+            document.getElementById('host-wb-controls').style.display = 'none';
             document.getElementById('host-session-bar').style.display = 'none';
             document.getElementById('host-quick-add-poll-btn').style.display = 'none';
 
             document.getElementById('student-bar').style.display = 'flex';
             document.getElementById('student-qa-toolbar').style.display = 'flex';
-            document.getElementById('header-sub').textContent = '參與即時問答與互動投票';
+            document.getElementById('student-wb-controls').style.display = 'block';
+            document.getElementById('header-sub').textContent = '參與即時問答、互動投票與白板創作';
 
             const nameInput = document.getElementById('student-name-input');
             const savedName = sessionStorage.getItem('sld_participant_name');
@@ -2944,17 +3427,31 @@
                 sessionStorage.setItem('sld_participant_name', nameInput.value);
             });
 
-            // 行動裝置切換 App 或解鎖螢幕回來時，立即驗證連線與同步狀態
-            document.addEventListener('visibilitychange', () => {
-                if (!document.hidden) {
-                    verifyStudentConnectionAndSync();
+            studentWbEditor = createWbEditorInstance('student-wb-editor-slot', {
+                prefix: 'stuwb',
+                allowPhotoUpload: true,
+                showSubmit: true,
+                onSubmit: (editor) => {
+                    if (syncedPublicState && syncedPublicState.wbMeta && syncedPublicState.wbMeta.isLocked) {
+                        setStudentHint('<span style="color:#b45309;"><i class="fa-solid fa-lock"></i> 老師已鎖定白板交稿</span>');
+                        return;
+                    }
+                    const imgData = editor.exportComposite(0.76);
+                    setStudentHint('<i class="fa-solid fa-paper-plane"></i> 傳送白板作品中...');
+                    sendReliableAction('wbsub', {
+                        participantId,
+                        name: getStudentName(),
+                        imageDataUrl: imgData
+                    });
                 }
             });
-            window.addEventListener('online', () => {
-                verifyStudentConnectionAndSync();
-            });
 
-            setupStudentPeer();
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) verifyStudentConnection();
+            });
+            window.addEventListener('online', () => verifyStudentConnection());
+
+            setupStudentChannels();
         }
 
         function getStudentName() {
@@ -2971,206 +3468,204 @@
             badge.innerHTML = html;
         }
 
-        function setupStudentPeer() {
-            if (typeof Peer === 'undefined') {
-                setStudentBadge('error', '<i class="fa-solid fa-triangle-exclamation"></i> 連線元件載入失敗');
-                return;
-            }
-            if (studentPeer) {
-                try { studentPeer.destroy(); } catch (e) {}
-            }
-            setStudentBadge('connecting', '<i class="fa-solid fa-spinner fa-spin"></i> 連線中');
-            document.getElementById('btn-student-reconnect').style.display = 'none';
-
-            studentPeer = new Peer(peerConfig);
-            studentPeer.on('open', () => connectToHost());
-            studentPeer.on('disconnected', () => {
-                if (studentPeer && !studentPeer.destroyed) {
-                    try { studentPeer.reconnect(); } catch (e) {}
-                }
-            });
-            studentPeer.on('error', (err) => {
-                if (err.type === 'peer-unavailable') {
-                    // 主控端可能剛重新整理，自動重試連線
-                    setStudentBadge('connecting', '<i class="fa-solid fa-spinner fa-spin"></i> 等待大屏連線中');
-                    scheduleStudentReconnect(2000);
-                } else {
-                    setStudentBadge('error', '<i class="fa-solid fa-triangle-exclamation"></i> 連線異常');
-                    document.getElementById('btn-student-reconnect').style.display = 'inline-flex';
-                }
-            });
-        }
-
-        function scheduleStudentReconnect(delayMs) {
-            clearTimeout(studentRetryConnectTimer);
-            studentRetryConnectTimer = setTimeout(() => {
-                reconnectToHost(false);
-            }, delayMs);
-        }
-
-        function connectToHost() {
-            clearTimeout(connectTimeoutTimer);
+        async function teardownStudentChannels() {
+            clearTimeout(studentFallbackTimer);
+            clearTimeout(studentTimeoutTimer);
             clearInterval(studentHeartbeatTimer);
-            setStudentBadge('connecting', '<i class="fa-solid fa-spinner fa-spin"></i> 連線中');
-
-            if (hostConn) {
-                try { hostConn.close(); } catch (e) {}
+            studentActiveLink = null;
+            const old = studentChannels;
+            studentChannels = [];
+            for (const ch of old) {
+                try { await ch.room.leave(); } catch (e) {}
             }
-            hostConn = studentPeer.connect(targetHostId, { reliable: true });
+        }
 
-            connectTimeoutTimer = setTimeout(() => {
-                if (!hostConn || !hostConn.open) {
-                    setStudentBadge('error', '<i class="fa-solid fa-clock"></i> 連線逾時');
-                    document.getElementById('btn-student-reconnect').style.display = 'inline-flex';
-                }
-            }, 9000);
+        async function joinStudentStrategy(strat) {
+            if (!strat.mod || !strat.mod.joinRoom) return;
+            try {
+                const room = strat.mod.joinRoom({ appId: strat.appId, identity: 'none' }, targetHostId);
+                const syncAct = room.makeAction('sync');
+                const helloAct = room.makeAction('hello');
+                const qaAct = room.makeAction('qa');
+                const pollAct = room.makeAction('poll');
+                const wbsubAct = room.makeAction('wbsub');
+                const wbbgreqAct = room.makeAction('wbbgreq');
+                const wbbgAct = room.makeAction('wbbg');
+                const ackAct = room.makeAction('ack');
+                const pingAct = room.makeAction('ping');
+                const pongAct = room.makeAction('pong');
 
-            hostConn.on('open', () => {
-                clearTimeout(connectTimeoutTimer);
-                lastPongAt = Date.now();
-                setStudentBadge('ready', '<i class="fa-solid fa-shield-halved"></i> 已即時連線');
-                document.getElementById('btn-student-reconnect').style.display = 'none';
+                const ch = {
+                    name: strat.name, room, syncAct, helloAct, qaAct, pollAct,
+                    wbsubAct, wbbgreqAct, wbbgAct, ackAct, pingAct, pongAct
+                };
+                studentChannels.push(ch);
 
-                // 立即向主控端拉取最新狀態並補送佇列中待傳送的訊息
-                hostConn.send({ type: 'hello', participantId, name: getStudentName() });
-                flushPendingMessages();
-                startStudentHeartbeat();
-            });
+                room.onPeerJoin(({ peerId }) => {
+                    helloAct.send({ participantId, name: getStudentName() }, { target: peerId }).catch(() => {});
+                });
 
-            hostConn.on('data', (data) => {
-                if (!data || typeof data !== 'object') return;
-                lastPongAt = Date.now();
-
-                if (data.msgId && pendingAckMap.has(data.msgId)) {
-                    const entry = pendingAckMap.get(data.msgId);
-                    clearTimeout(entry.timer);
-                    pendingAckMap.delete(data.msgId);
-                }
-
-                if (data.type === 'state_sync') {
-                    if (typeof data.version === 'number') {
-                        localStateVersion = data.version;
+                syncAct.onMessage((data, { peerId }) => {
+                    if (!data || typeof data !== 'object') return;
+                    activateStudentLink(ch, peerId);
+                    lastPongAt = Date.now();
+                    if (typeof data.version === 'number') localStateVersion = data.version;
+                    if (data.state) {
+                        syncedPublicState = data.state;
+                        renderStudentAll();
                     }
-                    syncedPublicState = data.state;
-                    renderStudentAll();
-                } else if (data.type === 'pong') {
-                    if (data.state && typeof data.version === 'number' && data.version !== localStateVersion) {
+                });
+
+                wbbgAct.onMessage((data) => {
+                    if (!data || !data.bgImageDataUrl) return;
+                    studentCachedBgVersion = data.bgVersion;
+                    studentCachedBgDataUrl = data.bgImageDataUrl;
+                    applySyncedWbBackground();
+                });
+
+                pongAct.onMessage((data) => {
+                    lastPongAt = Date.now();
+                    if (data && data.state && typeof data.version === 'number' && data.version !== localStateVersion) {
                         localStateVersion = data.version;
                         syncedPublicState = data.state;
                         renderStudentAll();
                     }
-                } else if (data.type === 'ack_question') {
-                    setStudentHint(data.approved
-                        ? '<span style="color:var(--brand-dark);"><i class="fa-solid fa-circle-check"></i> 提問已送出到大屏！</span>'
-                        : '<span style="color:#b45309;"><i class="fa-solid fa-hourglass-half"></i> 提問已送出，等待審核公開</span>');
-                } else if (data.type === 'ack_poll') {
-                    setStudentHint(data.locked
-                        ? '<span style="color:#b45309;"><i class="fa-solid fa-lock"></i> 此題已鎖定作答</span>'
-                        : '<span style="color:var(--brand-dark);"><i class="fa-solid fa-circle-check"></i> 你的投票回應已送達大屏！</span>');
+                });
+
+                ackAct.onMessage((data) => {
+                    lastPongAt = Date.now();
+                    if (data && data.msgId && pendingAckMap.has(data.msgId)) {
+                        const entry = pendingAckMap.get(data.msgId);
+                        clearTimeout(entry.timer);
+                        pendingAckMap.delete(data.msgId);
+                    }
+                    if (!data) return;
+                    if (data.kind === 'qa') {
+                        setStudentHint(data.approved
+                            ? '<span style="color:var(--brand-dark);"><i class="fa-solid fa-circle-check"></i> 提問已送出到大屏！</span>'
+                            : '<span style="color:#b45309;"><i class="fa-solid fa-hourglass-half"></i> 提問已送出，等待審核公開</span>');
+                    } else if (data.kind === 'poll') {
+                        setStudentHint(data.locked
+                            ? '<span style="color:#b45309;"><i class="fa-solid fa-lock"></i> 此題已鎖定作答</span>'
+                            : '<span style="color:var(--brand-dark);"><i class="fa-solid fa-circle-check"></i> 你的投票回應已送達大屏！</span>');
+                    } else if (data.kind === 'wb') {
+                        setStudentHint(data.locked
+                            ? '<span style="color:#b45309;"><i class="fa-solid fa-lock"></i> 白板交稿已鎖定</span>'
+                            : '<span style="color:var(--brand-dark);"><i class="fa-solid fa-circle-check"></i> 你的白板作品已送達大屏！</span>');
+                    }
+                });
+            } catch (e) {}
+        }
+
+        function activateStudentLink(ch, hostPeerId) {
+            const firstActivation = !studentActiveLink;
+            studentActiveLink = { ...ch, hostPeerId };
+            clearTimeout(studentFallbackTimer);
+            clearTimeout(studentTimeoutTimer);
+            setStudentBadge('ready', '<i class="fa-solid fa-circle-check"></i> 已即時連線');
+            document.getElementById('btn-student-reconnect').style.display = 'none';
+
+            if (firstActivation) {
+                setStudentHint('<i class="fa-solid fa-shield-halved"></i> 資料僅直接送達主講人大屏');
+                const unused = studentChannels.filter(item => item.room !== ch.room);
+                studentChannels = [ch];
+                unused.forEach(item => { try { item.room.leave(); } catch (e) {} });
+                flushPendingActions();
+                startStudentHeartbeat();
+            }
+        }
+
+        async function setupStudentChannels() {
+            await teardownStudentChannels();
+            setStudentBadge('connecting', '<i class="fa-solid fa-spinner fa-spin"></i> 連線中');
+            document.getElementById('btn-student-reconnect').style.display = 'none';
+
+            const libs = await loadTransportLibs();
+            if (!libs.nostr && !libs.mqtt) {
+                setStudentBadge('error', '<i class="fa-solid fa-triangle-exclamation"></i> 元件載入失敗');
+                document.getElementById('btn-student-reconnect').style.display = 'inline-flex';
+                return;
+            }
+
+            if (libs.nostr) {
+                await joinStudentStrategy({ name: 'nostr', mod: libs.nostr, appId: 'shenlido.gongminshen.nostr.v1' });
+            }
+            if (libs.mqtt) {
+                studentFallbackTimer = setTimeout(() => {
+                    if (!studentActiveLink) {
+                        joinStudentStrategy({ name: 'mqtt', mod: libs.mqtt, appId: 'shenlido.gongminshen.mqtt.v1' });
+                    }
+                }, 1200);
+            }
+
+            studentTimeoutTimer = setTimeout(() => {
+                if (!studentActiveLink) {
+                    setStudentBadge('error', '<i class="fa-solid fa-clock"></i> 等待大屏逾時');
+                    setStudentHint('<span style="color:var(--accent-rose);"><i class="fa-solid fa-circle-info"></i> 請確認電腦大屏已開啟或點擊重連</span>');
+                    document.getElementById('btn-student-reconnect').style.display = 'inline-flex';
                 }
-            });
-
-            hostConn.on('close', () => {
-                clearInterval(studentHeartbeatTimer);
-                setStudentBadge('error', '<i class="fa-solid fa-link-slash"></i> 連線中斷');
-                document.getElementById('btn-student-reconnect').style.display = 'inline-flex';
-                scheduleStudentReconnect(2500);
-            });
-
-            hostConn.on('error', () => {
-                clearInterval(studentHeartbeatTimer);
-                setStudentBadge('error', '<i class="fa-solid fa-triangle-exclamation"></i> 連線失敗');
-                document.getElementById('btn-student-reconnect').style.display = 'inline-flex';
-            });
+            }, 13000);
         }
 
         function startStudentHeartbeat() {
             clearInterval(studentHeartbeatTimer);
             studentHeartbeatTimer = setInterval(() => {
-                if (!hostConn || !hostConn.open) {
+                if (!studentActiveLink) return;
+                if (Date.now() - lastPongAt > 14000) {
                     reconnectToHost(false);
                     return;
                 }
-                if (Date.now() - lastPongAt > 11000) {
-                    // 超過 11 秒無回應視為通道假死，自動重連
-                    reconnectToHost(false);
-                    return;
-                }
-                try {
-                    hostConn.send({ type: 'ping', clientVersion: localStateVersion });
-                } catch (e) {
-                    reconnectToHost(false);
-                }
-            }, 4000);
+                studentActiveLink.pingAct.send({ clientVersion: localStateVersion }, { target: studentActiveLink.hostPeerId }).catch(() => {});
+            }, 4500);
         }
 
-        function verifyStudentConnectionAndSync() {
-            if (!hostConn || !hostConn.open) {
+        function verifyStudentConnection() {
+            if (!studentActiveLink) {
                 reconnectToHost(false);
                 return;
             }
-            try {
-                hostConn.send({ type: 'ping', clientVersion: localStateVersion });
-            } catch (e) {
-                reconnectToHost(false);
-            }
+            studentActiveLink.pingAct.send({ clientVersion: localStateVersion }, { target: studentActiveLink.hostPeerId }).catch(() => reconnectToHost(false));
         }
 
         function reconnectToHost(manual) {
-            if (manual) {
-                setStudentBadge('connecting', '<i class="fa-solid fa-spinner fa-spin"></i> 重新連線中');
-            }
-            if (studentPeer && !studentPeer.destroyed && studentPeer.open) {
-                connectToHost();
-            } else {
-                setupStudentPeer();
-            }
+            if (manual) setStudentBadge('connecting', '<i class="fa-solid fa-spinner fa-spin"></i> 重新連線中');
+            setupStudentChannels();
         }
 
-        // 可靠傳送機制：未收到大屏端 ACK 時會自動重連並重送
-        function sendReliableMessage(payload) {
+        function sendReliableAction(actionKey, payload) {
             const msgId = 'msg-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
             const fullPayload = { ...payload, msgId };
-
-            const entry = {
-                payload: fullPayload,
-                retries: 0,
-                timer: null
-            };
+            const entry = { actionKey, payload: fullPayload, retries: 0, timer: null };
             pendingAckMap.set(msgId, entry);
             attemptSendEntry(msgId, entry);
         }
 
         function attemptSendEntry(msgId, entry) {
-            if (hostConn && hostConn.open) {
-                try {
-                    hostConn.send(entry.payload);
-                } catch (e) {}
+            if (studentActiveLink) {
+                const act = studentActiveLink[entry.actionKey + 'Act'];
+                if (act) act.send(entry.payload, { target: studentActiveLink.hostPeerId }).catch(() => {});
             } else {
                 reconnectToHost(false);
             }
-
             clearTimeout(entry.timer);
             entry.timer = setTimeout(() => {
                 if (!pendingAckMap.has(msgId)) return;
                 if (entry.retries < 3) {
                     entry.retries++;
-                    reconnectToHost(false);
+                    if (!studentActiveLink) reconnectToHost(false);
                     attemptSendEntry(msgId, entry);
                 } else {
                     pendingAckMap.delete(msgId);
-                    setStudentHint('<span style="color:var(--accent-rose);"><i class="fa-solid fa-triangle-exclamation"></i> 傳送逾時，請確認連線後再試一次</span>');
+                    setStudentHint('<span style="color:var(--accent-rose);"><i class="fa-solid fa-triangle-exclamation"></i> 傳送逾時，請確認連線後再試</span>');
                 }
-            }, 2200);
+            }, 2500);
         }
 
-        function flushPendingMessages() {
-            pendingAckMap.forEach((entry, msgId) => {
-                if (hostConn && hostConn.open) {
-                    try {
-                        hostConn.send(entry.payload);
-                    } catch (e) {}
-                }
+        function flushPendingActions() {
+            if (!studentActiveLink) return;
+            pendingAckMap.forEach((entry) => {
+                const act = studentActiveLink[entry.actionKey + 'Act'];
+                if (act) act.send(entry.payload, { target: studentActiveLink.hostPeerId }).catch(() => {});
             });
         }
 
@@ -3181,16 +3676,21 @@
             document.getElementById('student-name-input').value = '';
             studentPollSelection.clear();
             studentRatingSelection = 0;
+            if (studentWbEditor) {
+                studentWbEditor.clearInk();
+                studentWbEditor.clearPhoto();
+            }
             setStudentHint('<i class="fa-solid fa-user-check"></i> 已切換為下一位參與者');
             renderStudentAll();
         }
 
-        // 參與者端作答狀態
-        let studentPollSelection = new Set();
-        let studentRatingSelection = 0;
-        let lastTrackedPollId = null;
-        let lastTrackedPollType = null;
-        let lastTrackedPollLocked = null;
+        function applySyncedWbBackground() {
+            if (!syncedPublicState || !syncedPublicState.wbMeta || !studentWbEditor) return;
+            const meta = syncedPublicState.wbMeta;
+            const imgUrl = (meta.hasBgImage && studentCachedBgVersion === meta.bgVersion) ? studentCachedBgDataUrl : '';
+            studentWbEditor.setBackground(meta.bgColor || '#ffffff', imgUrl);
+            studentWbEditor.setUploadVisible(meta.allowUpload !== false);
+        }
 
         function renderStudentAll() {
             if (!syncedPublicState) return;
@@ -3198,16 +3698,21 @@
             document.getElementById('tab-qa-count').textContent = questions.length;
             document.getElementById('tab-polls-count').textContent = syncedPublicState.activePoll ? '1' : '0';
 
-            // 渲染參與者 Q&A 列表
+            const wbMeta = syncedPublicState.wbMeta;
+            document.getElementById('tab-wb-count').textContent = wbMeta ? (wbMeta.submissionCount || 0) : 0;
+            if (wbMeta) {
+                document.getElementById('student-wb-prompt-title').textContent = wbMeta.prompt || '自由創作或上傳圖片';
+                if (wbMeta.hasBgImage && studentCachedBgVersion !== wbMeta.bgVersion && studentActiveLink) {
+                    studentActiveLink.wbbgreqAct.send({ bgVersion: wbMeta.bgVersion }, { target: studentActiveLink.hostPeerId }).catch(() => {});
+                }
+                applySyncedWbBackground();
+            }
+
+            // Q&A 列表
             const sortedQa = sortQuestionsList(questions);
             const qaListEl = document.getElementById('qa-list');
             if (sortedQa.length === 0) {
-                qaListEl.innerHTML = `
-                    <div style="text-align:center;padding:28px 10px;color:var(--text-muted);">
-                        <i class="fa-regular fa-comments" style="font-size:2rem;opacity:0.4;display:block;margin-bottom:6px;"></i>
-                        搶頭香！在上方輸入你想問的問題吧
-                    </div>
-                `;
+                qaListEl.innerHTML = `<div style="text-align:center;padding:28px 10px;color:var(--text-muted);"><i class="fa-regular fa-comments" style="font-size:2rem;opacity:0.4;display:block;margin-bottom:6px;"></i>搶頭香！在上方輸入你想問的問題吧</div>`;
             } else {
                 qaListEl.innerHTML = sortedQa.map(q => {
                     const voted = Array.isArray(q.upvoters) && q.upvoters.includes(participantId);
@@ -3229,17 +3734,12 @@
                 }).join('');
             }
 
-            // 渲染參與者投票區
+            // 投票區
             const poll = syncedPublicState.activePoll;
             const stage = document.getElementById('poll-stage');
             if (!poll) {
                 lastTrackedPollId = null;
-                stage.innerHTML = `
-                    <div style="text-align:center;padding:34px 12px;color:var(--text-muted);">
-                        <i class="fa-solid fa-hourglass-half" style="font-size:2rem;opacity:0.4;display:block;margin-bottom:8px;"></i>
-                        目前尚無進行中的投票題目
-                    </div>
-                `;
+                stage.innerHTML = `<div style="text-align:center;padding:34px 12px;color:var(--text-muted);"><i class="fa-solid fa-hourglass-half" style="font-size:2rem;opacity:0.4;display:block;margin-bottom:8px;"></i>目前尚無進行中的投票題目</div>`;
                 return;
             }
 
@@ -3252,7 +3752,6 @@
             lastTrackedPollType = poll.type;
             lastTrackedPollLocked = poll.isLocked;
 
-            // 若目前是文字雲／開放文字且正在輸入，避免因別人投票導致輸入框文字被清掉
             if (isSamePoll && !poll.isLocked && (poll.type === 'wordcloud' || poll.type === 'opentext') && document.getElementById('student-poll-text')) {
                 const titleEl = stage.querySelector('.poll-question-title');
                 if (titleEl) titleEl.textContent = poll.title;
@@ -3263,22 +3762,14 @@
             let controlHtml = '';
 
             if (poll.isLocked) {
-                controlHtml = `
-                    <div class="hidden-results-placeholder">
-                        <i class="fa-solid fa-lock" style="font-size:1.8rem;margin-bottom:6px;display:block;"></i>
-                        主講人已鎖定此題作答
-                    </div>
-                `;
+                controlHtml = `<div class="hidden-results-placeholder"><i class="fa-solid fa-lock" style="font-size:1.8rem;margin-bottom:6px;display:block;"></i>主講人已鎖定此題作答</div>`;
             } else if (poll.type === 'choice' || poll.type === 'multiple') {
                 controlHtml = `<div class="choice-results">` + poll.options.map(o => {
                     const isSelected = studentPollSelection.has(o.id);
                     const isCorrect = poll.revealAnswer && o.isCorrect;
                     return `
                         <button type="button" class="student-option-btn ${isSelected ? 'selected' : ''}" onclick="studentPickOption('${poll.id}','${poll.type}','${o.id}')">
-                            <span>
-                                ${isCorrect ? '<i class="fa-solid fa-circle-check" style="color:var(--brand-dark);margin-right:6px;"></i>' : ''}
-                                ${escapeHtml(o.text)}
-                            </span>
+                            <span>${isCorrect ? '<i class="fa-solid fa-circle-check" style="color:var(--brand-dark);margin-right:6px;"></i>' : ''}${escapeHtml(o.text)}</span>
                             <i class="fa-${isSelected ? 'solid fa-circle-check' : 'regular fa-circle'}" style="color:${isSelected ? 'var(--brand-dark)' : '#cbd5e1'};"></i>
                         </button>
                     `;
@@ -3286,11 +3777,7 @@
             } else if (poll.type === 'rating') {
                 controlHtml = `
                     <div class="student-star-picker">
-                        ${[1, 2, 3, 4, 5].map(s => `
-                            <button type="button" class="star-pick-btn ${s <= studentRatingSelection ? 'lit' : ''}" onclick="studentPickRating('${poll.id}', ${s})">
-                                <i class="fa-solid fa-star"></i>
-                            </button>
-                        `).join('')}
+                        ${[1, 2, 3, 4, 5].map(s => `<button type="button" class="star-pick-btn ${s <= studentRatingSelection ? 'lit' : ''}" onclick="studentPickRating('${poll.id}', ${s})"><i class="fa-solid fa-star"></i></button>`).join('')}
                     </div>
                     <div style="text-align:center;color:var(--text-muted);font-size:0.9rem;">
                         ${studentRatingSelection > 0 ? `已選擇 ${studentRatingSelection} 顆星` : '點擊星星送出評分'}
@@ -3334,11 +3821,8 @@
                 }
             }
             setStudentHint('<i class="fa-solid fa-paper-plane"></i> 傳送中...');
-            sendReliableMessage({
-                type: 'submit_poll_vote',
-                pollId,
-                participantId,
-                name: getStudentName(),
+            sendReliableAction('poll', {
+                pollId, participantId, name: getStudentName(),
                 optionIds: Array.from(studentPollSelection)
             });
             renderStudentAll();
@@ -3347,13 +3831,7 @@
         function studentPickRating(pollId, score) {
             studentRatingSelection = score;
             setStudentHint('<i class="fa-solid fa-paper-plane"></i> 傳送中...');
-            sendReliableMessage({
-                type: 'submit_poll_vote',
-                pollId,
-                participantId,
-                name: getStudentName(),
-                score
-            });
+            sendReliableAction('poll', { pollId, participantId, name: getStudentName(), score });
             renderStudentAll();
         }
 
@@ -3363,43 +3841,35 @@
             const text = input.value.trim();
             if (!text) return;
             setStudentHint('<i class="fa-solid fa-paper-plane"></i> 傳送中...');
-            sendReliableMessage({
-                type: 'submit_poll_vote',
-                pollId,
-                participantId,
-                name: getStudentName(),
-                text
-            });
+            sendReliableAction('poll', { pollId, participantId, name: getStudentName(), text });
             input.value = '';
         }
 
         // ==========================================
-        // 工具函式
+        // 工具函式 & 吉祥物拖曳
         // ==========================================
         function formatTime(isoString) {
             try {
                 const d = new Date(isoString);
                 if (isNaN(d.getTime())) return '--:--';
                 return d.toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', hour12: false });
-            } catch (e) {
-                return '--:--';
-            }
+            } catch (e) { return '--:--'; }
         }
 
         function escapeHtml(str) {
             return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
         }
 
-        // ==========================================
-        // 吉祥物拖曳控制代碼 (支援滑鼠與觸控事件)
-        // ==========================================
+        function handleMascotError(img) {
+            img.style.display = 'none';
+            const container = img.parentElement;
+            container.innerHTML = `<div class="mascot-fallback"><i class="fa-solid fa-fish" style="font-size:1.7rem;margin-bottom:2px;"></i><span style="font-size:10px;font-weight:bold;">ChillGuy</span></div>`;
+        }
+
         const mascot = document.getElementById('mascot-container');
-        let isDragging = false;
+        let isDraggingMascot = false;
         let startX, startY;
 
         mascot.addEventListener('mousedown', dragStart);
@@ -3411,7 +3881,7 @@
         document.addEventListener('touchend', dragEnd);
 
         function dragStart(e) {
-            isDragging = true;
+            isDraggingMascot = true;
             mascot.style.cursor = 'grabbing';
             const cx = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
             const cy = e.type === 'touchstart' ? e.touches[0].clientY : e.clientY;
@@ -3422,23 +3892,21 @@
         }
 
         function drag(e) {
-            if (!isDragging) return;
+            if (!isDraggingMascot) return;
             const cx = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
             const cy = e.type === 'touchmove' ? e.touches[0].clientY : e.clientY;
             const rect = mascot.getBoundingClientRect();
             const maxX = window.innerWidth - rect.width;
             const maxY = window.innerHeight - rect.height;
-            const x = Math.max(0, Math.min(cx - startX, maxX));
-            const y = Math.max(0, Math.min(cy - startY, maxY));
-            mascot.style.left = `${x}px`;
-            mascot.style.top = `${y}px`;
+            mascot.style.left = `${Math.max(0, Math.min(cx - startX, maxX))}px`;
+            mascot.style.top = `${Math.max(0, Math.min(cy - startY, maxY))}px`;
             mascot.style.bottom = 'auto';
             mascot.style.right = 'auto';
             if (e.type === 'touchmove') e.preventDefault();
         }
 
         function dragEnd() {
-            isDragging = false;
+            isDraggingMascot = false;
             mascot.style.cursor = 'grab';
         }
     </script>
